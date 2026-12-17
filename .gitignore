@@ -33,3 +33,7 @@ entregables/**/*.exe
 entregables/**/*.mp4
 entregables/**/*.mov
 entregables/**/*.m4v
+
+# Python
+__pycache__/
+*.pyc
