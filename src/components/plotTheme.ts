@@ -8,7 +8,7 @@ const FALLBACK = {
   border: '#DFE6EB',
   surface: '#FFFFFF',
   series: ['#2F79AD', '#0B3A5B', '#F0A818', '#7A8FA3'],
-  others: '#A9C3D8',
+  others: '#7896B3',
   grid: '#E7ECF0',
   font: "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
 };

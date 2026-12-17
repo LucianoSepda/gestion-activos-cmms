@@ -324,12 +324,14 @@ function Calendar({ orders, schedule, check }: { orders: WorkOrder[]; schedule: 
   return (
     <div style={{ overflowX: 'auto' }}>
       <div className="cal" role="table" aria-label="Calendario del programa: filas especialidad, columnas días, 08:00 a 16:00">
-        <div className="h" />
-        {DAY_LABEL.map((d) => (
-          <div key={d} className="h">
-            {d}
-          </div>
-        ))}
+        <div role="row" style={{ display: 'contents' }}>
+          <div className="h" role="columnheader" aria-label="Especialidad" />
+          {DAY_LABEL.map((d) => (
+            <div key={d} className="h" role="columnheader">
+              {d}
+            </div>
+          ))}
+        </div>
         {ESPS.map((esp) => (
           <Lane key={esp} esp={esp} />
         ))}
@@ -339,8 +341,10 @@ function Calendar({ orders, schedule, check }: { orders: WorkOrder[]; schedule: 
   );
   function Lane({ esp }: { esp: string }) {
     return (
-      <>
-        <div className="h">{esp}</div>
+      <div role="row" style={{ display: 'contents' }}>
+        <div className="h" role="rowheader">
+          {esp}
+        </div>
         {DAYS.map((d) => {
           const items = schedule.filter((e) => e.status === 'Programada' && e.fecha === d && orders.find((o) => o.ot === e.ot)?.especialidad === esp);
           return (
@@ -364,7 +368,7 @@ function Calendar({ orders, schedule, check }: { orders: WorkOrder[]; schedule: 
             </div>
           );
         })}
-      </>
+      </div>
     );
   }
 }
@@ -437,12 +441,14 @@ function CapacityBars({ capacity, check }: { capacity: CapacityRow[]; check: Sch
     <div style={{ overflowX: 'auto', margin: 'var(--space-3) 0' }}>
       <h3 style={{ margin: '0 0 var(--space-2)' }}>Uso de capacidad diaria (HH programadas / HH netas)</h3>
       <div className="capgrid" role="table" aria-label="Uso de capacidad por día y especialidad">
-        <div className="h" role="columnheader" />
-        {DAY_LABEL.map((d) => (
-          <div key={d} className="h" role="columnheader">
-            {d}
-          </div>
-        ))}
+        <div role="row" style={{ display: 'contents' }}>
+          <div className="h" role="columnheader" aria-label="Especialidad" />
+          {DAY_LABEL.map((d) => (
+            <div key={d} className="h" role="columnheader">
+              {d}
+            </div>
+          ))}
+        </div>
         {ESPS.map((esp) => (
           <CapRow key={esp} esp={esp} capacity={capacity} check={check} />
         ))}
@@ -453,7 +459,7 @@ function CapacityBars({ capacity, check }: { capacity: CapacityRow[]; check: Sch
 
 function CapRow({ esp, capacity, check }: { esp: string; capacity: CapacityRow[]; check: ScheduleCheck }) {
   return (
-    <>
+    <div role="row" style={{ display: 'contents' }}>
       <div className="h" role="rowheader">
         {esp}
       </div>
@@ -475,6 +481,6 @@ function CapRow({ esp, capacity, check }: { esp: string; capacity: CapacityRow[]
           </div>
         );
       })}
-    </>
+    </div>
   );
 }

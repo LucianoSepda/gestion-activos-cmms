@@ -7,7 +7,8 @@ import { loadCaseFiles, readUserFiles } from './io';
 import { ROUTES, type Ctx, type Route } from './components/context';
 import { Modal, Note, download, type Tone } from './components/ui';
 import { Sidebar } from './components/layout/Sidebar';
-import { ContextBar, Footer, Toast } from './components/layout/Chrome';
+import { ContextBar, Footer, PrintHeader, Toast } from './components/layout/Chrome';
+import { MissingNote } from './components/layout/MissingNote';
 import { DataPanel, type DataActions } from './components/DataPanel';
 import { Resumen } from './components/views/Resumen';
 import { RecordsTable } from './components/RecordsTable';
@@ -42,6 +43,10 @@ export default function App() {
   const [project, setProject] = useState<ProjectState>(() => initialProject());
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [menu, setMenu] = useState(false);
+  const [present, setPresent] = useState(false);
+  useEffect(() => {
+    document.documentElement.dataset.presentacion = present ? '1' : '0';
+  }, [present]);
   const [panel, setPanel] = useState(false);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ msg: string; tone: Tone } | null>(null);
@@ -171,7 +176,7 @@ export default function App() {
   const T = route === 'resumen' && filtered ? { ...TITLES.resumen, t: 'Resumen filtrado' } : TITLES[route];
 
   return (
-    <div className={`shell ${collapsed ? 'shell-collapsed' : ''}`}>
+    <div className={`shell ${collapsed ? 'shell-collapsed' : ''} ${present ? 'presentacion' : ''}`}>
       <Sidebar
         route={route}
         present={engine ? engine.present : null}
@@ -183,12 +188,13 @@ export default function App() {
       />
 
       <main className="main" id="contenido">
+        <PrintHeader title={T.t} scope={scopeLabel(project.filters)} dataLabel={status === 'listo' ? dataLabel : 'sin fuentes'} estado={loteApplied ? 'Base + lote' : 'Base'} />
         <header className="page-head">
           <h1>{T.t}</h1>
           <p>{T.s}</p>
         </header>
 
-        <ContextBar loteApplied={loteApplied} dataLabel={dataLabel} preview={kinds.has('vista_previa')} ready={status === 'listo'} onLoad={() => setPanel(true)}>
+        <ContextBar loteApplied={loteApplied} dataLabel={dataLabel} preview={kinds.has('vista_previa')} ready={status === 'listo'} onLoad={() => setPanel(true)} present={present} onPresent={() => setPresent((x) => !x)} route={route}>
           {status === 'listo' && engine?.quality && (
             <div className="filters" role="search" aria-label="Filtros del historial">
               <label>
@@ -226,7 +232,13 @@ export default function App() {
           )}
         </ContextBar>
 
-        {status === 'cargando' && <div className="empty" aria-live="polite">Cargando el caso…</div>}
+        {status === 'cargando' && (
+          <div className="empty loading" role="status" aria-live="polite" aria-busy="true">
+            <span className="spinner" aria-hidden="true" />
+            Cargando el caso: leyendo los ocho CSV y calculando indicadores en el navegador…
+          </div>
+        )}
+        {status === 'listo' && engine && <MissingNote route={route} present={engine.present} />}
         {status === 'sin_fuentes' && (
           <div className="stack">
             <Note tone="pend">
@@ -238,7 +250,7 @@ export default function App() {
           </div>
         )}
         {status === 'listo' && ctx && (
-          <>
+          <div key={present ? 'p' : 'n'} className="view-wrap">
             {route === 'resumen' && <Resumen ctx={ctx} />}
             {route === 'datos' && <Datos ctx={ctx} />}
             {route === 'indicadores' && <Indicadores ctx={ctx} />}
@@ -247,7 +259,7 @@ export default function App() {
             {route === 'planificacion' && <Planificacion ctx={ctx} />}
             {route === 'economia' && <Economia ctx={ctx} />}
             {route === 'validacion' && <Validacion ctx={ctx} />}
-          </>
+          </div>
         )}
         <Footer dataLabel={status === 'listo' ? dataLabel : 'sin fuentes'} />
       </main>

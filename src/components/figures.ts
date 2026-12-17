@@ -20,7 +20,10 @@ export function paretoFigure(rows: ParetoRow[], c: Criterion): Figure {
         x: rows.map((r) => short(r.modo)),
         y: rows.map((r) => r.value),
         customdata: rows.map((r) => r.modo),
-        marker: { color: rows.map((r) => (r.isOthers ? plotTheme().others : plotTheme().bar)) },
+        marker: {
+          color: rows.map((r) => (r.isOthers ? plotTheme().others : plotTheme().bar)),
+          pattern: { shape: rows.map((r) => (r.isOthers ? '/' : '')), fgcolor: plotTheme().surface, size: 8, solidity: 0.25 },
+        },
         hovertemplate: rows.map((r) => `<b>${r.modo}</b><br>${UNIT[c]}: ${fmtNum(r.value, dec)}<br>Proporción: ${fmtNum(r.share * 100, 1)} %<extra></extra>`),
       },
       {

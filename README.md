@@ -63,6 +63,27 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 
 `npm test` ejecuta 815 pruebas: 753 controles de los libros Excel del grupo (752 coinciden y 1 diferencia explicada), los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto. Resultado con la vista previa: 815/815 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
 
+## Accesibilidad, impresión y presentación
+
+- **Accesibilidad:** auditoría axe-core (WCAG 2.1 A/AA) sin violaciones en las ocho vistas; foco visible con teclado; tablas desplazables alcanzables con Tab; filtros y botones con etiqueta. Contraste de los tokens: texto ≥ 4,77:1 sobre cualquier fondo de estado; bordes de campos 3,24:1 y barra «Otros» 3,08:1 con rayado (WCAG 1.4.11).
+- **Imprimir:** botón «Imprimir» (o Ctrl/Cmd + P). Hoja A4 sin barra lateral ni controles, con escudo, curso, vista, alcance, origen de los datos y fecha. Los gráficos se ajustan al ancho del papel. Útil para Resumen y Validación en el informe.
+- **Modo presentación:** oculta la barra lateral, muestra una navegación compacta arriba y amplía texto y gráficos para grabar a 1920×1080.
+- **Fuentes faltantes:** cada vista avisa qué fuente falta y qué deja de calcularse (por ejemplo, «Disponibilidad, tasa de fallas y MTBF no estimables: falta el parte de operación (CSV 02)»); no se muestran valores inventados.
+
+## Capturas (vista previa con datos del Excel, 1440×900)
+
+| Resumen | Datos |
+|---|---|
+| ![Resumen](documentacion/capturas/resumen.png) | ![Datos](documentacion/capturas/datos.png) |
+| **Malos actores** | **Criticidad y RCM** |
+| ![Malos actores](documentacion/capturas/malos-actores.png) | ![Criticidad y RCM](documentacion/capturas/criticidad.png) |
+| **Planificación** | **Economía** |
+| ![Planificación](documentacion/capturas/planificacion.png) | ![Economía](documentacion/capturas/economia.png) |
+| **Validación** | |
+| ![Validación](documentacion/capturas/validacion.png) | |
+
+Estas capturas muestran la vista previa; reemplácelas por capturas con los CSV originales antes de entregar.
+
 ## Publicar en GitHub Pages (lo hace el responsable)
 
 1. Crear un repositorio del equipo y subir el proyecto, incluido `docs/` (no subir `node_modules/`, `.env`, `.venv/`).

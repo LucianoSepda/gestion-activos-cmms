@@ -108,11 +108,11 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
   return (
     <div className="stack">
       <Card title="Concordancia con los libros Excel del grupo" scope={`Valor Excel: valores guardados en ${BOOKS.map((b) => b.book.libro).join(' y ')} · valor plataforma: motor sobre ${fuente}`}>
-        <div className="grid three summary-cards" role="list" aria-label="Resumen de la concordancia">
+        <div className="grid three summary-cards" role="group" aria-label="Resumen de la concordancia; cada tarjeta filtra la tabla">
           {(['Coincide', 'Difiere', 'Pendiente'] as Estado[]).map((e) => {
             const Icon = e === 'Coincide' ? CircleCheck : e === 'Difiere' ? CircleX : Clock;
             return (
-              <button key={e} type="button" role="listitem" className={`sumcard sum-${VARIANT[e]} ${res === e ? 'active' : ''}`} onClick={() => setRes(res === e ? 'todas' : e)} aria-pressed={res === e} aria-label={`${e}: ${count(e)} de ${rows.length} controles. Filtrar tabla`}>
+              <button key={e} type="button" className={`sumcard sum-${VARIANT[e]} ${res === e ? 'active' : ''}`} onClick={() => setRes(res === e ? 'todas' : e)} aria-pressed={res === e} aria-label={`${e}: ${count(e)} de ${rows.length} controles. Filtrar tabla`}>
                 <Icon size={22} aria-hidden="true" />
                 <span className="sum-n tab">{count(e)}</span>
                 <span className="sum-l">

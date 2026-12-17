@@ -162,7 +162,7 @@ export function DataTable<T>({
           </div>
         </div>
       )}
-      <div className={`table-wrap ${tall ? 'tall' : ''}`}>
+      <div className={`table-wrap ${tall ? 'tall' : ''}`} tabIndex={0} role="region" aria-label={caption ?? 'Tabla'}>
         <table className={`${dense ? 'dense' : ''} ${stickyFirst ? 'sticky-first' : ''}`}>
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>

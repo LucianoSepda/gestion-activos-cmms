@@ -123,10 +123,13 @@ export function KpiCard({ spec, onOpen }: { spec: KpiSpec; onOpen: () => void })
         </span>
       )}
       <span className="hint">
-        {na ? spec.reason : spec.support} ·{' '}
-        <button className="btn link" type="button" onClick={onOpen} aria-label={`Ver fórmula de ${spec.label}`}>
-          ver fórmula
-        </button>
+        {na ? spec.reason : spec.support}
+        <span className="no-print">
+          {' · '}
+          <button className="btn link" type="button" onClick={onOpen} aria-label={`Ver fórmula de ${spec.label}`}>
+            ver fórmula
+          </button>
+        </span>
       </span>
     </div>
   );

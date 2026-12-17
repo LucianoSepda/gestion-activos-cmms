@@ -29,6 +29,7 @@
   --color-supuesto-bg: #fffcf5;
   --color-border: #dfe6eb;
   --color-border-strong: #b9c7d2;
+  --color-control-border: #7f91a3; /* bordes de campos: 3,24:1 (WCAG 1.4.11) */
   --color-text: #203347;
   --color-text-muted: #506276;
   --color-overlay: rgba(32, 51, 71, 0.35);
@@ -57,7 +58,7 @@
   --chart-2: var(--brand-navy); /* línea acumulada y cortes */
   --chart-3: var(--brand-gold); /* realce del piloto */
   --chart-4: #7a8fa3;
-  --chart-muted: #a9c3d8; /* «Otros» */
+  --chart-muted: #7896b3; /* «Otros»: 3,08:1 sobre blanco, con rayado */
   --chart-grid: #e7ecf0;
 
   /* Tipografía */

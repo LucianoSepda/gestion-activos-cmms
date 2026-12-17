@@ -42,12 +42,14 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
                 {[5, 4, 3, 2, 1].map((sev) => (
                   <Row key={sev} sev={sev} ctx={ctx} />
                 ))}
-                <div className="axis" />
-                {[1, 2, 3, 4, 5].map((f) => (
-                  <div key={f} className="axis">
-                    F{f}
-                  </div>
-                ))}
+                <div role="row" style={{ display: 'contents' }}>
+                  <div className="axis" role="columnheader" aria-label="Severidad / frecuencia" />
+                  {[1, 2, 3, 4, 5].map((f) => (
+                    <div key={f} className="axis" role="columnheader">
+                      F{f}
+                    </div>
+                  ))}
+                </div>
               </div>
               <p className="muted small" style={{ marginTop: 8 }}>
                 Filas: severidad máxima (S, A, P). Columnas: nivel de frecuencia. Clases: 1–4 Bajo, 5–9 Medio, 10–15 Alto, 16–25 Crítico. Marco grueso: piloto {PILOT.equipo}.
@@ -276,8 +278,10 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
 
 function Row({ sev, ctx }: { sev: number; ctx: Ctx }) {
   return (
-    <>
-      <div className="axis">S{sev}</div>
+    <div role="row" style={{ display: 'contents' }}>
+      <div className="axis" role="rowheader">
+        S{sev}
+      </div>
       {[1, 2, 3, 4, 5].map((f) => {
         const cls = riskClass(f * sev);
         const here = ctx.engine.scenarios.filter((s) => s.freq === f && s.maxSev === sev);
@@ -295,7 +299,7 @@ function Row({ sev, ctx }: { sev: number; ctx: Ctx }) {
           </div>
         );
       })}
-    </>
+    </div>
   );
 }
 
