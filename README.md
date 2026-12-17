@@ -1,15 +1,19 @@
 # Gestión de Activos · ACT010-B
 
-**Equipo:** Luciano Sepulveda, Matías Silva, Ziomara Zamora y Ángela Valenzuela · 2026.
+Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería en Mantenimiento Industrial · Gestión de Activos ACT010-B
+Trabajo final «Del CMMS simulado a una plataforma de gestión de activos» · 2026
 
-Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería en Mantenimiento Industrial · Gestión de Activos ACT010-B. Los integrantes y su rol o módulo (opcional, por asignar) se editan en `src/config/equipo.ts`.
+**Integrantes:** Luciano Sepulveda, Matías Silva, Ziomara Zamora y Ángela Valenzuela. Se editan, con su rol o módulo, en `src/config/equipo.ts`.
 
 Aplicación web docente para pasar del historial del CMMS a una decisión de mantenimiento con respaldo técnico y económico. Procesa los CSV en el navegador: no sube archivos, no usa un servidor de cálculo ni una API de IA.
 
-- **Repositorio:** código editable (`src/`), pruebas (`tests/`), datos del caso (`public/data/`) y sitio compilado (`docs/`).
-- **Aplicación publicada:** https://lucianosepda.github.io/gestion-activos-cmms/ (GitHub Pages desde `main` → `/docs`).
-- **Repositorio:** https://github.com/LucianoSepda/gestion-activos-cmms
-- **Versión evaluada:** `package.json` → `version` 1.0.0, esquema de proyecto JSON v1.
+Tres cosas distintas:
+
+- **Repositorio** (https://github.com/LucianoSepda/gestion-activos-cmms): código editable (`src/`), pruebas (`tests/`), datos del caso (`public/data/`), sitio compilado (`docs/`) y entregables (`entregables/`). Cambia con cada commit.
+- **Aplicación publicada** (https://lucianosepda.github.io/gestion-activos-cmms/): el sitio de `docs/` que GitHub Pages sirve desde `main` → `/docs`. Refleja el último push a `main`.
+- **Versión evaluada:** un commit fijo de `main` (el último cuyo mensaje empieza con «E7:»), identificado por su hash o por la etiqueta `v1.0.0-entrega` si el responsable la crea. `package.json` 1.0.0 · esquema de proyecto JSON v1.
+
+Entregables del curso: ver `entregables/LEEME.md`.
 
 ## Caso y referencia
 
