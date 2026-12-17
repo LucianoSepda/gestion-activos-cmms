@@ -1,0 +1,10 @@
+Copias PROVISIONALES extraídas de las hojas fuente del libro
+referencia_trabajo_final_Gestion_Activos.xlsx (CMMS_Original, Maestro_activos,
+Parte_operacion, Fallas_confirmadas, Cartera_OT, Capacidad_semanal,
+Tratamientos y Lote_prueba) con herramientas/extraer_vista_previa.py.
+
+- Se excluyen títulos, filas vacías y columnas calculadas por fórmula.
+- Historial y lote conservan el texto original (apóstrofe inicial, DD-MM-AAAA HH:mm).
+- Adjuntos 01-06 se escriben con fechas ISO (AAAA-MM-DD, HH:mm).
+- No provienen de hojas de resultados.
+Pendiente: comprobar con los CSV originales de Adjuntos_CMMS.

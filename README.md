@@ -1,0 +1,72 @@
+# Gestión de Activos · ACT010-B
+
+Aplicación web docente para pasar del historial del CMMS a una decisión de mantenimiento con respaldo técnico y económico. Procesa los CSV en el navegador: no sube archivos, no usa un servidor de cálculo ni una API de IA.
+
+- **Repositorio:** código editable (`src/`), pruebas (`tests/`), datos del caso (`public/data/`) y sitio compilado (`docs/`).
+- **Aplicación publicada:** GitHub Pages desde `main` → `/docs` (la activa el responsable del repositorio; no está publicada).
+- **Versión evaluada:** `package.json` → `version` 1.0.0, esquema de proyecto JSON v1.
+
+## Estado de las fuentes
+
+Los CSV originales de `Adjuntos_CMMS/` **no estaban disponibles** al construir esta versión. «Cargar caso» busca primero `public/data/00_…07_*.csv`; si faltan, usa copias provisionales en `public/data/vista_previa_excel/`, extraídas de las hojas fuente del libro de referencia con `herramientas/extraer_vista_previa.py`. La aplicación lo rotula como **«Vista previa con datos del Excel»**.
+
+**Pendiente:** copiar los ocho CSV originales en `public/data/`, ejecutar `npm test` y `npm run build`, y revisar la vista Validación. Las pruebas usan automáticamente los originales cuando existen.
+
+## Requisitos e instalación
+
+- Node.js 20 o superior (probado con Node 26.13 y npm 11.20).
+- `npm ci` instala exactamente las versiones de `package-lock.json`.
+
+```bash
+npm ci
+npm run dev        # desarrollo en http://localhost:5173
+npm test           # Vitest: motor y concordancia con la referencia
+npm run build      # verifica tipos y genera docs/
+npm run preview    # sirve docs/ localmente
+```
+
+## Estructura
+
+```
+src/core/          funciones puras: lectura CSV, calidad, cohorte, pilotos, Pareto, Jack Knife,
+                   criticidad, planificación, economía, proyecto JSON, validación
+src/core/caseDecisions.ts   decisiones propuestas y supuestos del caso docente (rotulados, editables)
+src/reference/     valores del libro de referencia: SOLO pruebas y vista Validación
+src/components/    interfaz React (vistas, tablas, gráficos Plotly)
+public/data/       CSV originales (copiar aquí) y vista_previa_excel/
+tests/             pruebas Vitest
+docs/              sitio compilado para GitHub Pages (incluye .nojekyll)
+documentacion/     diccionario de datos, registro de IA y guion de demostración
+herramientas/      extracción opcional de la vista previa (Python + openpyxl, solo desarrollo)
+```
+
+## Reglas de datos implementadas
+
+- **Lectura (P01):** coma como separador, UTF-8 con o sin BOM, comillas y vacíos respetados. Se conserva el valor original con archivo y número de fila; una copia tipificada quita solo el apóstrofe inicial y normaliza espacios. OT, Aviso y Equipo son texto. Fechas `DD-MM-AAAA HH:mm` (historial), ISO (adjuntos), `AAAA-MM` (mes), sin zona horaria. Vacío = ausente; texto no numérico = inválido; `0` = cero válido.
+- **Calidad:** duplicado exacto con los 25 campos normalizados (sin metadatos); OT repetida con contenido distinto se observa; fin anterior al inicio se excluye y se conserva con motivo; fechas iguales y registros sin fin se mantienen; detención > duración se marca y se usan las horas registradas.
+- **Cohorte (P02):** Correctivo, Planificado = No, Aviso informado, creación en [01/01/2025, 01/01/2026). Cierre: Estado CERRADA y Fecha_fin válida < 01/01/2026. Pendientes = candidatos sin cierre. N = avisos distintos; horas y costos una vez por fila.
+- **Pilotos:** tasa = 1.000 × eventos 2025 (CSV 03, incluye abiertos) / horas de marcha (CSV 02); MTBF = marcha / eventos; disponibilidad = 1 − indisponibles / requeridas. Denominador ausente o cero → «No estimable».
+- **Malos actores (P03):** tres Pareto con desempate por nombre (orden de código, igual al libro); acumulado sobre toda la población; «Otros» al final. Jack Knife log-log con cortes N/Q y D/N del mismo alcance; la igualdad con el corte pertenece al grupo alto.
+- **Criticidad (P04):** 0/1/2/3–4/≥5 eventos → nivel 1–5; riesgo = nivel × máx(S, A, P); clases 1–4, 5–9, 10–15, 16–25; S o A = 5 escala siempre.
+- **Planificación (P05):** backlog = HH / capacidad semanal de la misma especialidad; programa verificado por preparación, fecha, ventana, plazo, turno, duración continua, HH y dotación concurrente por intervalos.
+- **Economía (P06):** H1 = H0(1−rf)(1−rd); L0 = C0 + s·H0·m; L1 = C0(1−rf) + s·H1·m; beneficio = L0 − L1 − Ctrat, sin redondeo intermedio.
+
+## Concordancia y pruebas
+
+`npm test` ejecuta 106 pruebas, entre ellas 61 controles de concordancia (base y base + lote 07). Resultado con la vista previa del Excel: 106/106 aprobadas. Tolerancias: igualdad exacta para conteos, claves, decisiones y costos enteros; 0,000001 para horas, tasas y cortes.
+
+## Publicar en GitHub Pages (lo hace el responsable)
+
+1. Crear un repositorio del equipo y subir el proyecto, incluido `docs/` (no subir `node_modules/`, `.env`, `.venv/`).
+2. Tras cada cambio: `npm test && npm run build`, revisar `npm run preview` y versionar `docs/` junto con el código.
+3. En GitHub: **Settings → Pages → Deploy from a branch → `main` → `/docs` → Save**.
+4. Abrir la URL publicada y comprobar que carga el caso, abre las vistas y descarga CSV.
+
+`vite.config.ts` usa `base: './'` y salida `docs/`; la navegación es por hash (`#/resumen`), así que recargar cualquier vista funciona en un alojamiento estático. `public/.nojekyll` se copia a `docs/` en cada build.
+
+## Uso
+
+- **Cargar datos** (encabezado): Cargar caso · Cargar mis CSV · Aplicar lote 07 · Restaurar base · Exportar / Abrir proyecto (JSON).
+- Cada indicador abre su fórmula, período, población, numerador, denominador y registros de origen.
+- **Ver fundamento** (Resumen) conecta planta → bombas → escenario del activo → ruta RCM → OT → economía → seguimiento, indicando cuándo cambia la población.
+- Guion de demostración en clase: `documentacion/Demostracion.md`.
