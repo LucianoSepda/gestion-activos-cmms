@@ -1,0 +1,6184 @@
+{
+ "titulo": "Cifras verificadas · Gestión de Activos ACT010-B",
+ "institucion": "Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería en Mantenimiento Industrial · Gestión de Activos ACT010-B",
+ "integrantes": [
+  "Luciano Sepulveda",
+  "Matías Silva",
+  "Ziomara Zamora",
+  "Ángela Valenzuela"
+ ],
+ "generado": "2026-12-17T19:15:57.962Z",
+ "commit": "8c13cf8",
+ "nota": "Valor plataforma = motor de src/core sobre los datos del caso docente (public/data/vista_previa_excel/). Valor Excel = valor guardado en los libros del grupo (tests/reference/*.json, extraídos de referencia/). Los documentos de entrega leen sus cifras de este archivo.",
+ "datos": {
+  "origen": "Datos del caso docente (public/data/vista_previa_excel/, extraídos de las hojas fuente del libro docente)",
+  "archivos": [
+   "00_Descarga_CMMS.csv",
+   "01_Maestro_activos.csv",
+   "02_Parte_operacion.csv",
+   "03_Fallas_confirmadas.csv",
+   "04_Cartera_OT.csv",
+   "05_Capacidad_semanal.csv",
+   "06_Tratamientos.csv",
+   "07_Lote_prueba.csv"
+  ]
+ },
+ "libros": [
+  {
+   "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+   "version": "Base",
+   "sha256": "35c6978793eddb056e88b7d019756f26b050f00a1f5db328850f06161326b6db"
+  },
+  {
+   "libro": "02_Gestion_Activos_Ensayo_Lote.xlsx",
+   "version": "Base + lote 07",
+   "sha256": "fb77552ba608932f8bc6d4e6a8ca4eb21dc20c6ad1c1b311158f19311d1f66d1"
+  }
+ ],
+ "concordancia": {
+  "base": {
+   "controles": 516,
+   "coincide": 515,
+   "difiere": 1,
+   "pendiente": 0
+  },
+  "lote": {
+   "controles": 239,
+   "coincide": 239,
+   "difiere": 0,
+   "pendiente": 0
+  },
+  "diferenciasExplicadas": [
+   {
+    "id": "ma.orden.frecuencia",
+    "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+    "hoja": "Malos_Actores",
+    "celda": "H9:H50",
+    "tipo": "empate",
+    "valores": "modo:{m}.avisos",
+    "causa": "Cavitación y Bajo caudal tienen 22 avisos cada uno. En el libro, el orden de H9:H50 está escrito a mano (no es fórmula) y pone Cavitación antes; la plataforma desempata por nombre en orden de punto de código, igual que en los demás empates del mismo libro.",
+    "primera_etapa": "Orden de presentación de un empate; datos, población, agregación y acumulado final coinciden.",
+    "decision_pendiente": "El equipo decide si corrige el orden manual del Excel o acepta el desempate por nombre."
+   }
+  ]
+ },
+ "activoPriorizado": {
+  "equipo": "U-100-K-008",
+  "modo": "Falla sello",
+  "ot": "TF-06",
+  "fmeca": [
+   "K08-01",
+   "K08-02"
+  ]
+ },
+ "cifras": [
+  {
+   "id": "cal.recibidas",
+   "seccion": "Calidad de datos",
+   "prueba": "Filas recibidas",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 1587,
+    "excel": 1587,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!B5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1591,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.duplicados",
+   "seccion": "Calidad de datos",
+   "prueba": "Duplicados exactos",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!B8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C18",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "cal.fin_invertido",
+   "seccion": "Calidad de datos",
+   "prueba": "Fin anterior al inicio",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 106,
+    "excel": 106,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!B9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 106,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.tratadas",
+   "seccion": "Calidad de datos",
+   "prueba": "Filas tratadas",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 1481,
+    "excel": 1481,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1484,
+    "excel": 1484,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C12",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "cal.ot_unicas",
+   "seccion": "Calidad de datos",
+   "prueba": "OT únicas en la base tratada",
+   "unidad": "OT",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 1481,
+    "excel": 1481,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1484,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.avisos_unicos",
+   "seccion": "Calidad de datos",
+   "prueba": "Avisos únicos en la base tratada",
+   "unidad": "avisos",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 563,
+    "excel": 563,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 565,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.fin_igual",
+   "seccion": "Calidad de datos",
+   "prueba": "Fin igual al inicio",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 17,
+    "excel": 17,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 17,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.fin_vacio",
+   "seccion": "Calidad de datos",
+   "prueba": "Fin vacío",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 70,
+    "excel": 70,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C19",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 71,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.det_mayor_original",
+   "seccion": "Calidad de datos",
+   "prueba": "Detención > duración (original)",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 235,
+    "excel": 235,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!B10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 235,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.det_mayor_tratado",
+   "seccion": "Calidad de datos",
+   "prueba": "Detención > duración (tratado)",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 129,
+    "excel": 129,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 129,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cal.correctivo_sin_dato",
+   "seccion": "Calidad de datos",
+   "prueba": "Correctivos sin aviso o modo",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!B11",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "coh.candidatas",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Candidatas 2025",
+   "unidad": "filas",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 382,
+    "excel": 382,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C20",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 384,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "coh.avisos",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Avisos cerrados de cohorte",
+   "unidad": "avisos",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 327,
+    "excel": 327,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C13",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 328,
+    "excel": 328,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C13",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "coh.detencion",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Detención de cohorte",
+   "unidad": "h",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 2580.5000000000027,
+    "excel": 2580.5000000000027,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C14",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2586.5000000000027,
+    "excel": 2586.5000000000027,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C14",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "coh.costo",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Costo directo de cohorte",
+   "unidad": "CLP",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 511950484,
+    "excel": 511950484,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C15",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 513150484,
+    "excel": 513150484,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C15",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "coh.pendientes",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Avisos sin cierre al corte",
+   "unidad": "avisos",
+   "poblacion": "Historial CSV 00, base",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 55,
+    "excel": 55,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_Datos!C12",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 56,
+    "excel": 56,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C16",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "coh.dn",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Detención media por aviso",
+   "unidad": "h/aviso",
+   "poblacion": "Cohorte 2025",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7.89143730886851,
+    "excel": 7.89143730886851,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D21",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7.885670731707325,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "coh.costo_aviso",
+   "seccion": "Cohorte correctiva cerrada 2025",
+   "prueba": "Costo por aviso",
+   "unidad": "CLP/aviso",
+   "poblacion": "Cohorte 2025",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 1565597.8103975535,
+    "excel": 1565597.8103975535,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D22",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1564483.1829268292,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Correctivo.ot",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Correctivo · OT",
+   "unidad": "OT",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 327,
+    "excel": 327,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B16",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 328,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Correctivo.hh",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Correctivo · HH",
+   "unidad": "HH",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7551.2999999999965,
+    "excel": 7551.2999999999965,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C16",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7559.2999999999965,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Correctivo.costo",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Correctivo · costo",
+   "unidad": "CLP",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 511950484,
+    "excel": 511950484,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D16",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 513150484,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Correctivo.fraccion",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Correctivo · fracción del costo",
+   "unidad": "proporción",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.6275356019658959,
+    "excel": 0.6275356019658959,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E16",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.6280211713832987,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Preventivo.ot",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Preventivo · OT",
+   "unidad": "OT",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 470,
+    "excel": 470,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 471,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Preventivo.hh",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Preventivo · HH",
+   "unidad": "HH",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 4178.000000000002,
+    "excel": 4178.000000000002,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4180.000000000002,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Preventivo.costo",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Preventivo · costo",
+   "unidad": "CLP",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 279371193,
+    "excel": 279371193,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 279451193,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Preventivo.fraccion",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Preventivo · fracción del costo",
+   "unidad": "proporción",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.34244594985320004,
+    "excel": 0.34244594985320004,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.3420074053215163,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Predictivo.ot",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Predictivo · OT",
+   "unidad": "OT",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 147,
+    "excel": 147,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 147,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Predictivo.hh",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Predictivo · HH",
+   "unidad": "HH",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 557.7000000000002,
+    "excel": 557.7000000000002,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 557.7000000000002,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Predictivo.costo",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Predictivo · costo",
+   "unidad": "CLP",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 24489382,
+    "excel": 24489382,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 24489382,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "tipo:Predictivo.fraccion",
+   "seccion": "Mezcla por tipo",
+   "prueba": "Predictivo · fracción del costo",
+   "unidad": "proporción",
+   "poblacion": "Cerradas, creadas y terminadas en 2025",
+   "periodo": "OT creadas y cerradas en 2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (resumen por tipo)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.030018448180904104,
+    "excel": 0.030018448180904104,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.029971423295185023,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "mezcla.ot",
+   "seccion": "Mezcla por tipo",
+   "prueba": "OT de la mezcla",
+   "unidad": "OT",
+   "poblacion": "Base + lote 07",
+   "periodo": "Creación 2025, cierre al 31/12/2025",
+   "fuente": {
+    "motor": "src/core/history.ts + cohort.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 944,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 946,
+    "excel": 946,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C17",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "ma.N",
+   "seccion": "Malos actores · planta",
+   "prueba": "N avisos",
+   "unidad": "avisos",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 327,
+    "excel": 327,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!C5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 328,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.Q",
+   "seccion": "Malos actores · planta",
+   "prueba": "Q modos",
+   "unidad": "modos",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 42,
+    "excel": 42,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!D5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 42,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.D",
+   "seccion": "Malos actores · planta",
+   "prueba": "D horas",
+   "unidad": "h",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 2580.5000000000005,
+    "excel": 2580.5000000000005,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!E5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2586.5000000000005,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.cutN",
+   "seccion": "Malos actores · planta",
+   "prueba": "Corte N/Q",
+   "unidad": "avisos/modo",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7.785714285714286,
+    "excel": 7.785714285714286,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!A5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7.809523809523809,
+    "excel": 7.809523809523809,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C19",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "ma.cutD",
+   "seccion": "Malos actores · planta",
+   "prueba": "Corte D/N",
+   "unidad": "h/aviso",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7.891437308868503,
+    "excel": 7.891437308868503,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!B5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7.885670731707318,
+    "excel": 7.885670731707325,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C20",
+    "estado": "Coincide",
+    "diferencia": -7.105427357601002e-15
+   }
+  },
+  {
+   "id": "ma.lider.frecuencia",
+   "seccion": "Malos actores · planta",
+   "prueba": "Líder Pareto frecuencia",
+   "unidad": "modo",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Temperatura rodamiento alta",
+    "excel": "Temperatura rodamiento alta",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!H9",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Temperatura rodamiento alta",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.lider.detencion",
+   "seccion": "Malos actores · planta",
+   "prueba": "Líder Pareto detención",
+   "unidad": "modo",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Vibración alta",
+    "excel": "Vibración alta",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!K9",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Vibración alta",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.lider.costo",
+   "seccion": "Malos actores · planta",
+   "prueba": "Líder Pareto costo",
+   "unidad": "modo",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Temperatura rodamiento alta",
+    "excel": "Temperatura rodamiento alta",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!N9",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Temperatura rodamiento alta",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.orden.frecuencia",
+   "seccion": "Malos actores · planta",
+   "prueba": "Orden del Pareto por frecuencia",
+   "unidad": "modos",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Fuga externa",
+     "Bajo caudal",
+     "Cavitación",
+     "Falla rodamiento",
+     "No posiciona",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Oscilación",
+     "Aislamiento degradado",
+     "Fuga por asiento",
+     "Sobretemperatura",
+     "Nivel errático",
+     "Fuga interna",
+     "Punto caliente",
+     "Pérdida de transferencia",
+     "Correa patina",
+     "Disparo eléctrico",
+     "Falla sello",
+     "Baja eficiencia",
+     "Corrosión externa",
+     "Fuga tubo",
+     "Lectura desviada",
+     "Llama inestable",
+     "Ruido rodamiento",
+     "Sin señal",
+     "Alarma comunicación",
+     "Baja producción vapor",
+     "Corrosión fondo",
+     "Fuga sello techo",
+     "Pérdida eficiencia",
+     "Respuesta lenta",
+     "Alta conductividad",
+     "Baja presión",
+     "Corrosión",
+     "Daño aislamiento",
+     "Falla quemador",
+     "Fuga boquilla",
+     "Fuga brida",
+     "Pérdida espesor"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Fuga externa",
+     "Cavitación",
+     "Bajo caudal",
+     "Falla rodamiento",
+     "No posiciona",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Oscilación",
+     "Aislamiento degradado",
+     "Fuga por asiento",
+     "Sobretemperatura",
+     "Nivel errático",
+     "Fuga interna",
+     "Punto caliente",
+     "Pérdida de transferencia",
+     "Correa patina",
+     "Disparo eléctrico",
+     "Falla sello",
+     "Baja eficiencia",
+     "Corrosión externa",
+     "Fuga tubo",
+     "Lectura desviada",
+     "Llama inestable",
+     "Ruido rodamiento",
+     "Sin señal",
+     "Alarma comunicación",
+     "Baja producción vapor",
+     "Corrosión fondo",
+     "Fuga sello techo",
+     "Pérdida eficiencia",
+     "Respuesta lenta",
+     "Alta conductividad",
+     "Baja presión",
+     "Corrosión",
+     "Daño aislamiento",
+     "Falla quemador",
+     "Fuga boquilla",
+     "Fuga brida",
+     "Pérdida espesor"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!H9:H50",
+    "estado": "Difiere",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Fuga externa",
+     "Cavitación",
+     "Bajo caudal",
+     "Falla rodamiento",
+     "No posiciona",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Oscilación",
+     "Aislamiento degradado",
+     "Fuga por asiento",
+     "Sobretemperatura",
+     "Nivel errático",
+     "Fuga interna",
+     "Punto caliente",
+     "Pérdida de transferencia",
+     "Correa patina",
+     "Disparo eléctrico",
+     "Falla sello",
+     "Baja eficiencia",
+     "Corrosión externa",
+     "Fuga tubo",
+     "Lectura desviada",
+     "Llama inestable",
+     "Ruido rodamiento",
+     "Sin señal",
+     "Alarma comunicación",
+     "Baja producción vapor",
+     "Corrosión fondo",
+     "Fuga sello techo",
+     "Pérdida eficiencia",
+     "Respuesta lenta",
+     "Alta conductividad",
+     "Baja presión",
+     "Corrosión",
+     "Daño aislamiento",
+     "Falla quemador",
+     "Fuga boquilla",
+     "Fuga brida",
+     "Pérdida espesor"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Fuga externa",
+     "Cavitación",
+     "Bajo caudal",
+     "Falla rodamiento",
+     "No posiciona",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Oscilación",
+     "Aislamiento degradado",
+     "Fuga por asiento",
+     "Sobretemperatura",
+     "Nivel errático",
+     "Fuga interna",
+     "Punto caliente",
+     "Pérdida de transferencia",
+     "Correa patina",
+     "Disparo eléctrico",
+     "Falla sello",
+     "Baja eficiencia",
+     "Corrosión externa",
+     "Fuga tubo",
+     "Lectura desviada",
+     "Llama inestable",
+     "Ruido rodamiento",
+     "Sin señal",
+     "Alarma comunicación",
+     "Baja producción vapor",
+     "Corrosión fondo",
+     "Fuga sello techo",
+     "Pérdida eficiencia",
+     "Respuesta lenta",
+     "Alta conductividad",
+     "Baja presión",
+     "Corrosión",
+     "Daño aislamiento",
+     "Falla quemador",
+     "Fuga boquilla",
+     "Fuga brida",
+     "Pérdida espesor"
+    ],
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Diagnostico_Lote!H5:H46",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "nota": "Diferencia explicada (01_Gestion_Activos_Excel_Base.xlsx): Cavitación y Bajo caudal tienen 22 avisos cada uno. En el libro, el orden de H9:H50 está escrito a mano (no es fórmula) y pone Cavitación antes; la plataforma desempata por nombre en orden de punto de código, igual que en los demás empates del mismo libro."
+  },
+  {
+   "id": "ma.orden.detencion",
+   "seccion": "Malos actores · planta",
+   "prueba": "Orden del Pareto por detencion",
+   "unidad": "modos",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Vibración alta",
+     "Alta temperatura descarga",
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Bajo caudal",
+     "Fuga externa",
+     "Alta ΔP",
+     "Baja eficiencia",
+     "Fuga tubo",
+     "Baja producción vapor",
+     "Falla sello",
+     "Llama inestable",
+     "Punto caliente",
+     "Fuga interna",
+     "No posiciona",
+     "Nivel errático",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Falla rodamiento",
+     "Alta conductividad",
+     "Oscilación",
+     "Sobretemperatura",
+     "Disparo eléctrico",
+     "Fuga por asiento",
+     "Pérdida eficiencia",
+     "Fuga brida",
+     "Fuga sello techo",
+     "Corrosión externa",
+     "Pérdida espesor",
+     "Correa patina",
+     "Corrosión",
+     "Falla quemador",
+     "Sin señal",
+     "Lectura desviada",
+     "Ruido rodamiento",
+     "Daño aislamiento",
+     "Corrosión fondo",
+     "Baja presión",
+     "Alarma comunicación",
+     "Respuesta lenta",
+     "Fuga boquilla"
+    ],
+    "excel": [
+     "Vibración alta",
+     "Alta temperatura descarga",
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Bajo caudal",
+     "Fuga externa",
+     "Alta ΔP",
+     "Baja eficiencia",
+     "Fuga tubo",
+     "Baja producción vapor",
+     "Falla sello",
+     "Llama inestable",
+     "Punto caliente",
+     "Fuga interna",
+     "No posiciona",
+     "Nivel errático",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Falla rodamiento",
+     "Alta conductividad",
+     "Oscilación",
+     "Sobretemperatura",
+     "Disparo eléctrico",
+     "Fuga por asiento",
+     "Pérdida eficiencia",
+     "Fuga brida",
+     "Fuga sello techo",
+     "Corrosión externa",
+     "Pérdida espesor",
+     "Correa patina",
+     "Corrosión",
+     "Falla quemador",
+     "Sin señal",
+     "Lectura desviada",
+     "Ruido rodamiento",
+     "Daño aislamiento",
+     "Corrosión fondo",
+     "Baja presión",
+     "Alarma comunicación",
+     "Respuesta lenta",
+     "Fuga boquilla"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!K9:K50",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Vibración alta",
+     "Alta temperatura descarga",
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Bajo caudal",
+     "Fuga externa",
+     "Alta ΔP",
+     "Baja eficiencia",
+     "Fuga tubo",
+     "Baja producción vapor",
+     "Falla sello",
+     "Llama inestable",
+     "Punto caliente",
+     "Fuga interna",
+     "No posiciona",
+     "Nivel errático",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Falla rodamiento",
+     "Alta conductividad",
+     "Oscilación",
+     "Sobretemperatura",
+     "Disparo eléctrico",
+     "Fuga por asiento",
+     "Pérdida eficiencia",
+     "Fuga brida",
+     "Fuga sello techo",
+     "Corrosión externa",
+     "Pérdida espesor",
+     "Correa patina",
+     "Corrosión",
+     "Falla quemador",
+     "Sin señal",
+     "Lectura desviada",
+     "Ruido rodamiento",
+     "Daño aislamiento",
+     "Corrosión fondo",
+     "Baja presión",
+     "Alarma comunicación",
+     "Respuesta lenta",
+     "Fuga boquilla"
+    ],
+    "excel": [
+     "Vibración alta",
+     "Alta temperatura descarga",
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Bajo caudal",
+     "Fuga externa",
+     "Alta ΔP",
+     "Baja eficiencia",
+     "Fuga tubo",
+     "Baja producción vapor",
+     "Falla sello",
+     "Llama inestable",
+     "Punto caliente",
+     "Fuga interna",
+     "No posiciona",
+     "Nivel errático",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Falla rodamiento",
+     "Alta conductividad",
+     "Oscilación",
+     "Sobretemperatura",
+     "Disparo eléctrico",
+     "Fuga por asiento",
+     "Pérdida eficiencia",
+     "Fuga brida",
+     "Fuga sello techo",
+     "Corrosión externa",
+     "Pérdida espesor",
+     "Correa patina",
+     "Corrosión",
+     "Falla quemador",
+     "Sin señal",
+     "Lectura desviada",
+     "Ruido rodamiento",
+     "Daño aislamiento",
+     "Corrosión fondo",
+     "Baja presión",
+     "Alarma comunicación",
+     "Respuesta lenta",
+     "Fuga boquilla"
+    ],
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Diagnostico_Lote!K5:K46",
+    "estado": "Coincide",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ma.orden.costo",
+   "seccion": "Malos actores · planta",
+   "prueba": "Orden del Pareto por costo",
+   "unidad": "modos",
+   "poblacion": "Cohorte 2025, planta",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Vibración alta",
+     "Fuga externa",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Cavitación",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Baja producción vapor",
+     "No posiciona",
+     "Nivel errático",
+     "Punto caliente",
+     "Fuga interna",
+     "Baja eficiencia",
+     "Falla rodamiento",
+     "Falla sello",
+     "Fuga por asiento",
+     "Llama inestable",
+     "Sobretemperatura",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Fuga tubo",
+     "Oscilación",
+     "Sin señal",
+     "Pérdida eficiencia",
+     "Disparo eléctrico",
+     "Ruido rodamiento",
+     "Lectura desviada",
+     "Corrosión externa",
+     "Respuesta lenta",
+     "Corrosión fondo",
+     "Alta conductividad",
+     "Correa patina",
+     "Fuga brida",
+     "Falla quemador",
+     "Fuga sello techo",
+     "Corrosión",
+     "Baja presión",
+     "Alarma comunicación",
+     "Pérdida espesor",
+     "Daño aislamiento",
+     "Fuga boquilla"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Vibración alta",
+     "Fuga externa",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Cavitación",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Baja producción vapor",
+     "No posiciona",
+     "Nivel errático",
+     "Punto caliente",
+     "Fuga interna",
+     "Baja eficiencia",
+     "Falla rodamiento",
+     "Falla sello",
+     "Fuga por asiento",
+     "Llama inestable",
+     "Sobretemperatura",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Fuga tubo",
+     "Oscilación",
+     "Sin señal",
+     "Pérdida eficiencia",
+     "Disparo eléctrico",
+     "Ruido rodamiento",
+     "Lectura desviada",
+     "Corrosión externa",
+     "Respuesta lenta",
+     "Corrosión fondo",
+     "Alta conductividad",
+     "Correa patina",
+     "Fuga brida",
+     "Falla quemador",
+     "Fuga sello techo",
+     "Corrosión",
+     "Baja presión",
+     "Alarma comunicación",
+     "Pérdida espesor",
+     "Daño aislamiento",
+     "Fuga boquilla"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Malos_Actores!N9:N50",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Vibración alta",
+     "Fuga externa",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Cavitación",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Baja producción vapor",
+     "No posiciona",
+     "Nivel errático",
+     "Punto caliente",
+     "Fuga interna",
+     "Baja eficiencia",
+     "Falla rodamiento",
+     "Falla sello",
+     "Fuga por asiento",
+     "Llama inestable",
+     "Sobretemperatura",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Fuga tubo",
+     "Oscilación",
+     "Sin señal",
+     "Pérdida eficiencia",
+     "Disparo eléctrico",
+     "Ruido rodamiento",
+     "Lectura desviada",
+     "Corrosión externa",
+     "Respuesta lenta",
+     "Corrosión fondo",
+     "Alta conductividad",
+     "Correa patina",
+     "Fuga brida",
+     "Falla quemador",
+     "Fuga sello techo",
+     "Corrosión",
+     "Baja presión",
+     "Alarma comunicación",
+     "Pérdida espesor",
+     "Daño aislamiento",
+     "Fuga boquilla"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Vibración alta",
+     "Fuga externa",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Cavitación",
+     "Alta temperatura descarga",
+     "Alta ΔP",
+     "Baja producción vapor",
+     "No posiciona",
+     "Nivel errático",
+     "Punto caliente",
+     "Fuga interna",
+     "Baja eficiencia",
+     "Falla rodamiento",
+     "Falla sello",
+     "Fuga por asiento",
+     "Llama inestable",
+     "Sobretemperatura",
+     "Pérdida de transferencia",
+     "Aislamiento degradado",
+     "Fuga tubo",
+     "Oscilación",
+     "Sin señal",
+     "Pérdida eficiencia",
+     "Disparo eléctrico",
+     "Ruido rodamiento",
+     "Lectura desviada",
+     "Corrosión externa",
+     "Respuesta lenta",
+     "Corrosión fondo",
+     "Alta conductividad",
+     "Correa patina",
+     "Fuga brida",
+     "Falla quemador",
+     "Fuga sello techo",
+     "Corrosión",
+     "Baja presión",
+     "Alarma comunicación",
+     "Pérdida espesor",
+     "Daño aislamiento",
+     "Fuga boquilla"
+    ],
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Diagnostico_Lote!N5:N46",
+    "estado": "Coincide",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.N",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Bombas · N avisos",
+   "unidad": "avisos",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts (familia Bomba centrífuga)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 134,
+    "excel": 134,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!C5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 135,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.Q",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Bombas · Q modos",
+   "unidad": "modos",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts (familia Bomba centrífuga)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 5,
+    "excel": 5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!D5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.D",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Bombas · D horas",
+   "unidad": "h",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts (familia Bomba centrífuga)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 947.4,
+    "excel": 947.4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!E5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 953.4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.cutN",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Bombas · corte N/Q",
+   "unidad": "avisos/modo",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts (familia Bomba centrífuga)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 26.8,
+    "excel": 26.8,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!A5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 27,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.cutD",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Bombas · corte D/N",
+   "unidad": "h/aviso",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts (familia Bomba centrífuga)",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7.070149253731343,
+    "excel": 7.070149253731343,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!B5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7.062222222222222,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.orden.frecuencia",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Orden del Pareto por frecuencia",
+   "unidad": "modos",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Cavitación",
+     "Bajo caudal"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Cavitación",
+     "Bajo caudal"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!H9:H13",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Vibración alta",
+     "Cavitación",
+     "Bajo caudal"
+    ],
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.orden.detencion",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Orden del Pareto por detencion",
+   "unidad": "modos",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Vibración alta",
+     "Bajo caudal"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Vibración alta",
+     "Bajo caudal"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!K9:K13",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Cavitación",
+     "Vibración alta",
+     "Bajo caudal"
+    ],
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bo.orden.costo",
+   "seccion": "Malos actores · bombas centrífugas",
+   "prueba": "Orden del Pareto por costo",
+   "unidad": "modos",
+   "poblacion": "Familia Bomba centrífuga",
+   "periodo": "Cohorte correctiva cerrada 2025",
+   "fuente": {
+    "motor": "src/core/badActors.ts",
+    "archivos": "00_Descarga_CMMS.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Vibración alta",
+     "Cavitación"
+    ],
+    "excel": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Vibración alta",
+     "Cavitación"
+    ],
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Bombas!N9:N13",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": [
+     "Temperatura rodamiento alta",
+     "Fuga sello mecánico",
+     "Bajo caudal",
+     "Vibración alta",
+     "Cavitación"
+    ],
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5840,
+    "excel": 5840,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5840,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5505.5,
+    "excel": 5505.5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5505.5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 180.5,
+    "excel": 180.5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 180.5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 13,
+    "excel": 13,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 13,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 2.3612750885478158,
+    "excel": 2.3612750885478158,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2.3612750885478158,
+    "excel": 2.3612750885478158,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C21",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 423.5,
+    "excel": 423.5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 423.5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-600-P-009.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-600-P-009 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9690924657534247,
+    "excel": 0.9690924657534247,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.9690924657534247,
+    "excel": 0.9690924657534247,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!C22",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7300,
+    "excel": 7300,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7300,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 6983.799999999999,
+    "excel": 6983.799999999999,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 6983.799999999999,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 162.2,
+    "excel": 162.2,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 162.2,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 10,
+    "excel": 10,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 10,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 1.4318852200807586,
+    "excel": 1.4318852200807586,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1.4318852200807586,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 698.3799999999999,
+    "excel": 698.3799999999999,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 698.3799999999999,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-P-029.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-P-029 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9777808219178082,
+    "excel": 0.9777808219178082,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.9777808219178082,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5840,
+    "excel": 5840,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5840,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5584.599999999999,
+    "excel": 5584.599999999999,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5584.599999999999,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 101.4,
+    "excel": 101.4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 101.4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 9,
+    "excel": 9,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 1.6115746875335746,
+    "excel": 1.6115746875335746,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1.6115746875335746,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 620.5111111111111,
+    "excel": 620.5111111111111,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 620.5111111111111,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-P-036.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-P-036 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9826369863013699,
+    "excel": 0.98263698630137,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H7",
+    "estado": "Coincide",
+    "diferencia": -1.1102230246251565e-16
+   },
+   "lote": {
+    "plataforma": 0.9826369863013699,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 4380,
+    "excel": 4380,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4380,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 4131.7,
+    "excel": 4131.7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4131.7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 94.3,
+    "excel": 94.3,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 94.3,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 9,
+    "excel": 9,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 2.1782801268243097,
+    "excel": 2.1782801268243097,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2.1782801268243097,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 459.0777777777778,
+    "excel": 459.0777777777778,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 459.0777777777778,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-500-P-028.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-500-P-028 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9784703196347032,
+    "excel": 0.9784703196347031,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H8",
+    "estado": "Coincide",
+    "diferencia": 1.1102230246251565e-16
+   },
+   "lote": {
+    "plataforma": 0.9784703196347032,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7300,
+    "excel": 7300,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7300,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 6976.099999999999,
+    "excel": 6976.099999999999,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 6976.099999999999,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 169.89999999999998,
+    "excel": 169.89999999999998,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 169.89999999999998,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 5,
+    "excel": 5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.716732844999355,
+    "excel": 0.716732844999355,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.716732844999355,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 1395.2199999999998,
+    "excel": 1395.2199999999998,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G9",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1395.2199999999998,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-300-K-010.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-300-K-010 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9767260273972602,
+    "excel": 0.9767260273972603,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H9",
+    "estado": "Coincide",
+    "diferencia": -1.1102230246251565e-16
+   },
+   "lote": {
+    "plataforma": 0.9767260273972602,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.req",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · horas requeridas",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 6570,
+    "excel": 6570,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!B10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 6570,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.marcha",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · horas de marcha",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 6253.8,
+    "excel": 6253.8,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!C10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 6253.8,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.indisp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · horas indisponibles",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 162.2,
+    "excel": 162.2,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!D10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 162.2,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.eventos",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · eventos confirmados",
+   "unidad": "eventos",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 4,
+    "excel": 4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!E10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.tasa",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · tasa de fallas",
+   "unidad": "fallas/1.000 h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.6396111164412037,
+    "excel": 0.6396111164412037,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!F10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.6396111164412037,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.mtbf",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · MTBF",
+   "unidad": "h",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 1563.45,
+    "excel": 1563.45,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!G10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1563.45,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "piloto:U-100-K-008.disp",
+   "seccion": "Indicadores de los seis pilotos",
+   "prueba": "U-100-K-008 · disponibilidad",
+   "unidad": "fracción",
+   "poblacion": "CSV 02 y 03, 2025",
+   "periodo": "Ocurrencias y exposición 2025",
+   "fuente": {
+    "motor": "src/core/pilots.ts",
+    "archivos": "02_Parte_operacion.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.9753120243531203,
+    "excel": 0.9753120243531203,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Indicadores!H10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.9753120243531203,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.abc",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · A/B/C",
+   "unidad": "clase",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "B",
+    "excel": "B",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!C5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "B",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.eventos",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · eventos confirmados 2025",
+   "unidad": "eventos",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 6,
+    "excel": 6,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!J5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 6,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.frecuencia",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · nivel de frecuencia",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 5,
+    "excel": 5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!D5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.seguridad",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · seguridad",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 2,
+    "excel": 2,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!E5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.ambiente",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · ambiente",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 2,
+    "excel": 2,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!F5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.produccion",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · producción",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 4,
+    "excel": 4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!G5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.riesgo",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · riesgo",
+   "unidad": "puntos",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 20,
+    "excel": 20,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!H5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 20,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.clase",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · clase",
+   "unidad": "clase",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Crítico",
+    "excel": "Crítico",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!K5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Crítico",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-600-P-009.escalamiento",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-600-P-009 · Cavitación · escalamiento",
+   "unidad": "texto",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Sin escalamiento automático",
+    "excel": "Sin escalamiento automático",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!I5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Sin escalamiento automático",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.abc",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · A/B/C",
+   "unidad": "clase",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "A",
+    "excel": "A",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!C6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "A",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.eventos",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · eventos confirmados 2025",
+   "unidad": "eventos",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 2,
+    "excel": 2,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!J6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.frecuencia",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · nivel de frecuencia",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 3,
+    "excel": 3,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!D6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 3,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.seguridad",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · seguridad",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 5,
+    "excel": 5,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!E6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.ambiente",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · ambiente",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 4,
+    "excel": 4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!F6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.produccion",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · producción",
+   "unidad": "nivel",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 4,
+    "excel": 4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!G6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.riesgo",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · riesgo",
+   "unidad": "puntos",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": 15,
+    "excel": 15,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!H6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 15,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.clase",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · clase",
+   "unidad": "clase",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Alto",
+    "excel": "Alto",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!K6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Alto",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "esc:U-100-K-008.escalamiento",
+   "seccion": "Matriz de criticidad",
+   "prueba": "U-100-K-008 · Falla sello · escalamiento",
+   "unidad": "texto",
+   "poblacion": "CSV 01 y 03",
+   "periodo": "Fallas confirmadas 2025",
+   "fuente": {
+    "motor": "src/core/criticality.ts",
+    "archivos": "01_Maestro_activos.csv + 03_Fallas_confirmadas.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Escalar a revisión técnica",
+    "excel": "Escalar a revisión técnica",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Criticidad_FMECA!I6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Escalar a revisión técnica",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-01.rama",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-01 · consecuencia RCM (rama del diagrama)",
+   "unidad": "texto",
+   "poblacion": "Respuestas H/S/E/O de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "S/E",
+    "excel": "S/E",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!E5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "S/E",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-01.ruta",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-01 · ruta RCM",
+   "unidad": "texto",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "S1 No → S2 No → S3 No → S4 No",
+    "excel": "S1 No → S2 No → S3 No → S4 No",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!G5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "S1 No → S2 No → S3 No → S4 No",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-01.politica",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-01 · política (salida del diagrama)",
+   "unidad": "texto",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Rediseño obligatorio",
+    "excel": "Rediseño obligatorio",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!B12",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Rediseño obligatorio",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-02.rama",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-02 · consecuencia RCM (rama del diagrama)",
+   "unidad": "texto",
+   "poblacion": "Respuestas H/S/E/O de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "H",
+    "excel": "H",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!E6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "H",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-02.ruta",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-02 · ruta RCM",
+   "unidad": "texto",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+    "excel": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!G6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "rcm:K08-02.politica",
+   "seccion": "Rutas RCM II",
+   "prueba": "K08-02 · política (salida del diagrama)",
+   "unidad": "texto",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "periodo": "—",
+   "fuente": {
+    "motor": "src/core/rcm.ts (Diagrama_RCM_II.pdf)",
+    "archivos": "Decision_RCM del Excel del grupo"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Búsqueda de fallas provisional",
+    "excel": "Búsqueda de fallas provisional",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Decision_RCM!B13",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Búsqueda de fallas provisional",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Mecánica.pendientes",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Mecánica · HH pendientes",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 44,
+    "excel": 44,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!B5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 44,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Mecánica.listas",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Mecánica · HH listas",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 26,
+    "excel": 26,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!C5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 26,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Mecánica.capacidad",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Mecánica · capacidad semanal",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 60,
+    "excel": 60,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 60,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Mecánica.total",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Mecánica · backlog total",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.7333333333333333,
+    "excel": 0.7333333333333333,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.7333333333333333,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Mecánica.listo",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Mecánica · backlog listo",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.43333333333333335,
+    "excel": 0.43333333333333335,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F5",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.43333333333333335,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Eléctrica.pendientes",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Eléctrica · HH pendientes",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7,
+    "excel": 7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!B6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Eléctrica.listas",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Eléctrica · HH listas",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7,
+    "excel": 7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!C6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Eléctrica.capacidad",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Eléctrica · capacidad semanal",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 30,
+    "excel": 30,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 30,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Eléctrica.total",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Eléctrica · backlog total",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.23333333333333334,
+    "excel": 0.23333333333333334,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.23333333333333334,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Eléctrica.listo",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Eléctrica · backlog listo",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.23333333333333334,
+    "excel": 0.23333333333333334,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F6",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.23333333333333334,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Instrumentación.pendientes",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Instrumentación · HH pendientes",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 11,
+    "excel": 11,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!B7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 11,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Instrumentación.listas",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Instrumentación · HH listas",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 7,
+    "excel": 7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!C7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Instrumentación.capacidad",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Instrumentación · capacidad semanal",
+   "unidad": "HH",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 30,
+    "excel": 30,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 30,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Instrumentación.total",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Instrumentación · backlog total",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.36666666666666664,
+    "excel": 0.36666666666666664,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.36666666666666664,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "bl:Instrumentación.listo",
+   "seccion": "Backlog por especialidad",
+   "prueba": "Instrumentación · backlog listo",
+   "unidad": "semanas",
+   "poblacion": "Semana 05–09/01/2026",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.23333333333333334,
+    "excel": 0.23333333333333334,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.23333333333333334,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-01.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Programada",
+    "excel": "Programada",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I11",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Programada",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-01.fecha",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · fecha",
+   "unidad": "fecha",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "2026-01-05",
+    "excel": "2026-01-05",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D11",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "2026-01-05",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-01.inicio",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · inicio",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "08:00",
+    "excel": "08:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E11",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "08:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-01.fin",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · fin",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "12:00",
+    "excel": "12:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F11",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "12:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-01.hh",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · hh",
+   "unidad": "HH",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 8,
+    "excel": 8,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!H11",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 8,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-02.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-02 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Diferida",
+    "excel": "Diferida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I12",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Diferida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-03.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-03 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Retenida",
+    "excel": "Retenida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I13",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Retenida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-04.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-04 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Diferida",
+    "excel": "Diferida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I14",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Diferida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-05.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Programada",
+    "excel": "Programada",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I15",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Programada",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-05.fecha",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · fecha",
+   "unidad": "fecha",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "2026-01-06",
+    "excel": "2026-01-06",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D15",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "2026-01-06",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-05.inicio",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · inicio",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "08:00",
+    "excel": "08:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E15",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "08:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-05.fin",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · fin",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "12:00",
+    "excel": "12:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F15",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "12:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-05.hh",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · hh",
+   "unidad": "HH",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 4,
+    "excel": 4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!H15",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-06.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-06 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Retenida",
+    "excel": "Retenida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I16",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Retenida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-07.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Programada",
+    "excel": "Programada",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I17",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Programada",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-07.fecha",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · fecha",
+   "unidad": "fecha",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "2026-01-07",
+    "excel": "2026-01-07",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D17",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "2026-01-07",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-07.inicio",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · inicio",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "08:00",
+    "excel": "08:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E17",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "08:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-07.fin",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · fin",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "11:00",
+    "excel": "11:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F17",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "11:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-07.hh",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · hh",
+   "unidad": "HH",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 3,
+    "excel": 3,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!H17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 3,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-08.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-08 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Diferida",
+    "excel": "Diferida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I18",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Diferida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-09.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-09 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Retenida",
+    "excel": "Retenida",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I19",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Retenida",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-10.estado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · estado",
+   "unidad": "estado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Programada",
+    "excel": "Programada",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!I20",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Programada",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-10.fecha",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · fecha",
+   "unidad": "fecha",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "2026-01-09",
+    "excel": "2026-01-09",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!D20",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "2026-01-09",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-10.inicio",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · inicio",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "08:00",
+    "excel": "08:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!E20",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "08:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-10.fin",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · fin",
+   "unidad": "hora",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "13:00",
+    "excel": "13:00",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!F20",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "13:00",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "ot:TF-10.hh",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · hh",
+   "unidad": "HH",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 10,
+    "excel": 10,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!H20",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 10,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cot:TF-01.resultado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-01 · comprobación",
+   "unidad": "resultado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Cumple",
+    "excel": "Cumple",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_OT!T5",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Cumple",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cot:TF-05.resultado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-05 · comprobación",
+   "unidad": "resultado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Cumple",
+    "excel": "Cumple",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_OT!T6",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Cumple",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cot:TF-07.resultado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-07 · comprobación",
+   "unidad": "resultado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Cumple",
+    "excel": "Cumple",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_OT!T7",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Cumple",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "cot:TF-10.resultado",
+   "seccion": "Programa 05–09/01/2026",
+   "prueba": "TF-10 · comprobación",
+   "unidad": "resultado",
+   "poblacion": "Programa propuesto",
+   "periodo": "Semana 05–09/01/2026",
+   "fuente": {
+    "motor": "src/core/planning.ts",
+    "archivos": "04_Cartera_OT.csv + 05_Capacidad_semanal.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": "Cumple",
+    "excel": "Cumple",
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Control_OT!T8",
+    "estado": "Coincide",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": "Cumple",
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.H0",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · H0 detención histórica",
+   "unidad": "h/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 9.7,
+    "excel": 9.7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B7",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9.7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.C0",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · C0 costo directo histórico",
+   "unidad": "CLP/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 1229981,
+    "excel": 1229981,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B8",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 1229981,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.rf",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · rf",
+   "unidad": "fracción",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.4,
+    "excel": 0.4,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B10",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.4,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.rd",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · rd",
+   "unidad": "fracción",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.1,
+    "excel": 0.1,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B11",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.1,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.s",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · s",
+   "unidad": "fracción",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 0.85,
+    "excel": 0.85,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B12",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0.85,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.m",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · m margen perdido",
+   "unidad": "CLP/h",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 470000,
+    "excel": 470000,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B13",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 470000,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.ctrat",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · Costo anual del tratamiento",
+   "unidad": "CLP/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 5100000,
+    "excel": 5100000,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B14",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5100000,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.H1",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · H1 detención esperada",
+   "unidad": "h/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5.2379999999999995,
+    "excel": 5.2379999999999995,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B16",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5.2379999999999995,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.L0",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · L0 pérdida base",
+   "unidad": "CLP/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 5105131,
+    "excel": 5105131,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B17",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5105131,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.L1",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · L1 pérdida con intervención",
+   "unidad": "CLP/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 2830569.5999999996,
+    "excel": 2830569.5999999996,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B18",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 2830569.5999999996,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.beneficio",
+   "seccion": "Evaluación económica",
+   "prueba": "U-100-K-008 · Falla sello · Beneficio neto anual",
+   "unidad": "CLP/año",
+   "poblacion": "Cohorte del mismo equipo y modo; supuestos CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": -2825438.5999999996,
+    "excel": -2825438.5999999996,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B19",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": -2825438.5999999996,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.borde0.H1",
+   "seccion": "Evaluación económica",
+   "prueba": "Borde: sin mejoras y sin costo · H1",
+   "unidad": "h/año",
+   "poblacion": "rf = rd = 0, Ctrat = 0",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 9.7,
+    "excel": 9.7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B27",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9.7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.borde0.beneficio",
+   "seccion": "Evaluación económica",
+   "prueba": "Borde: sin mejoras y sin costo · beneficio",
+   "unidad": "CLP/año",
+   "poblacion": "rf = rd = 0, Ctrat = 0",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!C27",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.borde1.H1",
+   "seccion": "Evaluación económica",
+   "prueba": "Borde: sin mejoras con costo · H1",
+   "unidad": "h/año",
+   "poblacion": "rf = rd = 0",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 9.7,
+    "excel": 9.7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!B28",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9.7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "eco:U-100-K-008|Falla sello.borde1.beneficio",
+   "seccion": "Evaluación económica",
+   "prueba": "Borde: sin mejoras con costo · beneficio",
+   "unidad": "CLP/año",
+   "poblacion": "rf = rd = 0",
+   "periodo": "Cohorte 2025 del equipo y modo · CLP/año",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 1,
+   "base": {
+    "plataforma": -5100000,
+    "excel": -5100000,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Economia!C28",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": -5100000,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "seg.linea_base",
+   "seccion": "Seguimiento",
+   "prueba": "Línea base del indicador de efecto",
+   "unidad": "h/año",
+   "poblacion": "Mismo equipo y modo, cohorte 2025",
+   "periodo": "Cohorte 2025 del equipo y modo",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 9.7,
+    "excel": 9.7,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!B26",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 9.7,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "seg.meta",
+   "seccion": "Seguimiento",
+   "prueba": "Meta del indicador de efecto",
+   "unidad": "h/año",
+   "poblacion": "H1 con los supuestos del CSV 06",
+   "periodo": "Cohorte 2025 del equipo y modo",
+   "fuente": {
+    "motor": "src/core/economics.ts",
+    "archivos": "00_Descarga_CMMS.csv + 06_Tratamientos.csv"
+   },
+   "tolerancia": 0.000001,
+   "base": {
+    "plataforma": 5.2379999999999995,
+    "excel": 5.2379999999999995,
+    "celda": "01_Gestion_Activos_Excel_Base.xlsx!Programa!C26",
+    "estado": "Coincide",
+    "diferencia": 0
+   },
+   "lote": {
+    "plataforma": 5.2379999999999995,
+    "excel": null,
+    "celda": null,
+    "estado": "Sin control en el libro",
+    "diferencia": null
+   }
+  },
+  {
+   "id": "lote:fila1.duplicado",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 1 del lote (4509001) · duplicado exacto",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!F5",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila1.aceptada",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 1 del lote (4509001) · aceptada en la base",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!G5",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila1.en_cohorte",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 1 del lote (4509001) · en la cohorte cerrada",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!H5",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila1.en_mezcla",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 1 del lote (4509001) · en la mezcla de OT cerradas",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!I5",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila1.pendiente",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 1 del lote (4509001) · pendiente al corte",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!J5",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila2.duplicado",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 2 del lote (4509002) · duplicado exacto",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!F6",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila2.aceptada",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 2 del lote (4509002) · aceptada en la base",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!G6",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila2.en_cohorte",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 2 del lote (4509002) · en la cohorte cerrada",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!H6",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila2.en_mezcla",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 2 del lote (4509002) · en la mezcla de OT cerradas",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!I6",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila2.pendiente",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 2 del lote (4509002) · pendiente al corte",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!J6",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila3.duplicado",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 3 del lote (4509003) · duplicado exacto",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!F7",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila3.aceptada",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 3 del lote (4509003) · aceptada en la base",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!G7",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila3.en_cohorte",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 3 del lote (4509003) · en la cohorte cerrada",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!H7",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila3.en_mezcla",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 3 del lote (4509003) · en la mezcla de OT cerradas",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!I7",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila3.pendiente",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 3 del lote (4509003) · pendiente al corte",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!J7",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila4.duplicado",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 4 del lote (4509001) · duplicado exacto",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 1,
+    "excel": 1,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!F8",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila4.aceptada",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 4 del lote (4509001) · aceptada en la base",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!G8",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila4.en_cohorte",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 4 del lote (4509001) · en la cohorte cerrada",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!H8",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila4.en_mezcla",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 4 del lote (4509001) · en la mezcla de OT cerradas",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!I8",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  },
+  {
+   "id": "lote:fila4.pendiente",
+   "seccion": "Lote 07 por fila",
+   "prueba": "Registro 4 del lote (4509001) · pendiente al corte",
+   "unidad": "indicador 0/1",
+   "poblacion": "CSV 07 sobre la base",
+   "periodo": "2025",
+   "fuente": {
+    "motor": "src/core/engine.ts (lote 07)",
+    "archivos": "00_Descarga_CMMS.csv + 07_Lote_prueba.csv"
+   },
+   "tolerancia": 0,
+   "base": {
+    "plataforma": null,
+    "excel": null,
+    "celda": null,
+    "estado": "No aplica",
+    "diferencia": null
+   },
+   "lote": {
+    "plataforma": 0,
+    "excel": 0,
+    "celda": "02_Gestion_Activos_Ensayo_Lote.xlsx!Prueba_Lote!J8",
+    "estado": "Coincide",
+    "diferencia": 0
+   }
+  }
+ ],
+ "matrizOtrosEscenarios": [
+  {
+   "equipo": "U-100-P-029",
+   "modo": "Fuga sello mecánico",
+   "abc": "A",
+   "eventos": 2,
+   "frecuencia": 3,
+   "seguridad": 4,
+   "ambiente": 4,
+   "produccion": 4,
+   "severidad": 4,
+   "riesgo": 12,
+   "clase": "Alto",
+   "escalamiento": false
+  },
+  {
+   "equipo": "U-300-P-036",
+   "modo": "Fuga sello mecánico",
+   "abc": "B",
+   "eventos": 3,
+   "frecuencia": 4,
+   "seguridad": 3,
+   "ambiente": 4,
+   "produccion": 3,
+   "severidad": 4,
+   "riesgo": 16,
+   "clase": "Crítico",
+   "escalamiento": false
+  },
+  {
+   "equipo": "U-500-P-028",
+   "modo": "Temperatura rodamiento alta",
+   "abc": "B",
+   "eventos": 5,
+   "frecuencia": 5,
+   "seguridad": 2,
+   "ambiente": 2,
+   "produccion": 3,
+   "severidad": 3,
+   "riesgo": 15,
+   "clase": "Alto",
+   "escalamiento": false
+  },
+  {
+   "equipo": "U-300-K-010",
+   "modo": "Alta temperatura descarga",
+   "abc": "B",
+   "eventos": 2,
+   "frecuencia": 3,
+   "seguridad": 4,
+   "ambiente": 3,
+   "produccion": 4,
+   "severidad": 4,
+   "riesgo": 12,
+   "clase": "Alto",
+   "escalamiento": false
+  }
+ ],
+ "rutasRCM": [
+  {
+   "id": "K08-01",
+   "equipo": "U-100-K-008",
+   "modo": "Falla sello",
+   "respuestasHSEO": "H Sí (provisional). S Sí. E y O no aplican en esta ruta.",
+   "rama": "S/E",
+   "rutaExcel": "S1 No → S2 No → S3 No → S4 No",
+   "rutaDiagrama": "S1 No → S2 No → S3 No → S4 No",
+   "salida": "Rediseño obligatorio",
+   "politicaExcel": "Rediseño obligatorio",
+   "politicaDiagrama": "Rediseño obligatorio",
+   "criterios": [
+    "En seguridad o ambiente, la tarea debe reducir el riesgo a un nivel tolerable."
+   ],
+   "problemasConElDiagrama": [],
+   "tarea": "Abrir acción de ingeniería y definir alcance de TF-09.",
+   "intervalo": "Inmediato por seguridad 5; antes de liberar TF-09.",
+   "baseIntervalo": "Escalamiento por consecuencia, sin intervalo periódico justificable.",
+   "responsableExcel": "Ingeniería de confiabilidad + proceso",
+   "recursos": "4 HH de ingeniería estimadas; independientes de capacidad de talleres. TF-09 prevé 10 HH mecánicas.",
+   "aceptacion": "Alternativas comparadas, riesgo residual y criterios de liberación aprobados.",
+   "escalamiento": "Escalar a jefatura y responsable de seguridad de procesos.",
+   "estado": "Propuesta pendiente de aprobación",
+   "ot": "TF-09",
+   "datoPendiente": "Ingeniería debe verificar detectabilidad, riesgo residual y especificación del sello.",
+   "origen": "Decision_RCM!fila 5"
+  },
+  {
+   "id": "K08-02",
+   "equipo": "U-100-K-008",
+   "modo": "Fallo oculto de la cadena alarma–aislamiento",
+   "respuestasHSEO": "H No. S, E y O no aplican en esta ruta.",
+   "rama": "H",
+   "rutaExcel": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+   "rutaDiagrama": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+   "salida": "Búsqueda de fallas",
+   "politicaExcel": "Búsqueda de fallas provisional",
+   "politicaDiagrama": "Búsqueda de fallas provisional",
+   "criterios": [
+    "Búsqueda: intervalo basado en la disponibilidad de la protección."
+   ],
+   "problemasConElDiagrama": [],
+   "tarea": "TF-06: prueba documentada de alarma y aislamiento ante demanda simulada.",
+   "intervalo": "Primera prueba tras aprobar permiso y ventana; repetir según disponibilidad requerida.",
+   "baseIntervalo": "Con tasa peligrosa λ y baja demanda, indisponibilidad media ≈ λT/2. Definir T con objetivo y cobertura verificados.",
+   "responsableExcel": "Instrumentación + operador responsable",
+   "recursos": "1 instrumentista × 4 h = 4 HH; protocolo, equipo de prueba y registro autorizado.",
+   "aceptacion": "Alarma y aislamiento cumplen secuencia y tiempo de la especificación aprobada; registrar restitución.",
+   "escalamiento": "Si falla o no se puede probar: informar a Operaciones e Ingeniería para evaluar riesgo y rediseño.",
+   "estado": "Permiso, tiempo objetivo, cobertura y λ pendientes",
+   "ot": "TF-06",
+   "datoPendiente": "¹Viabilidad condicionada a procedimiento autorizado y prueba representativa. Si H4 resulta No: H5 Sí → rediseño obligatorio.",
+   "origen": "Decision_RCM!fila 6"
+  }
+ ],
+ "seguimientoExcel": [
+  {
+   "indicador": "Efecto · Detención atribuible a Falla sello en U-100-K-008",
+   "formula": "Suma Downtime_h del mismo equipo y modo en la ventana anual.",
+   "lineaBase": 9.7,
+   "meta": 5.2379999999999995,
+   "unidad": "h/año",
+   "responsable": "Confiabilidad",
+   "plazo": "12 meses desde implementar el tratamiento",
+   "frecuencia": "Trimestral con cierre anual",
+   "origen": "Programa!fila 26"
+  },
+  {
+   "indicador": "Ejecución · Pruebas TF-06 aprobadas en la ventana",
+   "formula": "Pruebas terminadas con acta aprobada ÷ pruebas programadas en la ventana. Sin programadas: no estimable.",
+   "lineaBase": "Línea base no disponible. Levantar del acta y cartera autorizada.",
+   "meta": "100 % de pruebas autorizadas con aceptación y restitución",
+   "unidad": "%",
+   "responsable": "Instrumentación y Operaciones",
+   "plazo": "Primera ventana autorizada",
+   "frecuencia": "Por ventana y revisión mensual",
+   "origen": "Programa!fila 27"
+  }
+ ],
+ "lote": {
+  "filasLote": 4,
+  "efectos": [
+   {
+    "archivo": "07_Lote_prueba.csv",
+    "fila": 1,
+    "ot": "4509001",
+    "aviso": "8709001",
+    "equipo": "U-600-P-021",
+    "efecto": "Ingresa a la cohorte cerrada",
+    "detalle": "Suma 1 aviso, 6 h y 1200000 CLP."
+   },
+   {
+    "archivo": "07_Lote_prueba.csv",
+    "fila": 2,
+    "ot": "4509002",
+    "aviso": "",
+    "equipo": "U-600-P-021",
+    "efecto": "Fuera de la cohorte (no correctivo o planificado)",
+    "detalle": "Preventivo / Planificado = Sí. Solo aparece en el resumen por tipo."
+   },
+   {
+    "archivo": "07_Lote_prueba.csv",
+    "fila": 3,
+    "ot": "4509003",
+    "aviso": "8709002",
+    "equipo": "U-600-P-021",
+    "efecto": "Pendiente al corte",
+    "detalle": "Estado ABIERTA, sin cierre acreditado: suma 1 pendiente."
+   },
+   {
+    "archivo": "07_Lote_prueba.csv",
+    "fila": 4,
+    "ot": "4509001",
+    "aviso": "8709001",
+    "equipo": "U-600-P-021",
+    "efecto": "Descartado: duplicado exacto",
+    "detalle": "Igual en los 25 campos a 07_Lote_prueba.csv#1. Se cuenta una vez."
+   }
+  ],
+  "reaplicar": {
+   "primeraVez": true,
+   "segundaVez": false,
+   "huellas": 1,
+   "huella": "8b8a9d51"
+  }
+ },
+ "economia": {
+  "hoja": "Economia",
+  "registro": "OT 4501162 / aviso 8700439",
+  "tratamiento": "Validación del control de fugas y estrategia de sellado",
+  "interpretacion": "El beneficio estimado es negativo bajo las reducciones del escenario y el supuesto de costo directo constante por evento. El escalamiento por seguridad 5 sigue vigente. El tratamiento económico y la prueba de protección TF-06 responden a objetivos distintos."
+ }
+}
