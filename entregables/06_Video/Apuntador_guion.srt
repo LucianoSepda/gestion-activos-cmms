@@ -1,0 +1,29 @@
+1
+00:00:00,000 --> 00:01:00,000
+[Voz A · [PENDIENTE: nombre]] Problema, objetivo y alcance
+La planta debe decidir qué fallas investigar, qué OT programar con la capacidad disponible y cómo comprobar la mejora. Analizamos 1.587 filas del CMMS 2025 y defendemos una intervención en U-100-K-008 · Falla sello.
+
+2
+00:01:00,000 --> 00:03:00,000
+[Voz A · [PENDIENTE: nombre] (1:00–2:00) y Voz B · [PENDIENTE: nombre] (2:00–3:00)] Calidad de datos, OT de origen e indicador contra Excel
+Tratamiento de calidad: 106 OT con fin anterior al inicio se excluyen; quedan 1.481 filas aceptadas. Indicador: detención de la cohorte = 2.580,5 h (327 avisos cerrados), igual en Excel y en la plataforma.
+
+3
+00:03:00,000 --> 00:05:00,000
+[Voz B · [PENDIENTE: nombre]] Pareto, Jack Knife, criticidad y prioridad
+Temperatura rodamiento alta lidera frecuencia (34 avisos) y costo; Vibración alta pasa a primera en detención (249,9 h). Cortes del Jack Knife: 7,79 avisos/modo y 7,89 h/aviso. U-600-P-009 tiene riesgo 20, pero U-100-K-008 se prioriza por seguridad 5 (escalamiento).
+
+4
+00:05:00,000 --> 00:07:00,000
+[Voz C · [PENDIENTE: nombre]] Un modo FMECA, su ruta RCM, acción, recursos y seguimiento
+K08-02 (falla oculta de la cadena alarma–aislamiento): ruta H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio. → Búsqueda de fallas provisional. Acción: OT TF-06, 4 HH de instrumentación, retenida por permiso. Seguimiento: detención por Falla sello con línea base 9,7 h/año y meta 5,24 h/año (estimación).
+
+5
+00:07:00,000 --> 00:10:00,000
+[Voz D · [PENDIENTE: nombre] (7:00–8:30) y Voz C · [PENDIENTE: nombre] (8:30–10:00)] Carga base, cambio de filtro y lote
+Predicción antes de cargar: el correctivo cerrado suma 1 aviso, 6 h y 1.200.000 CLP; la preventiva queda fuera; el aviso abierto suma un pendiente; el duplicado exacto se cuenta una vez. Observado: 327 → 328 avisos, 2.580,5 → 2.586,5 h, pendientes 55 → 56. La tasa de los pilotos no cambia (CSV 02 y 03).
+
+6
+00:10:00,000 --> 00:11:59,960
+[Voz D · [PENDIENTE: nombre]] Recomendación, beneficio, límite y uso de IA
+Recomendación: abrir la acción de ingeniería de K08-01 (rediseño obligatorio) y ejecutar TF-06 cuando se autorice. Beneficio neto estimado: -2.825.439 CLP/año (estimación negativa); la decisión se sostiene por seguridad. Límite principal: TF-06 y TF-09 retenidas, sin ejecución observada. Uso de IA corregido: la verificación RCM comparaba el texto del Excel consigo mismo y se reemplazó por el recorrido del diagrama.

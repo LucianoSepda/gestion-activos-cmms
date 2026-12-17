@@ -1,0 +1,263 @@
+1
+00:00:01,000 --> 00:00:06,800
+Voz A: Hola, soy [nombre]. Presentamos nuestro trabajo final de Gestión de Activos ACT010-B.
+
+2
+00:00:07,000 --> 00:00:14,800
+Voz A: La planta debe decidir qué fallas investigar, qué órdenes programar con la capacidad disponible y cómo comprobar la mejora.
+
+3
+00:00:15,000 --> 00:00:23,800
+Voz A: Analizamos 1.587 filas del CMMS de 2025 y defendemos una intervención en el compresor U-100-K-008, modo Falla sello.
+
+4
+00:00:25,000 --> 00:00:31,800
+Voz A: Esta es nuestra plataforma en GitHub Pages: procesa los datos en el navegador.
+
+5
+00:00:32,000 --> 00:00:39,800
+Voz A: Arriba se ve siempre el período: del 1 de enero al 31 de diciembre de 2025.
+
+6
+00:00:40,000 --> 00:00:46,800
+Voz A: El estado del historial: Base, sin el lote de prueba.
+
+7
+00:00:47,000 --> 00:00:52,800
+Voz A: Y el origen de los datos: los datos del caso docente.
+
+8
+00:00:53,000 --> 00:00:59,800
+Voz A: La intervención propuesta resume la decisión y su fundamento.
+
+9
+00:01:00,000 --> 00:01:07,800
+Voz A: Primero, el tratamiento de calidad en Excel. [Insertar toma de Excel]
+
+10
+00:01:08,000 --> 00:01:16,800
+Voz A: Excluimos 106 órdenes con fecha de fin anterior al inicio y las registramos con su motivo.
+
+11
+00:01:20,000 --> 00:01:28,800
+Voz A: Quedan 1.481 filas aceptadas. La cohorte suma 2.580,5 horas de detención (Control_Datos, celda C14).
+
+12
+00:01:40,000 --> 00:01:48,800
+Voz A: En la plataforma, la vista Datos muestra el mismo control de calidad.
+
+13
+00:01:50,000 --> 00:01:57,800
+Voz A: Filtramos las exclusiones: fin anterior al inicio.
+
+14
+00:01:58,000 --> 00:02:06,800
+Voz B: Soy [nombre]. Al abrir un registro excluido vemos el archivo, la fila original y su copia tipificada.
+
+15
+00:02:08,000 --> 00:02:16,800
+Voz B: Así podemos rastrear cada exclusión hasta su OT de origen en el CSV.
+
+16
+00:02:20,000 --> 00:02:25,800
+Voz B: En Indicadores, la cohorte correctiva cerrada de 2025 tiene 327 avisos.
+
+17
+00:02:26,000 --> 00:02:34,800
+Voz B: Abrimos la fórmula de las horas de detención: numerador, denominador y registros que la componen.
+
+18
+00:02:40,000 --> 00:02:48,800
+Voz B: El resultado es 2.580,5 horas, igual que en Excel. Comparamos antes de formatear.
+
+19
+00:02:52,000 --> 00:02:59,800
+Voz B: Cada indicador muestra su período, su población y su unidad.
+
+20
+00:03:00,000 --> 00:03:08,800
+Voz B: En Malos actores, el Pareto por frecuencia lo lidera Temperatura rodamiento alta, con 34 avisos.
+
+21
+00:03:12,000 --> 00:03:20,800
+Voz B: Por detención cambia el orden: Vibración alta pasa al primer lugar con 249,9 horas.
+
+22
+00:03:26,000 --> 00:03:34,800
+Voz B: Por costo vuelve a liderar Temperatura rodamiento alta.
+
+23
+00:03:36,000 --> 00:03:41,800
+Voz B: Por eso el criterio que se elige cambia qué modo se prioriza.
+
+24
+00:03:42,000 --> 00:03:50,800
+Voz B: El Jack Knife usa ejes logarítmicos. Los cortes son 7,79 avisos por modo y 7,89 horas por aviso.
+
+25
+00:03:52,000 --> 00:04:00,800
+Voz B: Falla sello queda en el cuadrante agudo: pocos avisos, pero de larga duración.
+
+26
+00:04:02,000 --> 00:04:10,800
+Voz B: En bombas centrífugas los cortes cambian a 26,80 avisos por modo y 7,07 horas por aviso.
+
+27
+00:04:22,000 --> 00:04:29,800
+Voz B: En la matriz de criticidad, la frecuencia sale de las fallas confirmadas de 2025.
+
+28
+00:04:30,000 --> 00:04:38,800
+Voz B: U-100-K-008 tiene riesgo 15, pero seguridad 5: por regla, se escala a revisión técnica.
+
+29
+00:04:42,000 --> 00:04:49,800
+Voz B: U-600-P-009 suma más riesgo, 20, por frecuencia; no tiene consecuencia de seguridad 5.
+
+30
+00:04:50,000 --> 00:04:58,800
+Voz B: Por eso priorizamos U-100-K-008: la consecuencia pesa más que el recuento histórico.
+
+31
+00:05:00,000 --> 00:05:06,800
+Voz C: Soy [nombre]. En el FMECA del compresor documentamos dos modos. Vemos K08-02.
+
+32
+00:05:07,000 --> 00:05:14,800
+Voz C: K08-02 es la falla oculta de la cadena de alarma y aislamiento: solo se revela cuando una fuga la demanda.
+
+33
+00:05:15,000 --> 00:05:23,800
+Voz C: Recorrimos el diagrama RCM II. La pérdida no es evidente al operador: entramos a la rama H, falla oculta.
+
+34
+00:05:28,000 --> 00:05:36,800
+Voz C: Tarea a condición, reacondicionar y sustituir a intervalo: las tres respuestas son No.
+
+35
+00:05:40,000 --> 00:05:47,800
+Voz C: La prueba periódica es factible, de forma provisional: la salida es búsqueda de fallas.
+
+36
+00:05:48,000 --> 00:05:56,800
+Voz C: El criterio del diagrama: el intervalo se basa en la disponibilidad requerida de la protección.
+
+37
+00:06:02,000 --> 00:06:10,800
+Voz C: Desde el ID del FMECA llegamos a la acción, la OT y el seguimiento.
+
+38
+00:06:15,000 --> 00:06:23,800
+Voz C: La OT TF-06 prueba la cadena completa con 4 horas-hombre de instrumentación.
+
+39
+00:06:25,000 --> 00:06:33,800
+Voz C: Hoy está retenida por permiso: escalamos a Operaciones para acordar un control temporal y una nueva ventana.
+
+40
+00:06:40,000 --> 00:06:48,800
+Voz C: El seguimiento mide la detención por Falla sello: línea base 9,7 horas al año.
+
+41
+00:06:50,000 --> 00:06:58,800
+Voz C: La meta de 5,24 horas al año es una estimación con los supuestos del CSV 06, no una mejora observada.
+
+42
+00:07:00,000 --> 00:07:05,800
+Voz D: Soy [nombre]. Ahora cargamos los datos desde cero.
+
+43
+00:07:06,000 --> 00:07:14,800
+Voz D: Cargar caso: la plataforma lee los ocho archivos en el navegador.
+
+44
+00:07:16,000 --> 00:07:24,800
+Voz D: En estado Base, la cohorte tiene 327 avisos cerrados.
+
+45
+00:07:26,000 --> 00:07:34,800
+Voz D: Si filtramos la familia Bomba centrífuga, todos los indicadores se recalculan para esa población.
+
+46
+00:07:48,000 --> 00:07:56,800
+Voz D: Volvemos a todas las familias.
+
+47
+00:08:00,000 --> 00:08:07,800
+Voz D: Antes de cargar el lote 07 hicimos una predicción de sus cuatro filas:
+
+48
+00:08:08,000 --> 00:08:16,800
+Voz D: un correctivo cerrado debe sumar un aviso, 6 horas y 1.200.000 pesos; una preventiva queda fuera de la cohorte;
+
+49
+00:08:18,000 --> 00:08:26,800
+Voz D: un aviso abierto suma un pendiente; y una copia exacta se cuenta una sola vez.
+
+50
+00:08:30,000 --> 00:08:37,800
+Voz C: Aplicamos el lote a una copia del historial. El estado cambia a Base más lote.
+
+51
+00:08:38,000 --> 00:08:46,800
+Voz C: El efecto por fila coincide con lo que predijimos: ingresa, queda fuera, pendiente y duplicado descartado.
+
+52
+00:09:00,000 --> 00:09:08,800
+Voz C: La cohorte pasa de 327 a 328 avisos y de 2.580,5 a 2.586,5 horas.
+
+53
+00:09:10,000 --> 00:09:18,800
+Voz C: Los pendientes pasan de 55 a 56.
+
+54
+00:09:20,000 --> 00:09:28,800
+Voz C: La tasa y la disponibilidad de los pilotos no cambian: usan el parte de operación y las fallas confirmadas, no el historial.
+
+55
+00:09:35,000 --> 00:09:43,800
+Voz C: Si reaplicamos el mismo lote, no se vuelve a sumar: la plataforma reconoce que ya está aplicado.
+
+56
+00:09:46,000 --> 00:09:53,800
+Voz C: En Validación comparamos con los dos libros Excel: 515 de 516 controles coinciden en la base
+
+57
+00:09:54,000 --> 00:09:59,800
+Voz C: y 239 de 239 con el lote. La única diferencia es el orden manual de un empate en el Pareto, y está documentada.
+
+58
+00:10:00,000 --> 00:10:08,800
+Voz D: Para terminar, la economía. Con los supuestos del CSV 06, la detención esperada baja de 9,7 a 5,24 horas al año.
+
+59
+00:10:12,000 --> 00:10:19,800
+Voz D: Pero el beneficio neto estimado es negativo: -2.825.439 pesos al año.
+
+60
+00:10:20,000 --> 00:10:28,800
+Voz D: La decisión se sostiene por la consecuencia de seguridad, no por la economía.
+
+61
+00:10:30,000 --> 00:10:38,800
+Voz D: Usamos IA para desarrollar y revisar la plataforma, y comprobamos cada propuesta con pruebas.
+
+62
+00:10:40,000 --> 00:10:48,800
+Voz D: Un ejemplo corregido: la verificación de la ruta RCM comparaba el texto del Excel consigo mismo; la reemplazamos por el recorrido del diagrama.
+
+63
+00:11:00,000 --> 00:11:08,800
+Voz D: Recomendamos escalar K08-01 a ingeniería, que lleva a rediseño obligatorio, y autorizar la prueba TF-06.
+
+64
+00:11:12,000 --> 00:11:20,800
+Voz D: El límite principal: TF-06 y TF-09 siguen retenidas y todavía no hay una mejora observada.
+
+65
+00:11:30,000 --> 00:11:38,800
+Voz D: Cada integrante explicó una comprobación propia. Sus aportes y minutos están en la tabla de aportes.
+
+66
+00:11:42,000 --> 00:11:50,800
+Voz D: Gracias.
