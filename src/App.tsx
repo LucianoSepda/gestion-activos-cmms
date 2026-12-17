@@ -19,6 +19,7 @@ import { Criticidad } from './components/views/Criticidad';
 import { Planificacion } from './components/views/Planificacion';
 import { Economia } from './components/views/Economia';
 import { Validacion } from './components/views/Validacion';
+import { Guia } from './components/views/Guia';
 
 type Status = 'cargando' | 'listo' | 'sin_fuentes';
 
@@ -36,6 +37,7 @@ const TITLES: Record<Route, { t: string; s: string }> = {
   planificacion: { t: 'Planificación', s: 'Backlog, programa semanal simulado y orden de trabajo del activo del grupo.' },
   economia: { t: 'Economía', s: 'Seis tratamientos, beneficio neto estimado y fichas de seguimiento.' },
   validacion: { t: 'Validación', s: 'Concordancia con los libros Excel del grupo, registro de IA y pruebas automáticas.' },
+  guia: { t: 'Guía y evidencias', s: 'Documentos del curso, registro de uso de IA y pasos del proyecto al video.' },
 };
 
 export default function App() {
@@ -259,6 +261,7 @@ export default function App() {
             {route === 'planificacion' && <Planificacion ctx={ctx} />}
             {route === 'economia' && <Economia ctx={ctx} />}
             {route === 'validacion' && <Validacion ctx={ctx} />}
+            {route === 'guia' && <Guia ctx={ctx} />}
           </div>
         )}
         <Footer dataLabel={status === 'listo' ? dataLabel : 'sin fuentes'} />

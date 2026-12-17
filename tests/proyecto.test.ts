@@ -49,3 +49,50 @@ describe('P07 · proyecto JSON', () => {
     expect(caseDecisionsApply([PILOT.equipo])).toBe(true);
   });
 });
+
+describe('Guía y evidencias · registro de uso de IA en el proyecto', () => {
+  it('se precarga con las interacciones de 04_Registro_IA, sin responsable asignado', async () => {
+    const { REGISTRO_IA_DEFAULT } = await import('../src/core/project');
+    const p = initialProject(list);
+    expect(p.registroIA.length).toBe(REGISTRO_IA_DEFAULT.length);
+    expect(p.registroIA.length).toBeGreaterThanOrEqual(3);
+    expect(p.registroIA.every((r) => r.responsable === '')).toBe(true);
+  });
+  it('lo editado se guarda en el JSON y se reabre igual', () => {
+    const p = initialProject(list);
+    p.registroIA[0] = { ...p.registroIA[0], responsable: 'Integrante de prueba', decision: 'Corregida y comprobada' };
+    p.registroIA.push({ herramienta: 'h', objetivo: 'o', prompt: 'p', propuesta: 'pr', comprobacion: 'c', decision: 'd', evidencia: 'e', responsable: 'r' });
+    const r = importProject(exportProject(p));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.project.registroIA).toEqual(p.registroIA);
+  });
+  it('un proyecto guardado antes (sin registro) se abre con el precargado y un aviso', () => {
+    const data = JSON.parse(exportProject(initialProject(list)));
+    delete data.registroIA;
+    const r = importProject(JSON.stringify(data));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.project.registroIA.length).toBe(initialProject().registroIA.length);
+      expect(r.warnings.join(' ')).toMatch(/registro de uso de IA/);
+    }
+  });
+  it('un registro con campos que no son texto se rechaza', () => {
+    const data = JSON.parse(exportProject(initialProject(list)));
+    data.registroIA = [{ herramienta: 1 }];
+    expect(importProject(JSON.stringify(data)).ok).toBe(false);
+  });
+});
+
+describe('Validación · 25 controles clave del Enunciado', () => {
+  it('existen en el libro Base y coinciden con el motor', async () => {
+    const { CONTROLES_CLAVE, computeConcordance } = await import('../src/components/concordance');
+    const p = initialProject(list);
+    const { rows } = computeConcordance(p);
+    const base = new Map(rows.filter((r) => r.version === 'Base').map((r) => [r.id, r]));
+    expect(CONTROLES_CLAVE.length).toBe(25);
+    for (const c of CONTROLES_CLAVE) {
+      expect(base.get(c.id), c.id).toBeDefined();
+      expect(base.get(c.id)!.estado, c.id).toBe('Coincide');
+    }
+  });
+});

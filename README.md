@@ -68,7 +68,7 @@ herramientas/      extracción opcional de los datos del caso (Python + openpyxl
 
 ## Concordancia y pruebas
 
-`npm test` ejecuta 815 pruebas: 753 controles de los libros Excel del grupo (752 coinciden y 1 diferencia explicada), los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto. Resultado con los datos del caso docente: 815/815 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
+`npm test` ejecuta 840 pruebas en 7 archivos: 755 controles de los libros Excel del grupo (754 coinciden y 1 diferencia explicada), el recorrido del Diagrama RCM II, los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto (incluido el registro de uso de IA). Resultado con los datos del caso docente: 840/840 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
 
 ## Accesibilidad, impresión y presentación
 
@@ -133,4 +133,6 @@ No se versionan en git (`dist-desktop/` está en `.gitignore`). Se adjuntan a un
 - **Cargar datos** (encabezado): Cargar caso · Cargar mis CSV · Aplicar lote 07 · Restaurar base · Exportar / Abrir proyecto (JSON).
 - Cada indicador abre su fórmula, período, población, numerador, denominador y registros de origen.
 - **Ver fundamento** (Resumen) conecta planta → bombas → escenario del activo → ruta RCM → OT → economía → seguimiento, indicando cuándo cambia la población.
+- **Validación** abre con los 25 controles clave del Enunciado; el detalle de los 755 controles está en una sección expandible.
+- **Guía y evidencias**: guía y rúbricas en PDF (`public/documentos/`), registro de uso de IA editable que se guarda en el proyecto JSON (precargado con `entregables/04_Registro_IA`) y los cuatro pasos «Del proyecto al video».
 - Guion de demostración en clase: `documentacion/Demostracion.md`.

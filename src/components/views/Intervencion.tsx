@@ -107,6 +107,12 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
                   <Badge variant="escalar" />
                 </div>
               )}
+              {ps.scen && (
+                <p className="prioridad small">
+                  <strong>Prioridad:</strong> seguridad = {ps.scen.seg ?? '—'} exige escalar {PILOT.equipo} a revisión técnica
+                  {benefit !== null && benefit !== undefined && benefit < 0 ? `, aunque el beneficio neto estimado sea negativo (${fmtNum(benefit / 1e6, 2)} M CLP/año).` : '.'}
+                </p>
+              )}
             </div>
           </li>
           <li>

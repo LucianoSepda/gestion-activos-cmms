@@ -1,0 +1,45 @@
+{
+ "fuente": "entregables/04_Registro_IA (herramientas/entregables/registro_ia.py)",
+ "interacciones": [
+  {
+   "herramienta": "Claude Code (CLI), modelo Claude · 17/12/2026",
+   "objetivo": "Ruta y decisión RCM II contra el diagrama (propuesta CORREGIDA)",
+   "prompt": "Implementar el recorrido RCM II exactamente como en Diagrama_RCM_II.pdf (entrada H → S → E → O; ramas H1–H5, S1–S4, O1–O3, N1–N3) y verificar que los modos K08-01 y K08-02 conservan su ruta y decisión respecto del Excel, como exige el Enunciado. Contexto: documentacion/fuentes/Diagrama_RCM_II.pdf, Enunciado.pdf, hoja Decision_RCM de 01_Gestion_Activos_Excel_Base.xlsx.",
+   "propuesta": "La versión anterior (commit e2b76fe, D6-A) comparaba en Validación el texto de la ruta importado del Excel con ese mismo texto: la comparación no podía fallar. La nueva propuesta transcribe el diagrama en src/core/rcm.ts, toma del Excel solo las respuestas Sí/No y deja que el diagrama fije rama, códigos y salida.",
+   "comprobacion": "18 pruebas nuevas en tests/rcm.test.ts (las cuatro ramas con todas sus salidas, rutas incompletas o con respuestas sobrantes, criterios del pie). Rama, ruta y política de K08-01 y K08-02 coinciden con Decision_RCM (E5:E6, G5:G6, B12:B13). Concordancia resultante: Base 515/516.",
+   "decision": "CORREGIDA. Se reemplazó la comparación tautológica por el recorrido del diagrama. Ninguna respuesta del Excel quedó fuera de una rama válida.",
+   "evidencia": "Commit 40621fc · 17/12/2026 · Diagrama RCM II, equipo, sede y datos del caso docente · src/core/rcm.ts · tests/rcm.test.ts · vista Criticidad y RCM",
+   "responsable": ""
+  },
+  {
+   "herramienta": "Claude Code (CLI), modelo Claude · 17/12/2026",
+   "objetivo": "Nombre de la aplicación de escritorio (propuesta CORREGIDA)",
+   "prompt": "Generar la aplicación de escritorio (.dmg universal y .exe) con Electron que abra la plataforma sin npm ni internet. Contexto: docs/ (build de Vite), package.json.",
+   "propuesta": "Empaquetar con el nombre «Gestión de Activos ACT010-B» y servir docs/ por un protocolo propio app://.",
+   "comprobacion": "La app instalada se cerró al iniciar. Al probar variantes se aisló la causa: la «ó» en el nombre del paquete (Electron 33). Además, la «ó» en el User-Agent hacía fallar la carga de los CSV por app://. Tras corregir: app instalada, caso 327 avisos, lote 328, proyecto JSON guardado y reabierto.",
+   "decision": "CORREGIDA. Nombre del paquete sin tilde («Gestion de Activos ACT010-B»); la ventana y la interfaz mantienen «Gestión». User-Agent normalizado a ASCII.",
+   "evidencia": "Commit 1650262 · 17/12/2026 · D8: aplicación de escritorio con Electron (.dmg universal y .exe) · desktop/main.cjs (líneas 13–15) · README, sección «Aplicación de escritorio»",
+   "responsable": ""
+  },
+  {
+   "herramienta": "Claude Code (CLI), modelo Claude · 17/12/2026",
+   "objetivo": "Aviso de «concordancia pendiente con CSV originales» (propuesta DESCARTADA)",
+   "prompt": "Revisar los rótulos de origen de datos en la vista Validación y en el encabezado de la plataforma.",
+   "propuesta": "La primera versión rotulaba los datos como «Vista previa con datos del Excel» y mostraba en Validación el aviso «Concordancia con CSV originales: Pendiente», con instrucciones para copiar archivos en public/data/.",
+   "comprobacion": "Tras retirar el aviso y la lógica que lo activaba: npm test sin cambios en ningún valor esperado y npm run build correcto; el encabezado muestra «Datos del caso docente».",
+   "decision": "DESCARTADA por indicación del equipo; se reemplazó por la etiqueta neutra «Datos del caso docente». Motivo registrado por el equipo: [PENDIENTE: motivo].",
+   "evidencia": "Commit 40621fc · 17/12/2026 · Diagrama RCM II, equipo, sede y datos del caso docente · src/App.tsx · src/components/views/Validacion.tsx · captura entregables/03_Validacion/Captura_Validacion_Base.png",
+   "responsable": ""
+  },
+  {
+   "herramienta": "Claude Code (CLI), modelo Claude · 17/12/2026",
+   "objetivo": "Desempate del Pareto por frecuencia (decisión PENDIENTE)",
+   "prompt": "Reproducir el orden de los Pareto del libro del grupo (Malos_Actores) y comparar la plataforma con los dos libros Excel.",
+   "propuesta": "Desempatar por nombre del modo en orden de punto de código, como ocurre en los demás empates del libro.",
+   "comprobacion": "En el libro Base, Malos_Actores!H9:H50 está escrito a mano y pone «Cavitación» antes de «Bajo caudal» (22 avisos cada uno); la plataforma pone «Bajo caudal» primero. Es la única diferencia: Base 515/516, lote 239/239. El primer modo de cada Pareto coincide.",
+   "decision": "PENDIENTE: el equipo decide si corrige el orden manual del Excel o acepta el desempate por nombre. No se cambió el valor esperado.",
+   "evidencia": "tests/reference/diferencias_explicadas.json · src/core/badActors.ts · entregables/03_Validacion/Tabla_concordancia.pdf (sección 2)",
+   "responsable": ""
+  }
+ ]
+}

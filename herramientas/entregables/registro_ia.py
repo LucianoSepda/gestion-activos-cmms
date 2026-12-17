@@ -88,5 +88,11 @@ d.p("El repositorio conserva además el registro de la sesión de desarrollo (5 
 
 os.makedirs(OUT, exist_ok=True)
 d.docx(os.path.join(OUT, "Registro_IA.docx"))
+# Las mismas interacciones precargan el formulario editable de la app (Guía y evidencias).
+import json
+app = [{"herramienta": x["herramienta"], "objetivo": x["titulo"].split(" · ", 1)[1], "prompt": x["solicitud"], "propuesta": x["propuesta"],
+        "comprobacion": x["comprobacion"], "decision": x["decision"], "evidencia": x["evidencia"], "responsable": ""} for x in I]
+json.dump({"fuente": "entregables/04_Registro_IA (herramientas/entregables/registro_ia.py)", "interacciones": app},
+          open(os.path.join(ROOT, "src", "case", "registro_ia.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 d.html(HTML)
 print("ok")

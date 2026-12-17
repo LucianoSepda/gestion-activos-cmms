@@ -3,7 +3,7 @@ import type { HistRecord } from '../core/history';
 import type { ProjectState } from '../core/project';
 import type { Tone } from './ui';
 
-export type Route = 'resumen' | 'datos' | 'indicadores' | 'malos-actores' | 'criticidad' | 'planificacion' | 'economia' | 'validacion';
+export type Route = 'resumen' | 'datos' | 'indicadores' | 'malos-actores' | 'criticidad' | 'planificacion' | 'economia' | 'validacion' | 'guia';
 
 export const ROUTES: { id: Route; label: string }[] = [
   { id: 'resumen', label: 'Resumen' },
@@ -14,6 +14,7 @@ export const ROUTES: { id: Route; label: string }[] = [
   { id: 'planificacion', label: 'Planificación' },
   { id: 'economia', label: 'Economía' },
   { id: 'validacion', label: 'Validación' },
+  { id: 'guia', label: 'Guía y evidencias' },
 ];
 
 export interface Ctx {

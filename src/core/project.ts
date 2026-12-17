@@ -7,6 +7,22 @@ import { CASE_ID, FMECA_DEFAULT, PILOT, SCHEDULE_DEFAULT } from './caseDecisions
 import type { ScheduleEntry, ScheduleStatus } from './planning';
 import type { Assumptions } from './economics';
 import type { LoteState } from './engine';
+import registroInicial from '../case/registro_ia.json';
+
+/** Registro de uso de IA (guía P09): una fila por interacción. */
+export interface RegistroIA {
+  herramienta: string;
+  objetivo: string;
+  prompt: string;
+  propuesta: string;
+  comprobacion: string;
+  decision: string;
+  evidencia: string;
+  responsable: string;
+}
+export const REGISTRO_CAMPOS: (keyof RegistroIA)[] = ['herramienta', 'objetivo', 'prompt', 'propuesta', 'comprobacion', 'decision', 'evidencia', 'responsable'];
+/** Interacciones de entregables/04_Registro_IA, precargadas; el equipo las edita y completa el responsable. */
+export const REGISTRO_IA_DEFAULT: RegistroIA[] = registroInicial.interacciones;
 
 export const SCHEMA = 'gestion-activos/proyecto';
 export const SCHEMA_VERSION = 1;
@@ -29,6 +45,8 @@ export interface ProjectState {
   econOverrides: Record<string, Assumptions>;
   snapshots: ScheduleSnapshot[];
   notes: string;
+  /** Registro de uso de IA editable (Guía y evidencias). */
+  registroIA: RegistroIA[];
 }
 
 export interface ProjectFile extends ProjectState {
@@ -49,6 +67,7 @@ export function initialProject(sources: LoadedSource[] = []): ProjectState {
     econOverrides: {},
     snapshots: [],
     notes: '',
+    registroIA: REGISTRO_IA_DEFAULT.map((r) => ({ ...r })),
   };
 }
 
@@ -94,8 +113,11 @@ export function importProject(json: string): ImportResult {
   if (!isObj(data.econOverrides) || !Object.values(data.econOverrides).every((a) => isObj(a) && ['rf', 'rd', 's', 'm', 'ctrat'].every((k) => numOrNull(a[k]))))
     errors.push('Supuestos económicos inválidos (use número o null).');
   if (!Array.isArray(data.snapshots)) errors.push('Evidencias del programa inválidas.');
+  if (data.registroIA !== undefined && (!Array.isArray(data.registroIA) || !data.registroIA.every((r) => isObj(r) && REGISTRO_CAMPOS.every((k) => isStr(r[k])))))
+    errors.push('Registro de uso de IA inválido (cada campo debe ser texto).');
   if (errors.length) return { ok: false, errors };
   const d = data as unknown as ProjectFile;
+  if (data.registroIA === undefined) warnings.push('El proyecto no traía registro de uso de IA: se cargó el registro precargado.');
   if (d.caseId !== CASE_ID) warnings.push(`El proyecto pertenece a «${d.caseId}». Las decisiones del caso docente no se aplican a otro activo.`);
   return {
     ok: true,
@@ -110,6 +132,7 @@ export function importProject(json: string): ImportResult {
       econOverrides: d.econOverrides,
       snapshots: d.snapshots,
       notes: isStr(d.notes) ? d.notes : '',
+      registroIA: Array.isArray(d.registroIA) ? d.registroIA : REGISTRO_IA_DEFAULT.map((r) => ({ ...r })),
     },
   };
 }

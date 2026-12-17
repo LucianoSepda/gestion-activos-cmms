@@ -2,38 +2,25 @@ import { useMemo, useState } from 'react';
 import { CircleCheck, CircleX, Clock } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note, Seg, type BadgeVariant } from '../ui';
-import { computeEngine, computeView, type Engine, type Sources } from '../../core/engine';
+import { computeView, type Engine } from '../../core/engine';
 import { NO_FILTERS } from '../../core/cohort';
-import { concordance, platformMap, type ConcordanceRow, type DecisionTexts, type Estado, type RefBook, type RefValue } from '../../core/validation';
-import { PILOT, RCM_ROUTES } from '../../core/caseDecisions';
+import type { Estado, RefValue } from '../../core/validation';
+import { PILOT } from '../../core/caseDecisions';
 import { value } from '../../core/values';
 import type { HistRecord } from '../../core/history';
 import type { Ref } from '../../core/attachments';
 import { RecordsTable } from '../RecordsTable';
 import { fmtExact } from '../../core/format';
 import { integrantesVisibles } from '../../config/equipo';
-// Referencia de comparación: valores guardados de los libros del grupo (scripts/extract_reference.py).
-import excelBase from '../../../tests/reference/excel_base.json';
-import excelLote from '../../../tests/reference/excel_lote.json';
-import explicadas from '../../../tests/reference/diferencias_explicadas.json';
-import registroIA from '../../../documentacion/Registro_IA.md?raw';
+import { BOOKS, CONTROLES_CLAVE, computeConcordance, type ConcRow } from '../concordance';
 
-const BOOKS: { book: RefBook; lote: boolean }[] = [
-  { book: excelBase as RefBook, lote: false },
-  { book: excelLote as RefBook, lote: true },
-];
 const VARIANT: Record<Estado, BadgeVariant> = { Coincide: 'coincide', Difiere: 'difiere', Pendiente: 'pendiente' };
 
 const show = (x: RefValue | null | undefined) =>
   Array.isArray(x) ? `${x.length} elementos` : typeof x === 'number' ? fmtExact(x) : x === null || x === undefined ? '—' : String(x);
 const cellValue = (x: RefValue | null | undefined) => (typeof x === 'string' && x.length > 24 ? <span className="cell-text">{x}</span> : show(x));
 
-const decisionTexts: DecisionTexts = {
-  activo: { equipo: PILOT.equipo, modo: PILOT.modo },
-  rcm: Object.fromEntries(RCM_ROUTES.map((r) => [r.id, { hseo: r.hseo, consecuencia: r.consecuencia, ruta: r.ruta, politica: r.politica }])),
-};
-
-type Row = ConcordanceRow & { key: string; explicada?: (typeof explicadas.diferencias)[number] };
+type Row = ConcRow;
 
 /** Registros de origen que respaldan cada control (solo interfaz; el cálculo está en el motor). */
 function evidence(id: string, e: Engine): { hist?: HistRecord[]; refs?: Ref[]; note?: string } {
@@ -85,21 +72,8 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
   const [ver, setVer] = useState<'todas' | 'Base' | 'Base + lote 07'>('todas');
   const [res, setRes] = useState<'todas' | Estado>('todas');
   const [grupo, setGrupo] = useState('todos');
-  const srcMap: Sources = useMemo(() => Object.fromEntries(project.sources.map((s) => [s.id, s])), [project.sources]);
   const fuente = project.sources.some((s) => s.kind === 'usuario') ? 'CSV del usuario' : 'datos del caso docente';
-
-  const { rows, engines } = useMemo(() => {
-    const engines: Record<string, Engine> = {};
-    const rows: Row[] = [];
-    for (const { book, lote } of BOOKS) {
-      const e = computeEngine(srcMap, lote);
-      engines[book.version] = e;
-      concordance(book, platformMap(e, project.schedule, decisionTexts)).forEach((r, i) =>
-        rows.push({ ...r, key: `${book.version}-${r.id}-${i}`, explicada: explicadas.diferencias.find((d) => d.id === r.id && d.libro === r.libro) }),
-      );
-    }
-    return { rows, engines };
-  }, [srcMap, project.schedule]);
+  const { rows, engines } = useMemo(() => computeConcordance(project), [project.sources, project.schedule]); // eslint-disable-line react-hooks/exhaustive-deps
   const grupos = [...new Set(rows.map((r) => r.grupo))];
   const shown = rows.filter((r) => (ver === 'todas' || r.version === ver) && (res === 'todas' || r.estado === res) && (grupo === 'todos' || r.grupo === grupo));
   const count = (e: Estado) => rows.filter((r) => r.estado === e).length;
@@ -107,6 +81,8 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
 
   return (
     <div className="stack">
+      <ControlesClave rows={rows} />
+
       <Card title="Concordancia con los libros Excel del grupo" scope={`Valor Excel: valores guardados en ${BOOKS.map((b) => b.book.libro).join(' y ')} · valor plataforma: motor sobre ${fuente}`}>
         <div className="grid three summary-cards" role="group" aria-label="Resumen de la concordancia; cada tarjeta filtra la tabla">
           {(['Coincide', 'Difiere', 'Pendiente'] as Estado[]).map((e) => {
@@ -123,6 +99,8 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
             );
           })}
         </div>
+        <details className="detalle-conc">
+          <summary>Detalle completo: {rows.length} controles (Base {rows.filter((r) => r.version === 'Base').length} · Base + lote {rows.filter((r) => r.version !== 'Base').length}), con evidencia por control</summary>
         {diffs.length > 0 && (
           <Note tone={diffs.every((d) => d.explicada) ? 'pend' : 'crit'}>
             <strong>Diferencias reales ({diffs.length}).</strong>
@@ -183,6 +161,7 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
             { key: 'ev', label: 'Evidencia', minWidth: 220, render: (r) => r.detalle },
           ]}
         />
+        </details>
         <p className="muted small" style={{ marginTop: 8 }}>
           Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos. Los valores Excel viven solo en <code>tests/reference/*.json</code> y no alimentan ningún
           indicador. Regenerarlos: <code>npm run ref:extract</code>.
@@ -190,7 +169,7 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
       </Card>
 
       <Aportes />
-      <RegistroIA />
+      <RegistroIA ctx={ctx} />
 
       <Card title="Pruebas automáticas" scope="Vitest · se ejecutan con npm test, fuera del navegador">
         <DataTable
@@ -264,6 +243,34 @@ function Evidence({ row, engine }: { row: Row; engine: Engine }) {
   );
 }
 
+/** Resumen con los 25 controles clave del Enunciado; el detalle completo queda en la sección expandible. */
+function ControlesClave({ rows }: { rows: Row[] }) {
+  const base = new Map(rows.filter((r) => r.version === 'Base').map((r) => [r.id, r]));
+  const lote = new Map(rows.filter((r) => r.version !== 'Base').map((r) => [r.id, r]));
+  const filas = CONTROLES_CLAVE.map((c) => ({ ...c, b: base.get(c.id), l: lote.get(c.id) })).filter((x) => x.b);
+  const ok = filas.filter((x) => x.b!.estado === 'Coincide').length;
+  return (
+    <Card title="Controles clave del Enunciado" scope={`${filas.length} controles · mismo filtro, población y unidad · Excel Base y, cuando existe, Excel Ensayo Lote · ${ok} de ${filas.length} coinciden en la base`}>
+      <DataTable
+        rows={filas}
+        rowKey={(x) => x.id}
+        file="controles_clave_enunciado.csv"
+        caption="Tabla de controles clave"
+        cols={[
+          { key: 'c', label: 'Control', minWidth: 220, render: (x) => x.control },
+          { key: 'u', label: 'Unidad', nowrap: true, render: (x) => x.b!.unidad },
+          { key: 'x', label: 'Excel', num: true, render: (x) => cellValue(x.b!.valor), csv: (x) => (Array.isArray(x.b!.valor) ? x.b!.valor.join(' | ') : x.b!.valor) },
+          { key: 'p', label: 'Plataforma', num: true, render: (x) => cellValue(x.b!.calculado), csv: (x) => (Array.isArray(x.b!.calculado) ? x.b!.calculado.join(' | ') : x.b!.calculado) },
+          { key: 't', label: 'Tolerancia', nowrap: true, render: (x) => (x.b!.tolerancia === 0 ? 'Exacta' : x.b!.tolerancia === 1 ? '1 CLP' : '0,000001'), csv: (x) => x.b!.tolerancia },
+          { key: 'r', label: 'Base', nowrap: true, render: (x) => <Badge variant={VARIANT[x.b!.estado]} />, csv: (x) => x.b!.estado },
+          { key: 'l', label: 'Base + lote', nowrap: true, render: (x) => (x.l ? <span title={`Excel ${show(x.l.valor)} · plataforma ${show(x.l.calculado)}`}><Badge variant={VARIANT[x.l.estado]} /></span> : <span className="muted small">Sin control en el libro</span>), csv: (x) => (x.l ? `${x.l.estado} (${show(x.l.calculado)})` : 'Sin control') },
+          { key: 'h', label: 'Hoja y celda', nowrap: true, render: (x) => <code>{`${x.b!.hoja}!${x.b!.celda}`}</code>, csv: (x) => `${x.b!.hoja}!${x.b!.celda}` },
+        ]}
+      />
+    </Card>
+  );
+}
+
 /** Integrantes con su rol o módulo (src/config/equipo.ts) para la tabla de aportes (P11) y el responsable del registro de IA. */
 function Aportes() {
   const team = integrantesVisibles();
@@ -273,7 +280,7 @@ function Aportes() {
         rows={team}
         rowKey={(p) => p.nombre}
         file="integrantes_aportes.csv"
-        caption="Integrantes y aportes"
+        caption="Tabla de integrantes y aportes"
         cols={[
           { key: 'n', label: 'Integrante', nowrap: true, render: (p) => p.nombre },
           { key: 'r', label: 'Rol o módulo', minWidth: 240, render: (p) => (p.rol?.trim() ? p.rol : <span className="muted">Por asignar</span>), csv: (p) => p.rol?.trim() || 'Por asignar' },
@@ -283,34 +290,35 @@ function Aportes() {
   );
 }
 
-/** Registro de uso de IA (documentacion/Registro_IA.md) con los campos de la guía P09. */
-function RegistroIA() {
-  const rows = useMemo(() => parseMdTable(registroIA), []);
+/** Registro de uso de IA del proyecto (se edita en «Guía y evidencias» y se guarda en el JSON). */
+function RegistroIA({ ctx }: { ctx: Ctx }) {
+  const reg = ctx.project.registroIA;
   return (
-    <Card title="Registro de uso de IA" scope="documentacion/Registro_IA.md · herramienta, solicitud, propuesta, comprobación, decisión del equipo, evidencia y responsable">
-      <Note tone="pend">
-        Las filas actuales corresponden a la sesión de desarrollo con el asistente y quedan <strong>pendientes de revisión humana</strong>. El grupo debe completar sus propias interacciones (mínimo tres) y su responsable; no se
-        atribuye al grupo el registro del docente.
-      </Note>
+    <Card
+      title="Registro de uso de IA"
+      scope={`Guía P09 · ${reg.length} interacciones del proyecto · herramienta, objetivo, prompt, propuesta, comprobación, decisión, evidencia y responsable`}
+      actions={
+        <button className="btn" type="button" onClick={() => ctx.go('guia')}>
+          Editar en Guía y evidencias
+        </button>
+      }
+    >
       <DataTable
-        rows={rows.body}
-        rowKey={(r, i) => `${i}-${r[0]}`}
+        rows={reg}
+        rowKey={(_, i) => String(i)}
         file="registro_ia.csv"
         caption="Registro de IA"
-        cols={rows.head.map((h, j) => ({ key: String(j), label: h, minWidth: j === 0 ? undefined : 180, render: (r: string[]) => r[j] ?? '' }))}
+        cols={[
+          { key: 'h', label: 'Herramienta y fecha', minWidth: 160, render: (r) => r.herramienta },
+          { key: 'o', label: 'Objetivo', minWidth: 200, render: (r) => r.objetivo },
+          { key: 'p', label: 'Prompt y contexto', minWidth: 260, render: (r) => r.prompt },
+          { key: 'pr', label: 'Propuesta', minWidth: 240, render: (r) => r.propuesta },
+          { key: 'c', label: 'Comprobación', minWidth: 240, render: (r) => r.comprobacion },
+          { key: 'd', label: 'Decisión del equipo', minWidth: 220, render: (r) => r.decision },
+          { key: 'e', label: 'Evidencia', minWidth: 200, render: (r) => r.evidencia },
+          { key: 'r', label: 'Responsable', nowrap: true, render: (r) => r.responsable || <Badge variant="pendiente">[PENDIENTE: nombre]</Badge>, csv: (r) => r.responsable || '[PENDIENTE: nombre]' },
+        ]}
       />
     </Card>
   );
-}
-
-export function parseMdTable(md: string): { head: string[]; body: string[][] } {
-  const lines = md.split('\n').filter((l) => l.trim().startsWith('|'));
-  const cells = (l: string) =>
-    l
-      .trim()
-      .replace(/^\||\|$/g, '')
-      .split('|')
-      .map((c) => c.trim().replace(/\*\*/g, '').replace(/`/g, ''));
-  if (lines.length < 2) return { head: [], body: [] };
-  return { head: cells(lines[0]), body: lines.slice(2).map(cells) };
 }

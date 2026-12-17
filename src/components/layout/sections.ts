@@ -1,4 +1,4 @@
-import { CalendarDays, ChartColumn, Coins, Database, Gauge, LayoutDashboard, ListChecks, ShieldAlert, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, ChartColumn, Coins, Database, Gauge, LayoutDashboard, ListChecks, ShieldAlert, type LucideIcon } from 'lucide-react';
 import type { Route } from '../context';
 import { SOURCE_BY_ID, type SourceId } from '../../core/sources';
 
@@ -12,6 +12,7 @@ export const SECTION_SOURCES: Record<Route, SourceId[]> = {
   planificacion: ['04', '05'],
   economia: ['00', '01', '02', '03', '06'],
   validacion: ['00', '01', '02', '03', '04', '05', '06', '07'],
+  guia: [],
 };
 
 export const SECTION_ICON: Record<Route, LucideIcon> = {
@@ -23,6 +24,7 @@ export const SECTION_ICON: Record<Route, LucideIcon> = {
   planificacion: CalendarDays,
   economia: Coins,
   validacion: ListChecks,
+  guia: BookOpen,
 };
 
 export interface SectionStatus {

@@ -9,6 +9,10 @@ import { CRITERIA, paretoTop, type Criterion, type ModeStat } from '../../core/b
 import { scopeLabel } from '../../core/cohort';
 import { fmtInt, fmtNum } from '../../core/format';
 import { Fundamento, FUNDAMENTO_PREGUNTA } from './Fundamento';
+import { ArrowRight, CalendarCheck, Database, ListChecks, type LucideIcon } from 'lucide-react';
+import { checkSchedule } from '../../core/planning';
+import { computeConcordance } from '../concordance';
+import type { Route } from '../context';
 
 export function Resumen({ ctx }: { ctx: Ctx }) {
   const { view, engine } = ctx;
@@ -18,6 +22,8 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
 
   const fig = useMemo(() => (view ? paretoFigure(paretoTop(view.paretos[crit].rows, 10), crit) : null), [view, crit]);
   const trend = useMemo(() => (view ? trendFigure(view.trend) : null), [view]);
+  const plan = useMemo(() => (engine.orders && engine.capacity ? checkSchedule(engine.orders, engine.capacity, ctx.project.schedule) : null), [engine.orders, engine.capacity, ctx.project.schedule]);
+  const conc = useMemo(() => computeConcordance(ctx.project).rows, [ctx.project.sources, ctx.project.schedule]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!view || !engine.cohort) {
     return <Note tone="pend">Falta el historial (CSV 00). Los indicadores de planta, Pareto y tendencia requieren esa fuente. Use «Cargar datos».</Note>;
@@ -52,6 +58,36 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
         <Intervencion ctx={ctx} onFundamento={() => setFund(true)} />
       </div>
 
+      <div className="grid three cierre-cards">
+        <CierreCard
+          icon={Database}
+          titulo="La fuente, a la vista"
+          texto={engine.quality ? `${fmtInt(engine.quality.received)} filas recibidas · ${fmtInt(engine.quality.treated.length)} tratadas · ${fmtInt(engine.quality.inverted)} con cronología invertida · ${fmtInt(engine.quality.duplicates)} duplicados exactos` : 'Falta el historial (CSV 00).'}
+          nota={engine.loteApplied ? 'Historial Base + lote 07' : 'Historial Base (CSV 00)'}
+          enlace="Ver calidad de datos"
+          ruta="datos"
+          ctx={ctx}
+        />
+        <CierreCard
+          icon={CalendarCheck}
+          titulo="Un plan que cabe en la semana"
+          texto={plan ? `${fmtInt(plan.programmed)} OT programadas · ${fmtNum(plan.hhTotal, 1)} HH comprometidas del 05 al 09/01/2026 · ${plan.feasible ? 'programa factible' : 'programa con conflictos'}` : 'Faltan la cartera (CSV 04) o la capacidad (CSV 05).'}
+          nota={plan ? `${fmtInt(plan.deferred)} diferidas y ${fmtInt(plan.retained)} retenidas, con su motivo` : ''}
+          enlace="Ver programa"
+          ruta="planificacion"
+          ctx={ctx}
+        />
+        <CierreCard
+          icon={ListChecks}
+          titulo="Comprobar antes de concluir"
+          texto={`${fmtInt(conc.filter((r) => r.estado === 'Coincide').length)} de ${fmtInt(conc.length)} controles coinciden con los libros Excel del grupo`}
+          nota={((n) => `Base y Base + lote 07 · ${n === 0 ? 'sin diferencias' : n === 1 ? '1 diferencia, documentada en Validación' : `${fmtInt(n)} diferencias, documentadas en Validación`}`)(conc.filter((r) => r.estado !== 'Coincide').length)}
+          enlace="Ver validación"
+          ruta="validacion"
+          ctx={ctx}
+        />
+      </div>
+
       <div className="grid two">
         <Card title="Tendencia mensual" scope={`Mes de creación · cohorte correctiva cerrada 2025 · ${scope}`}>
           {empty ? <div className="empty">Sin datos para este filtro.</div> : <Chart fig={trend!} label="Tendencia mensual de avisos y detención" height={300} />}
@@ -62,7 +98,7 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
             rows={view.paretos[crit].rows}
             rowKey={(r) => r.modo}
             file={`modos_${crit}.csv`}
-            caption="Modos de falla"
+            caption="Tabla de modos de falla"
             cols={[
               { key: 'rank', label: '#', num: true, render: (r) => r.rank },
               { key: 'modo', label: 'Modo', minWidth: 180, render: (r) => r.modo },
@@ -96,3 +132,19 @@ export function openMode(ctx: Ctx, stats: ModeStat[], modo: string, scope: strin
   if (s) ctx.showRecords(`OT y avisos · ${modo}`, `Cohorte correctiva cerrada 2025 · ${scope}`, s.records);
 }
 
+/** Tarjeta de cierre del Resumen: una cifra del motor y el enlace a su vista. */
+function CierreCard({ icon: Icon, titulo, texto, nota, enlace, ruta, ctx }: { icon: LucideIcon; titulo: string; texto: string; nota: string; enlace: string; ruta: Route; ctx: Ctx }) {
+  return (
+    <section className="card cierre" aria-label={titulo}>
+      <div className="cierre-t">
+        <Icon size={18} aria-hidden="true" />
+        <h3>{titulo}</h3>
+      </div>
+      <p>{texto}</p>
+      {nota && <p className="muted small">{nota}</p>}
+      <button className="btn link" type="button" onClick={() => ctx.go(ruta)}>
+        {enlace} <ArrowRight size={14} aria-hidden="true" />
+      </button>
+    </section>
+  );
+}
