@@ -21,7 +21,7 @@ export const EQUIPO = {
   curso: 'Gestión de Activos ACT010-B',
   anio: 2026,
   /** URL del repositorio en GitHub. Vacío = «Repositorio pendiente». */
-  repositorio: '',
+  repositorio: 'https://github.com/LucianoSepda/gestion-activos-cmms',
 };
 
 /** Integrantes ya completados (se omiten vacíos y marcadores tipo «[Nombre]»). */

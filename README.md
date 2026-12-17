@@ -7,7 +7,8 @@ Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería 
 Aplicación web docente para pasar del historial del CMMS a una decisión de mantenimiento con respaldo técnico y económico. Procesa los CSV en el navegador: no sube archivos, no usa un servidor de cálculo ni una API de IA.
 
 - **Repositorio:** código editable (`src/`), pruebas (`tests/`), datos del caso (`public/data/`) y sitio compilado (`docs/`).
-- **Aplicación publicada:** GitHub Pages desde `main` → `/docs` (la activa el responsable del repositorio; no está publicada).
+- **Aplicación publicada:** https://lucianosepda.github.io/gestion-activos-cmms/ (GitHub Pages desde `main` → `/docs`).
+- **Repositorio:** https://github.com/LucianoSepda/gestion-activos-cmms
 - **Versión evaluada:** `package.json` → `version` 1.0.0, esquema de proyecto JSON v1.
 
 ## Caso y referencia
@@ -112,14 +113,14 @@ Solo hace falta la primera vez. En Windows, SmartScreen puede advertir «Windows
 
 ### Compartir los instaladores
 
-No se versionan en git (`dist-desktop/` está en `.gitignore`). Súbalos a Google Drive o, cuando exista el repositorio, adjúntelos a un Release de GitHub. GitHub Pages sigue siendo la entrega oficial de la guía.
+No se versionan en git (`dist-desktop/` está en `.gitignore`). Se adjuntan a un Release de GitHub del repositorio. GitHub Pages sigue siendo la entrega oficial de la guía.
 
 ## Publicar en GitHub Pages (lo hace el responsable)
 
-1. Crear un repositorio del equipo y subir el proyecto, incluido `docs/` (no subir `node_modules/`, `.env`, `.venv/`).
+1. Repositorio: https://github.com/LucianoSepda/gestion-activos-cmms (incluye `docs/`; `node_modules/`, `.env`, `.venv/` y `dist-desktop/` están excluidos).
 2. Tras cada cambio: `npm test && npm run build`, revisar `npm run preview` y versionar `docs/` junto con el código.
 3. En GitHub: **Settings → Pages → Deploy from a branch → `main` → `/docs` → Save**.
-4. Abrir la URL publicada y comprobar que carga el caso, abre las vistas y descarga CSV.
+4. Abrir https://lucianosepda.github.io/gestion-activos-cmms/ y comprobar que carga el caso, abre las vistas y descarga CSV.
 
 `vite.config.ts` usa `base: './'` y salida `docs/`; la navegación es por hash (`#/resumen`), así que recargar cualquier vista funciona en un alojamiento estático. `public/.nojekyll` se copia a `docs/` en cada build.
 
