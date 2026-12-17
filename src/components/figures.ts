@@ -91,7 +91,13 @@ export function jackKnifeFigure(jk: JackKnife, highlight?: string): Figure {
   const span = lg(Math.max(...xs, 1) * 1.5) - lg(Math.min(...xs, 1) / 1.5) || 1;
   let alt = 0;
   const offset = (p: (typeof pts)[number]) => {
-    if (p.modo === highlight) return [-50, -104];
+    // Destacado: arriba, salvo que esté en el tercio superior (la etiqueta taparía la leyenda); entonces abajo.
+    if (p.modo === highlight) {
+      const ys = pts.map((q) => q.meanDowntime!).filter((v) => v > 0);
+      const yspan = lg(Math.max(...ys, 1) * 1.5) - lg(Math.min(...ys, 1) / 1.5) || 1;
+      const alto = (lg(p.meanDowntime!) - lg(Math.min(...ys, 1) / 1.5)) / yspan > 0.66;
+      return [-60, alto ? 56 : -56];
+    }
     const right = (lg(p.avisos) - lg(Math.min(...xs, 1) / 1.5)) / span > 0.7;
     const LEVELS = [-44, 50, -84, 90, -124, 130];
     const ay = LEVELS[alt % LEVELS.length];

@@ -60,7 +60,10 @@ const SECCIONES: { titulo: string; ids: string[] }[] = [
   { titulo: 'Cohorte correctiva cerrada 2025', ids: ['coh.candidatas', 'coh.avisos', 'coh.detencion', 'coh.costo', 'coh.pendientes', 'coh.dn', 'coh.costo_aviso'] },
   { titulo: 'Mezcla por tipo', ids: ['tipo:Correctivo.ot', 'tipo:Correctivo.hh', 'tipo:Correctivo.costo', 'tipo:Correctivo.fraccion', 'tipo:Preventivo.ot', 'tipo:Preventivo.hh', 'tipo:Preventivo.costo', 'tipo:Preventivo.fraccion', 'tipo:Predictivo.ot', 'tipo:Predictivo.hh', 'tipo:Predictivo.costo', 'tipo:Predictivo.fraccion', 'mezcla.ot'] },
   { titulo: 'Malos actores · planta', ids: ['ma.N', 'ma.Q', 'ma.D', 'ma.cutN', 'ma.cutD', 'ma.lider.frecuencia', 'ma.lider.detencion', 'ma.lider.costo', 'ma.orden.frecuencia', 'ma.orden.detencion', 'ma.orden.costo'] },
+  { titulo: 'Tendencia mensual (mes de creación)', ids: (base as RefBook).controles.filter((c) => c.id.startsWith('mes:')).map((c) => c.id) },
+  { titulo: 'Modos destacados · planta', ids: ['Temperatura rodamiento alta', 'Vibración alta', 'Fuga sello mecánico', 'Alta temperatura descarga', 'Cavitación', 'Bajo caudal', 'Falla sello'].flatMap((m) => ['avisos', 'detencion', 'costo', 'cuadrante'].map((k) => `modo:${m}.${k}`)) },
   { titulo: 'Malos actores · bombas centrífugas', ids: ['bo.N', 'bo.Q', 'bo.D', 'bo.cutN', 'bo.cutD', 'bo.orden.frecuencia', 'bo.orden.detencion', 'bo.orden.costo'] },
+  { titulo: 'Modos · bombas centrífugas', ids: (base as RefBook).controles.filter((c) => c.id.startsWith('bomba:')).map((c) => c.id) },
   { titulo: 'Indicadores de los seis pilotos', ids: ['U-600-P-009', 'U-100-P-029', 'U-300-P-036', 'U-500-P-028', 'U-300-K-010', 'U-100-K-008'].flatMap((e) => ['req', 'marcha', 'indisp', 'eventos', 'tasa', 'mtbf', 'disp'].map((k) => `piloto:${e}.${k}`)) },
   { titulo: 'Matriz de criticidad', ids: ['U-600-P-009', 'U-100-K-008'].flatMap((e) => ['abc', 'eventos', 'frecuencia', 'seguridad', 'ambiente', 'produccion', 'riesgo', 'clase', 'escalamiento'].map((k) => `esc:${e}.${k}`)) },
   { titulo: 'Rutas RCM II', ids: ['rcm:K08-01.rama', 'rcm:K08-01.ruta', 'rcm:K08-01.politica', 'rcm:K08-02.rama', 'rcm:K08-02.ruta', 'rcm:K08-02.politica'] },
@@ -193,6 +196,17 @@ const out = {
     reaplicar: { primeraVez: a1.changed, segundaVez: a2.changed, huellas: a2.state.applied.length, huella: fingerprint(loteText) },
   },
   economia: dec.economia,
+  /** Textos de decisión del Excel del grupo (no son cifras calculadas): FMECA, OT detallada, programa y diagnóstico. */
+  textosExcel: {
+    fmeca: FMECA_DEFAULT.map((f) => ({ ...f, origen: `${f.origen.hoja}!fila ${f.origen.fila}` })),
+    otDetalle: { titulo: dec.otDetalle.titulo, subtitulo: dec.otDetalle.subtitulo, filas: dec.otDetalle.filas.map((x) => ({ campo: x.campo, desarrollo: x.desarrollo, fuente: x.fuente, origen: `${x.hoja}!fila ${x.fila}` })) },
+    programa: dec.programa.map((x) => ({ ot: x.ot, estado: x.estado, fecha: x.fecha, inicio: x.inicio, fin: x.fin, motivo: x.motivo, idFmeca: x.idFmeca, origen: `${x.hoja}!fila ${x.fila}` })),
+    backlogNotas: dec.backlogNotas,
+    programaNota: dec.programaNota,
+    criticidadNotas: dec.criticidadNotas,
+    diagnostico: dec.diagnostico,
+    cierre: dec.cierre,
+  },
 };
 
 // ---------- Markdown ----------

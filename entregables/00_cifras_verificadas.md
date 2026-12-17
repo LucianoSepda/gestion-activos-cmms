@@ -4,7 +4,7 @@ Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería 
 
 Integrantes: Luciano Sepulveda, Matías Silva, Ziomara Zamora, Ángela Valenzuela
 
-Generado: 2026-12-17 · commit `8c13cf8` · `npx vite-node scripts/cifras_verificadas.ts`
+Generado: 2026-12-17 · commit `dd25e07` · `npx vite-node scripts/cifras_verificadas.ts`
 
 > Valor plataforma = motor de src/core sobre los datos del caso docente (public/data/vista_previa_excel/). Valor Excel = valor guardado en los libros del grupo (tests/reference/*.json, extraídos de referencia/). Los documentos de entrega leen sus cifras de este archivo.
 
@@ -89,6 +89,84 @@ Período: Cohorte correctiva cerrada 2025 · Fuente: src/core/badActors.ts · 00
 | Orden del Pareto por detencion | modos | Cohorte 2025, planta | 42 elementos | 42 elementos | 42 elementos | 42 elementos | Coincide |
 | Orden del Pareto por costo | modos | Cohorte 2025, planta | 42 elementos | 42 elementos | 42 elementos | 42 elementos | Coincide |
 
+## Tendencia mensual (mes de creación)
+
+Período: Mes de creación 2025 · Fuente: src/core/engine.ts (tendencia) · 00_Descarga_CMMS.csv
+
+| Cifra | Unidad | Población | Base · plataforma | Base · Excel | Base + lote · plataforma | Base + lote · Excel | Resultado |
+|---|---|---|---:|---:|---:|---:|---|
+| 2025-01 · avisos | avisos | Cohorte por mes de creación | 34 | 34 | 34 | 34 | Coincide |
+| 2025-01 · detención | h | Cohorte por mes de creación | 234,6 | 234,6 | 234,6 | 234,6 | Coincide |
+| 2025-01 · costo | CLP | Cohorte por mes de creación | 52.363.943 | 52.363.943 | 52.363.943 | 52.363.943 | Coincide |
+| 2025-02 · avisos | avisos | Cohorte por mes de creación | 19 | 19 | 19 | 19 | Coincide |
+| 2025-02 · detención | h | Cohorte por mes de creación | 142,6 | 142,6 | 142,6 | 142,6 | Coincide |
+| 2025-02 · costo | CLP | Cohorte por mes de creación | 24.760.566 | 24.760.566 | 24.760.566 | 24.760.566 | Coincide |
+| 2025-03 · avisos | avisos | Cohorte por mes de creación | 30 | 30 | 30 | 30 | Coincide |
+| 2025-03 · detención | h | Cohorte por mes de creación | 201,1 | 201,1 | 201,1 | 201,1 | Coincide |
+| 2025-03 · costo | CLP | Cohorte por mes de creación | 43.995.898 | 43.995.898 | 43.995.898 | 43.995.898 | Coincide |
+| 2025-04 · avisos | avisos | Cohorte por mes de creación | 37 | 37 | 37 | 37 | Coincide |
+| 2025-04 · detención | h | Cohorte por mes de creación | 242,1 | 242,1 | 242,1 | 242,1 | Coincide |
+| 2025-04 · costo | CLP | Cohorte por mes de creación | 61.724.775 | 61.724.775 | 61.724.775 | 61.724.775 | Coincide |
+| 2025-05 · avisos | avisos | Cohorte por mes de creación | 31 | 31 | 31 | 31 | Coincide |
+| 2025-05 · detención | h | Cohorte por mes de creación | 238,9 | 238,9 | 238,9 | 238,9 | Coincide |
+| 2025-05 · costo | CLP | Cohorte por mes de creación | 48.654.643 | 48.654.643 | 48.654.643 | 48.654.643 | Coincide |
+| 2025-06 · avisos | avisos | Cohorte por mes de creación | 21 | 21 | 21 | 21 | Coincide |
+| 2025-06 · detención | h | Cohorte por mes de creación | 259,5 | 259,5 | 259,5 | 259,5 | Coincide |
+| 2025-06 · costo | CLP | Cohorte por mes de creación | 23.904.438 | 23.904.438 | 23.904.438 | 23.904.438 | Coincide |
+| 2025-07 · avisos | avisos | Cohorte por mes de creación | 25 | 25 | 25 | 25 | Coincide |
+| 2025-07 · detención | h | Cohorte por mes de creación | 223,1 | 223,1 | 223,1 | 223,1 | Coincide |
+| 2025-07 · costo | CLP | Cohorte por mes de creación | 42.177.771 | 42.177.771 | 42.177.771 | 42.177.771 | Coincide |
+| 2025-08 · avisos | avisos | Cohorte por mes de creación | 22 | 22 | 22 | 22 | Coincide |
+| 2025-08 · detención | h | Cohorte por mes de creación | 155,7 | 155,7 | 155,7 | 155,7 | Coincide |
+| 2025-08 · costo | CLP | Cohorte por mes de creación | 28.312.924 | 28.312.924 | 28.312.924 | 28.312.924 | Coincide |
+| 2025-09 · avisos | avisos | Cohorte por mes de creación | 24 | 24 | 24 | 24 | Coincide |
+| 2025-09 · detención | h | Cohorte por mes de creación | 173,2 | 173,2 | 173,2 | 173,2 | Coincide |
+| 2025-09 · costo | CLP | Cohorte por mes de creación | 42.346.858 | 42.346.858 | 42.346.858 | 42.346.858 | Coincide |
+| 2025-10 · avisos | avisos | Cohorte por mes de creación | 29 | 29 | 29 | 29 | Coincide |
+| 2025-10 · detención | h | Cohorte por mes de creación | 238,5 | 238,5 | 238,5 | 238,5 | Coincide |
+| 2025-10 · costo | CLP | Cohorte por mes de creación | 47.009.556 | 47.009.556 | 47.009.556 | 47.009.556 | Coincide |
+| 2025-11 · avisos | avisos | Cohorte por mes de creación | 25 | 25 | 25 | 25 | Coincide |
+| 2025-11 · detención | h | Cohorte por mes de creación | 223 | 223 | 223 | 223 | Coincide |
+| 2025-11 · costo | CLP | Cohorte por mes de creación | 54.262.316 | 54.262.316 | 54.262.316 | 54.262.316 | Coincide |
+| 2025-12 · avisos | avisos | Cohorte por mes de creación | 30 | 30 | 31 | 31 | Coincide |
+| 2025-12 · detención | h | Cohorte por mes de creación | 248,2 | 248,2 | 254,2 | 254,2 | Coincide |
+| 2025-12 · costo | CLP | Cohorte por mes de creación | 42.436.796 | 42.436.796 | 43.636.796 | 43.636.796 | Coincide |
+
+## Modos destacados · planta
+
+Período: Cohorte correctiva cerrada 2025 · Fuente: src/core/badActors.ts · 00_Descarga_CMMS.csv
+
+| Cifra | Unidad | Población | Base · plataforma | Base · Excel | Base + lote · plataforma | Base + lote · Excel | Resultado |
+|---|---|---|---:|---:|---:|---:|---|
+| Temperatura rodamiento alta · avisos | avisos | Cohorte 2025, planta | 34 | 34 | 34 | 34 | Coincide |
+| Temperatura rodamiento alta · detención | h | Cohorte 2025, planta | 226 | 226 | 226 | 226 | Coincide |
+| Temperatura rodamiento alta · costo | CLP | Cohorte 2025, planta | 55.452.668 | 55.452.668 | 55.452.668 | 55.452.668 | Coincide |
+| Temperatura rodamiento alta · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Crónico | Crónico | Crónico | Crónico | Coincide |
+| Vibración alta · avisos | avisos | Cohorte 2025, planta | 32 | 32 | 32 | 32 | Coincide |
+| Vibración alta · detención | h | Cohorte 2025, planta | 249,9 | 249,9 | 249,9 | 249,9 | Coincide |
+| Vibración alta · costo | CLP | Cohorte 2025, planta | 50.868.798 | 50.868.798 | 50.868.798 | 50.868.798 | Coincide |
+| Vibración alta · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Crónico | Crónico | Crónico | Crónico | Coincide |
+| Fuga sello mecánico · avisos | avisos | Cohorte 2025, planta | 33 | 33 | 33 | 33 | Coincide |
+| Fuga sello mecánico · detención | h | Cohorte 2025, planta | 220,7 | 220,7 | 220,7 | 220,7 | Coincide |
+| Fuga sello mecánico · costo | CLP | Cohorte 2025, planta | 38.827.077 | 38.827.077 | 38.827.077 | 38.827.077 | Coincide |
+| Fuga sello mecánico · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Crónico | Crónico | Crónico | Crónico | Coincide |
+| Alta temperatura descarga · avisos | avisos | Cohorte 2025, planta | 11 | 11 | 11 | 11 | Coincide |
+| Alta temperatura descarga · detención | h | Cohorte 2025, planta | 230,1 | 230,1 | 230,1 | 230,1 | Coincide |
+| Alta temperatura descarga · costo | CLP | Cohorte 2025, planta | 28.376.861 | 28.376.861 | 28.376.861 | 28.376.861 | Coincide |
+| Alta temperatura descarga · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Agudo y crónico | Agudo y crónico | Agudo y crónico | Agudo y crónico | Coincide |
+| Cavitación · avisos | avisos | Cohorte 2025, planta | 22 | 22 | 23 | 23 | Coincide |
+| Cavitación · detención | h | Cohorte 2025, planta | 194,6 | 194,6 | 200,6 | 200,6 | Coincide |
+| Cavitación · costo | CLP | Cohorte 2025, planta | 31.221.183 | 31.221.183 | 32.421.183 | 32.421.183 | Coincide |
+| Cavitación · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Agudo y crónico | Agudo y crónico | Agudo y crónico | Agudo y crónico | Coincide |
+| Bajo caudal · avisos | avisos | Cohorte 2025, planta | 22 | 22 | 22 | 22 | Coincide |
+| Bajo caudal · detención | h | Cohorte 2025, planta | 149,6 | 149,6 | 149,6 | 149,6 | Coincide |
+| Bajo caudal · costo | CLP | Cohorte 2025, planta | 36.248.362 | 36.248.362 | 36.248.362 | 36.248.362 | Coincide |
+| Bajo caudal · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Crónico | Crónico | Crónico | Crónico | Coincide |
+| Falla sello · avisos | avisos | Cohorte 2025, planta | 4 | 4 | 4 | 4 | Coincide |
+| Falla sello · detención | h | Cohorte 2025, planta | 82,4 | 82,4 | 82,4 | 82,4 | Coincide |
+| Falla sello · costo | CLP | Cohorte 2025, planta | 10.282.264 | 10.282.264 | 10.282.264 | 10.282.264 | Coincide |
+| Falla sello · cuadrante Jack Knife | cuadrante | Cohorte 2025, planta | Agudo | Agudo | Agudo | Agudo | Coincide |
+
 ## Malos actores · bombas centrífugas
 
 Período: Cohorte correctiva cerrada 2025 · Fuente: src/core/badActors.ts (familia Bomba centrífuga) · 00_Descarga_CMMS.csv
@@ -103,6 +181,33 @@ Período: Cohorte correctiva cerrada 2025 · Fuente: src/core/badActors.ts (fami
 | Orden del Pareto por frecuencia | modos | Familia Bomba centrífuga | Temperatura rodamiento alta, Fuga sello mecánico, Vibración alta, Cavitación, Bajo caudal | Temperatura rodamiento alta, Fuga sello mecánico, Vibración alta, Cavitación, Bajo caudal | Temperatura rodamiento alta, Fuga sello mecánico, Vibración alta, Cavitación, Bajo caudal | — | Coincide |
 | Orden del Pareto por detencion | modos | Familia Bomba centrífuga | Temperatura rodamiento alta, Fuga sello mecánico, Cavitación, Vibración alta, Bajo caudal | Temperatura rodamiento alta, Fuga sello mecánico, Cavitación, Vibración alta, Bajo caudal | Temperatura rodamiento alta, Fuga sello mecánico, Cavitación, Vibración alta, Bajo caudal | — | Coincide |
 | Orden del Pareto por costo | modos | Familia Bomba centrífuga | Temperatura rodamiento alta, Fuga sello mecánico, Bajo caudal, Vibración alta, Cavitación | Temperatura rodamiento alta, Fuga sello mecánico, Bajo caudal, Vibración alta, Cavitación | Temperatura rodamiento alta, Fuga sello mecánico, Bajo caudal, Vibración alta, Cavitación | — | Coincide |
+
+## Modos · bombas centrífugas
+
+Período: Cohorte correctiva cerrada 2025 · Fuente: src/core/badActors.ts · 00_Descarga_CMMS.csv
+
+| Cifra | Unidad | Población | Base · plataforma | Base · Excel | Base + lote · plataforma | Base + lote · Excel | Resultado |
+|---|---|---|---:|---:|---:|---:|---|
+| Bajo caudal · avisos | avisos | Familia Bomba centrífuga | 20 | 20 | 20 | — | Coincide |
+| Bajo caudal · detención | h | Familia Bomba centrífuga | 143,2 | 143,2 | 143,2 | — | Coincide |
+| Bajo caudal · costo | CLP | Familia Bomba centrífuga | 34.115.894 | 34.115.894 | 34.115.894 | — | Coincide |
+| Bajo caudal · cuadrante Jack Knife | cuadrante | Familia Bomba centrífuga | Agudo | Agudo | Agudo | — | Coincide |
+| Cavitación · avisos | avisos | Familia Bomba centrífuga | 22 | 22 | 23 | — | Coincide |
+| Cavitación · detención | h | Familia Bomba centrífuga | 194,6 | 194,6 | 200,6 | — | Coincide |
+| Cavitación · costo | CLP | Familia Bomba centrífuga | 31.221.183 | 31.221.183 | 32.421.183 | — | Coincide |
+| Cavitación · cuadrante Jack Knife | cuadrante | Familia Bomba centrífuga | Agudo | Agudo | Agudo | — | Coincide |
+| Fuga sello mecánico · avisos | avisos | Familia Bomba centrífuga | 33 | 33 | 33 | — | Coincide |
+| Fuga sello mecánico · detención | h | Familia Bomba centrífuga | 220,7 | 220,7 | 220,7 | — | Coincide |
+| Fuga sello mecánico · costo | CLP | Familia Bomba centrífuga | 38.827.077 | 38.827.077 | 38.827.077 | — | Coincide |
+| Fuga sello mecánico · cuadrante Jack Knife | cuadrante | Familia Bomba centrífuga | Crónico | Crónico | Crónico | — | Coincide |
+| Temperatura rodamiento alta · avisos | avisos | Familia Bomba centrífuga | 34 | 34 | 34 | — | Coincide |
+| Temperatura rodamiento alta · detención | h | Familia Bomba centrífuga | 226 | 226 | 226 | — | Coincide |
+| Temperatura rodamiento alta · costo | CLP | Familia Bomba centrífuga | 55.452.668 | 55.452.668 | 55.452.668 | — | Coincide |
+| Temperatura rodamiento alta · cuadrante Jack Knife | cuadrante | Familia Bomba centrífuga | Crónico | Crónico | Crónico | — | Coincide |
+| Vibración alta · avisos | avisos | Familia Bomba centrífuga | 25 | 25 | 25 | — | Coincide |
+| Vibración alta · detención | h | Familia Bomba centrífuga | 162,9 | 162,9 | 162,9 | — | Coincide |
+| Vibración alta · costo | CLP | Familia Bomba centrífuga | 32.537.554 | 32.537.554 | 32.537.554 | — | Coincide |
+| Vibración alta · cuadrante Jack Knife | cuadrante | Familia Bomba centrífuga | Bajo ambos cortes | Bajo ambos cortes | Bajo ambos cortes | — | Coincide |
 
 ## Indicadores de los seis pilotos
 
