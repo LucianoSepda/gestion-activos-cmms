@@ -3,7 +3,7 @@ import { TriangleAlert } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { checkSchedule, type ScheduleCheck, type ScheduleEntry, type ScheduleStatus } from '../../core/planning';
-import { ESCALATION_NOTE, EXECUTION_STATUS, OT_TF01_DETAIL, PILOT, SCHEDULE_DEFAULT } from '../../core/caseDecisions';
+import { BACKLOG_NOTES, ESCALATION_NOTE, EXECUTION_STATUS, OT_DETAIL, OT_DETAIL_TITLE, OT_REFERENCIA, PILOT, PROGRAMA_NOTE, RCM_ROUTES, SCHEDULE_DEFAULT, SCHEDULE_ORIGIN, origenTexto } from '../../core/caseDecisions';
 import { fmtDate, fmtInt, fmtNum, fmtTime } from '../../core/format';
 import type { ScheduleSnapshot } from '../../core/project';
 import type { CapacityRow, WorkOrder } from '../../core/attachments';
@@ -58,7 +58,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
   return (
     <div className="stack">
       <Note tone="crit">
-        <strong>Escalamiento vigente.</strong> {ESCALATION_NOTE}
+        <strong>Escalamiento vigente.</strong> {ESCALATION_NOTE} <span className="small">(Criticidad_FMECA, decisión del equipo)</span>
       </Note>
 
       <Card title="Backlog por especialidad" scope="Cartera 04 (10 OT) y capacidad neta de la semana 05–09/01/2026 (CSV 05) · misma especialidad, sin compensaciones">
@@ -79,6 +79,13 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
         <p className="muted small" style={{ marginTop: 8 }}>
           Backlog = HH pendientes (o listas) / capacidad neta semanal de la misma especialidad. Lista = materiales, permisos y alcance preparados. Estos totales no prueban que cualquier combinación diaria sea factible.
         </p>
+        <ul className="plain small">
+          {BACKLOG_NOTES.map((n) => (
+            <li key={n.fila}>
+              <strong>{n.especialidad}:</strong> {n.texto} <span className="muted">({origenTexto(n)})</span>
+            </li>
+          ))}
+        </ul>
       </Card>
 
       {!capacity ? (
@@ -86,7 +93,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
       ) : (
         <Card
           title="Programa semanal 05–09/01/2026"
-          scope="Programa simulado del caso docente · editable · las comprobaciones se recalculan en cada cambio"
+          scope="Programa simulado propuesto por el grupo (hoja Programa) · editable · las comprobaciones se recalculan en cada cambio"
           actions={
             <>
               <Badge variant="simulacion">Programa simulado</Badge>
@@ -178,7 +185,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
         </Card>
       )}
 
-      <Card title={`Orden de trabajo ${PILOT.ot}`} scope={`${PILOT.equipo} · vinculada a FMECA M-01 y a la salida RCM «sin tarea proactiva; diagnóstico»`}>
+      <Card title={OT_DETAIL_TITLE.titulo} scope={`${PILOT.equipo} · ${OT_DETAIL_TITLE.subtitulo}`} actions={<Badge variant="decision">Decisión validada del Excel · OT_Detalle</Badge>}>
         <TfCard order={orders.find((o) => o.ot === PILOT.ot)} />
       </Card>
 
@@ -272,6 +279,12 @@ function ScheduleTable({ ctx, orders, check, setEntry }: { ctx: Ctx; orders: Wor
                 </td>
                 <td style={{ minWidth: 220 }}>
                   <input aria-label={`Motivo de ${e.ot}`} type="text" style={{ width: '100%' }} value={e.motivo} placeholder="Motivo" onChange={(ev) => setEntry(e.ot, { motivo: ev.target.value })} />
+                  {SCHEDULE_ORIGIN[e.ot] && (
+                    <div className="muted small">
+                      Excel: Programa!J{SCHEDULE_ORIGIN[e.ot].fila}
+                      {SCHEDULE_ORIGIN[e.ot].idFmeca ? ` · ID ${SCHEDULE_ORIGIN[e.ot].idFmeca}` : ''}
+                    </div>
+                  )}
                   {e.status !== 'Programada' && (
                     <input aria-label={`Acción pendiente de ${e.ot}`} type="text" style={{ width: '100%', marginTop: 4 }} value={e.accion} placeholder="Acción para levantar la restricción" onChange={(ev) => setEntry(e.ot, { accion: ev.target.value })} />
                   )}
@@ -357,6 +370,7 @@ function Calendar({ orders, schedule, check }: { orders: WorkOrder[]; schedule: 
 }
 
 function TfCard({ order }: { order?: WorkOrder }) {
+  const link = RCM_ROUTES.find((r) => r.ot === PILOT.ot);
   return (
     <div className="grid two">
       <div>
@@ -366,28 +380,52 @@ function TfCard({ order }: { order?: WorkOrder }) {
             <Badge variant="fuente" /> {order ? `${order.alcance} · ${order.especialidad} · prioridad ${order.prioridad}` : 'Sin dato'}
           </dd>
           <dt>Preparación</dt>
-          <dd>{order ? `Materiales ${order.materiales} · permisos ${order.permisos} · alcance ${order.alcanceListo}` : '—'}</dd>
+          <dd>
+            {order ? `Materiales ${order.materiales} · permisos ${order.permisos} · alcance ${order.alcanceListo}` : '—'} {order && !order.listo && <Badge variant="pendiente">No lista</Badge>}
+          </dd>
           <dt>HH</dt>
-          <dd className="tab">{order ? `${v(order.tecnicos)} técnicos × ${v(order.duracion)} h = ${fmtInt(v(order.hh))} HH` : '—'}</dd>
+          <dd className="tab">{order ? `${v(order.tecnicos)} técnico(s) × ${v(order.duracion)} h = ${fmtInt(v(order.hh))} HH` : '—'}</dd>
           <dt>Ventana</dt>
           <dd>{order ? `${fmtDate(v(order.fechaVentana))} ${fmtTime(v(order.desde))}–${fmtTime(v(order.hasta))} · plazo ${fmtDate(v(order.fechaLimite))}` : '—'}</dd>
+          {link && (
+            <>
+              <dt>Vínculo RCM</dt>
+              <dd>
+                {link.id} · {link.politica}
+              </dd>
+            </>
+          )}
         </dl>
       </div>
-      <div className="small muted">
-        <Badge variant="decision" /> Contenido propuesto en la hoja OT_Detalle del caso docente. Alcance, secuencia y aceptación deben revisarse con operación e ingeniería antes de ejecutar.
+      <div>
+        <h4 style={{ marginBottom: 4 }}>Referencia de la OT ({origenTexto(OT_REFERENCIA)})</h4>
+        <dl className="fact small">
+          <dt>Competencia</dt>
+          <dd>{OT_REFERENCIA.competencia}</dd>
+          <dt>Recursos</dt>
+          <dd>{OT_REFERENCIA.recursos}</dd>
+          <dt>Autorizaciones</dt>
+          <dd>{OT_REFERENCIA.autorizaciones}</dd>
+          <dt>Ejecución</dt>
+          <dd>{OT_REFERENCIA.ejecucion}</dd>
+          <dt>Aceptación</dt>
+          <dd>{OT_REFERENCIA.aceptacion}</dd>
+        </dl>
       </div>
       <div style={{ gridColumn: '1 / -1' }}>
         <DataTable
-          rows={OT_TF01_DETAIL}
+          rows={OT_DETAIL}
           rowKey={(r) => r.campo}
-          file="ot_TF-01.csv"
-          caption="Detalle de TF-01"
+          file={`ot_${PILOT.ot}.csv`}
+          caption={`Detalle de ${PILOT.ot}`}
           cols={[
             { key: 'c', label: 'Campo', minWidth: 170, render: (r) => r.campo },
-            { key: 'd', label: 'Desarrollo', minWidth: 320, render: (r) => r.desarrollo },
-            { key: 'f', label: 'Fuente o condición', minWidth: 240, render: (r) => r.fuente },
+            { key: 'd', label: 'Definición', minWidth: 320, render: (r) => r.desarrollo },
+            { key: 'f', label: 'Fuente o registro', minWidth: 240, render: (r) => r.fuente },
+            { key: 'o', label: 'Origen Excel', nowrap: true, render: (r) => <code>{origenTexto(r.origen)}</code>, csv: (r) => origenTexto(r.origen) },
           ]}
         />
+        <p className="muted small">{PROGRAMA_NOTE.texto}</p>
       </div>
     </div>
   );

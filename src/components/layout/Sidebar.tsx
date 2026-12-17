@@ -32,7 +32,7 @@ export function Sidebar({
         </span>
         <div className="brand-text">
           <strong>Gestión de Activos</strong>
-          <span>ACT010-B · Caso docente</span>
+          <span>ACT010-B · Trabajo del grupo</span>
         </div>
       </div>
       <button className="btn menu-btn" type="button" aria-expanded={mobileOpen} aria-controls="nav" onClick={onToggleMobile}>

@@ -8,7 +8,7 @@ import { paretoFigure, trendFigure } from '../figures';
 import { CRITERIA, paretoTop, type Criterion, type ModeStat } from '../../core/badActors';
 import { scopeLabel } from '../../core/cohort';
 import { fmtInt, fmtNum } from '../../core/format';
-import { Fundamento } from './Fundamento';
+import { Fundamento, FUNDAMENTO_PREGUNTA } from './Fundamento';
 
 export function Resumen({ ctx }: { ctx: Ctx }) {
   const { view, engine } = ctx;
@@ -84,7 +84,7 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
         </Card>
       </div>
 
-      <Modal open={fund} onClose={() => setFund(false)} title="Fundamento de la intervención" subtitle="¿Por qué intervenir esta bomba si otro modo lidera el Pareto de planta?">
+      <Modal open={fund} onClose={() => setFund(false)} title="Fundamento de la intervención" subtitle={FUNDAMENTO_PREGUNTA}>
         {fund && <Fundamento ctx={ctx} onGo={(r) => { setFund(false); ctx.go(r); }} />}
       </Modal>
     </div>

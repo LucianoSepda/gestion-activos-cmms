@@ -1,43 +1,40 @@
 import { Pin } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Badge, Note, RISK_VARIANT } from '../ui';
-import { PILOT, RCM_ROUTES } from '../../core/caseDecisions';
+import { FOLLOW_UP, PILOT, RCM_ROUTES } from '../../core/caseDecisions';
 import { checkSchedule } from '../../core/planning';
 import { fmtInt, fmtNum } from '../../core/format';
 
-/** Datos del piloto fijo calculados desde el motor (no dependen de los filtros). */
+/** Datos del activo del grupo calculados desde el motor (no dependen de los filtros). */
 export function pilotSummary(ctx: Ctx) {
   const { engine, project } = ctx;
   const scen = engine.scenarios.find((s) => s.equipo === PILOT.equipo && s.modo === PILOT.modo) ?? null;
+  const top = [...engine.scenarios].sort((a, b) => (b.risk ?? -1) - (a.risk ?? -1))[0] ?? null;
   const econ = engine.economics.find((e) => e.treatment.equipo === PILOT.equipo && e.treatment.modo === PILOT.modo) ?? null;
+  const override = project.econOverrides[`${PILOT.equipo}|${PILOT.modo}`];
   const asset = engine.assets?.find((a) => a.equipo === PILOT.equipo) ?? null;
   const order = engine.orders?.find((o) => o.ot === PILOT.ot) ?? null;
   const sched = engine.orders && engine.capacity ? checkSchedule(engine.orders, engine.capacity, project.schedule) : null;
   const entry = sched?.entries.find((e) => e.ot === PILOT.ot) ?? null;
   const plan = project.schedule.find((e) => e.ot === PILOT.ot) ?? null;
+  const linked = RCM_ROUTES.filter((r) => r.ot).map((r) => ({ route: r, plan: project.schedule.find((e) => e.ot === r.ot) ?? null }));
   const pilot = engine.pilots.find((p) => p.equipo === PILOT.equipo) ?? null;
-  const rf = (project.econOverrides[`${PILOT.equipo}|${PILOT.modo}`] ?? econ?.assumptions)?.rf ?? null;
-  const baseRate = pilot?.marcha && pilot.scenarioEvents !== null ? (1000 * pilot.scenarioEvents) / pilot.marcha : null;
-  return { scen, econ, asset, order, sched, entry, plan, pilot, rf, baseRate };
+  return { scen, top, econ, override, asset, order, sched, entry, plan, linked, pilot, baseH: econ?.result.H0 ?? null, metaH: econ?.result.H1 ?? null };
 }
 
-const fdate = (iso: string) => iso.split('-').reverse().join('/');
-
-/** Ficha principal del Resumen, organizada según P07: problema, activo, fundamento, restricción y verificación. */
+/** Ficha principal del Resumen según P07: problema, activo, fundamento, restricción y verificación. */
 export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: () => void }) {
   const ps = pilotSummary(ctx);
-  const { plant, pumps } = ctx;
+  const { plant } = ctx;
   const leader = plant?.paretos.frecuencia.rows[0];
   const leaderEq = leader ? new Set(plant!.stats.find((s) => s.modo === leader.modo)!.records.map((r) => r.equipo)).size : 0;
-  const cavPump = pumps?.jk.points.find((p) => p.modo === PILOT.modo);
-  const m01 = RCM_ROUTES.find((r) => r.id === PILOT.fmecaId)!;
-  const meta = ps.baseRate !== null && ps.rf !== null ? ps.baseRate * (1 - ps.rf) : null;
+  const benefit = ps.econ ? ps.econ.result.benefit : null;
 
   return (
     <section className="card interv" aria-labelledby="interv">
       <div className="interv-pin">
         <Pin size={14} aria-hidden="true" />
-        Piloto fijo del caso docente · no cambia con filtros
+        Activo fijo del Excel del grupo · no cambia con filtros
       </div>
       <div className="card-head">
         <h2 id="interv">Intervención propuesta</h2>
@@ -46,7 +43,7 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
         </button>
       </div>
       {!ctx.caseApplies ? (
-        <Note tone="pend">Las fuentes cargadas no contienen el activo piloto {PILOT.equipo}. Las decisiones del caso docente no se aplican a otros activos.</Note>
+        <Note tone="pend">Las fuentes cargadas no contienen {PILOT.equipo}. Las decisiones del Excel del grupo no se aplican a otros activos.</Note>
       ) : (
         <ol className="blocks">
           <li>
@@ -54,8 +51,8 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
             <div>
               <div className="blk-t">Problema</div>
               <p className="small">
-                En planta lidera «{leader?.modo ?? '—'}» ({fmtInt(leader?.value)} avisos en {leaderEq} equipos). En bombas, {PILOT.modo.toLowerCase()} queda «{cavPump?.quadrant ?? '—'}»: {fmtNum(cavPump?.meanDowntime ?? null, 2)} h/aviso frente al
-                corte {fmtNum(pumps?.jk.cutD ?? null, 2)}.
+                En planta lidera «{leader?.modo ?? '—'}» ({fmtInt(leader?.value)} avisos en {leaderEq} equipos). El mayor riesgo calculado es {ps.top?.equipo} · {ps.top?.modo} ({ps.top?.risk ?? '—'}), pero {PILOT.equipo} tiene
+                seguridad {ps.scen?.seg ?? '—'}: consecuencia potencialmente fatal.
               </p>
             </div>
           </li>
@@ -64,10 +61,10 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
             <div>
               <div className="blk-t">Activo</div>
               <p>
-                <strong>{PILOT.equipo}</strong> · {PILOT.modo} <span className="muted small">(ID {PILOT.fmecaId})</span>
+                <strong>{PILOT.equipo}</strong> · {PILOT.modo} <span className="muted small">({RCM_ROUTES.map((r) => r.id).join(', ')})</span>
               </p>
               <p className="muted small">
-                {ps.asset?.familia} · {ps.asset?.area} · A/B/C maestro {ps.asset?.abc}
+                {ps.asset?.familia} · {ps.asset?.area} · A/B/C maestro {ps.asset?.abc} · {ps.asset?.redundancia}
               </p>
             </div>
           </li>
@@ -92,28 +89,38 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
                 </div>
                 <div>
                   <div className="lbl">Beneficio neto anual</div>
-                  {ps.econ?.result.benefit !== null && ps.econ?.result.benefit !== undefined ? (
+                  {benefit !== null && benefit !== undefined ? (
                     <>
-                      <span className="big">{fmtNum(ps.econ.result.benefit / 1e6, 2)}</span> <span className="muted">M CLP/año</span>
+                      <span className="big">{fmtNum(benefit / 1e6, 2)}</span> <span className="muted">M CLP/año</span>
                       <div>
                         <Badge variant="estimacion" />
                       </div>
+                      {benefit < 0 && <div className="small muted">Negativo: no reemplaza el escalamiento.</div>}
                     </>
                   ) : (
                     <Badge variant="no-estimable" />
                   )}
                 </div>
               </div>
+              {ps.scen?.escalate && (
+                <div style={{ marginTop: 6 }}>
+                  <Badge variant="escalar" />
+                </div>
+              )}
             </div>
           </li>
           <li>
             <span className="blk-n">4</span>
             <div>
               <div className="blk-t">Restricción</div>
-              <p className="small">
-                {PILOT.ot}: {ps.plan?.status === 'Programada' ? `única ventana ${fdate(ps.plan.fecha)} ${ps.plan.inicio}–${ps.plan.fin}, ${ps.order?.tecnicos.status === 'ok' ? ps.order.tecnicos.value : '—'} técnicos; difiere TF-02.` : `${ps.plan?.status?.toLowerCase() ?? 'sin programa'}.`}{' '}
-                RCM: {m01.salida.split('.')[0].toLowerCase()}; el cambio requiere ingeniería. <Badge variant="decision" />
-              </p>
+              <ul className="plain small">
+                {ps.linked.map(({ route, plan }) => (
+                  <li key={route.id}>
+                    {route.ot} · {route.id}: {plan ? `${plan.status.toLowerCase()} — ${plan.motivo}` : 'sin programa'} Política: {route.politica.toLowerCase()}.
+                  </li>
+                ))}
+              </ul>
+              <Badge variant="decision">Decisión validada del Excel</Badge>
             </div>
           </li>
           <li>
@@ -121,7 +128,7 @@ export function Intervencion({ ctx, onFundamento }: { ctx: Ctx; onFundamento: ()
             <div>
               <div className="blk-t">Cómo se verificará</div>
               <p className="small">
-                Recurrencia de cavitación {fmtNum(ps.baseRate, 2)} → meta {fmtNum(meta, 2)} eventos/1.000 h de marcha. Cumplimiento de OT con aceptación.
+                {FOLLOW_UP[0]?.titulo.replace(/^Efecto · /, '')}: {fmtNum(ps.baseH, 1)} → meta {fmtNum(ps.metaH, 2)} h/año. {FOLLOW_UP[1]?.titulo.replace(/^Ejecución · /, '')}: sin línea base.
               </p>
               <Badge variant="sin-ejecucion" />
             </div>

@@ -6,6 +6,12 @@ Aplicación web docente para pasar del historial del CMMS a una decisión de man
 - **Aplicación publicada:** GitHub Pages desde `main` → `/docs` (la activa el responsable del repositorio; no está publicada).
 - **Versión evaluada:** `package.json` → `version` 1.0.0, esquema de proyecto JSON v1.
 
+## Caso y referencia
+
+- **Decisiones del caso:** las del Excel validado del grupo (`referencia/01_Gestion_Activos_Excel_Base.xlsx`): activo **U-100-K-008 · Falla sello**, FMECA **K08-01** (rediseño obligatorio) y **K08-02** (búsqueda de fallas provisional), OT **TF-06**, economía y seguimiento. Se importan a `src/case/decisiones_excel.json` con hoja y fila de origen y se muestran como «Decisión validada del Excel», separadas de los datos de fuente.
+- **Referencia de comparación:** los dos libros en `referencia/` (Base y Ensayo Lote). `npm run ref:extract` (Python + openpyxl, valores guardados, sin recalcular) genera `tests/reference/excel_base.json` (514 controles) y `excel_lote.json` (239), cada uno con libro, hoja, celda, unidad, población y tolerancia. La app nunca calcula con ellos: solo los compara en Validación y en las pruebas.
+- **Diferencias explicadas:** `tests/reference/diferencias_explicadas.json`. Hoy hay una: el orden manual de un empate (Cavitación y Bajo caudal, 22 avisos) en `Malos_Actores!H9:H50` del libro Base.
+
 ## Estado de las fuentes
 
 Los CSV originales de `Adjuntos_CMMS/` **no estaban disponibles** al construir esta versión. «Cargar caso» busca primero `public/data/00_…07_*.csv`; si faltan, usa copias provisionales en `public/data/vista_previa_excel/`, extraídas de las hojas fuente del libro de referencia con `herramientas/extraer_vista_previa.py`. La aplicación lo rotula como **«Vista previa con datos del Excel»**.
@@ -30,8 +36,10 @@ npm run preview    # sirve docs/ localmente
 ```
 src/core/          funciones puras: lectura CSV, calidad, cohorte, pilotos, Pareto, Jack Knife,
                    criticidad, planificación, economía, proyecto JSON, validación
-src/core/caseDecisions.ts   decisiones propuestas y supuestos del caso docente (rotulados, editables)
-src/reference/     valores del libro de referencia: SOLO pruebas y vista Validación
+src/core/caseDecisions.ts   decisiones validadas del Excel del grupo (desde src/case/decisiones_excel.json)
+referencia/        libros Excel del grupo (referencia de comparación, no entrada)
+scripts/           extract_reference.py (npm run ref:extract)
+tests/reference/   valores esperados extraídos de los libros: SOLO pruebas y vista Validación
 src/components/    interfaz React (vistas, tablas, gráficos Plotly)
 public/data/       CSV originales (copiar aquí) y vista_previa_excel/
 tests/             pruebas Vitest
@@ -53,7 +61,7 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 
 ## Concordancia y pruebas
 
-`npm test` ejecuta 106 pruebas, entre ellas 61 controles de concordancia (base y base + lote 07). Resultado con la vista previa del Excel: 106/106 aprobadas. Tolerancias: igualdad exacta para conteos, claves, decisiones y costos enteros; 0,000001 para horas, tasas y cortes.
+`npm test` ejecuta 815 pruebas: 753 controles de los libros Excel del grupo (752 coinciden y 1 diferencia explicada), los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto. Resultado con la vista previa: 815/815 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
 
 ## Publicar en GitHub Pages (lo hace el responsable)
 

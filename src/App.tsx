@@ -32,9 +32,9 @@ const TITLES: Record<Route, { t: string; s: string }> = {
   indicadores: { t: 'Indicadores', s: 'Cohorte correctiva, tendencia e indicadores de los seis pilotos.' },
   'malos-actores': { t: 'Malos actores', s: 'Pareto por frecuencia, detención y costo; Jack Knife logarítmico.' },
   criticidad: { t: 'Criticidad y RCM', s: 'Matriz de riesgo, FMECA del piloto y rutas RCM documentadas.' },
-  planificacion: { t: 'Planificación', s: 'Backlog, programa semanal simulado y orden de trabajo TF-01.' },
+  planificacion: { t: 'Planificación', s: 'Backlog, programa semanal simulado y orden de trabajo del activo del grupo.' },
   economia: { t: 'Economía', s: 'Seis tratamientos, beneficio neto estimado y fichas de seguimiento.' },
-  validacion: { t: 'Validación', s: 'Concordancia con el libro de referencia y pruebas automáticas.' },
+  validacion: { t: 'Validación', s: 'Concordancia con los libros Excel del grupo, registro de IA y pruebas automáticas.' },
 };
 
 export default function App() {

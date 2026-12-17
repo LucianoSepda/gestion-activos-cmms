@@ -1,0 +1,16 @@
+{
+ "nota": "Diferencias reales entre plataforma y Excel, investigadas con el método P09. No modifican el valor esperado; la prueba verifica que la causa siga siendo la documentada.",
+ "diferencias": [
+  {
+   "id": "ma.orden.frecuencia",
+   "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+   "hoja": "Malos_Actores",
+   "celda": "H9:H50",
+   "tipo": "empate",
+   "valores": "modo:{m}.avisos",
+   "causa": "Cavitación y Bajo caudal tienen 22 avisos cada uno. En el libro, el orden de H9:H50 está escrito a mano (no es fórmula) y pone Cavitación antes; la plataforma desempata por nombre en orden de punto de código, igual que en los demás empates del mismo libro.",
+   "primera_etapa": "Orden de presentación de un empate; datos, población, agregación y acumulado final coinciden.",
+   "decision_pendiente": "El equipo decide si corrige el orden manual del Excel o acepta el desempate por nombre."
+  }
+ ]
+}

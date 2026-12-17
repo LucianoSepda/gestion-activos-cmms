@@ -1,0 +1,547 @@
+{
+ "nota": "Decisiones validadas del Excel del grupo. Editables en la app como copia; no son datos de fuente.",
+ "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+ "sha256": "35c6978793eddb056e88b7d019756f26b050f00a1f5db328850f06161326b6db",
+ "activo": {
+  "equipo": "U-100-K-008",
+  "modo": "Falla sello",
+  "hoja": "Economia",
+  "fila": 4
+ },
+ "otDetalle": {
+  "titulo": "Ficha de intervención TF-06",
+  "subtitulo": "K08-02. Prueba funcional condicionada a la aprobación del permiso, la especificación y una nueva ventana.",
+  "filas": [
+   {
+    "hoja": "OT_Detalle",
+    "fila": 5,
+    "campo": "OT y equipo",
+    "desarrollo": "TF-06",
+    "fuente": "U-100-K-008"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 6,
+    "campo": "ID y política",
+    "desarrollo": "K08-02",
+    "fuente": "Búsqueda de fallas provisional"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 7,
+    "campo": "Objetivo",
+    "desarrollo": "Demostrar que la cadena de alarma y aislamiento responde a una demanda simulada y queda restituida.",
+    "fuente": "FMECA K08-02 y Decision_RCM!A13:J13"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 8,
+    "campo": "Alcance",
+    "desarrollo": "Verificar detección, señalización, lógica y respuesta de aislamiento contra matriz causa-efecto aprobada.",
+    "fuente": "P&ID, matriz causa-efecto y especificación de protección"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 9,
+    "campo": "Preparación",
+    "desarrollo": "Instrumentación y Operaciones deben confirmar estado seguro, protocolo, condiciones de simulación, permiso y plan de restitución.",
+    "fuente": "Permiso vigente y coordinación con sala de control"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 10,
+    "campo": "Ejecución",
+    "desarrollo": "Simular la demanda autorizada y registrar secuencia y tiempo de respuesta con equipo calibrado. Operaciones observa y coordina.",
+    "fuente": "Protocolo de prueba autorizado"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 11,
+    "campo": "Verificación",
+    "desarrollo": "Comparar umbral, secuencia y tiempo con la especificación de Ingeniería. Si faltan límites aprobados, mantener retenida.",
+    "fuente": "Ingeniería y Seguridad de Procesos"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 12,
+    "campo": "Restitución y cierre",
+    "desarrollo": "Restituir la función y verificar su estado con Operaciones. Firmar acta con resultados y desviaciones.",
+    "fuente": "Acta firmada y anotación de restitución"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 13,
+    "campo": "Personas y duración",
+    "desarrollo": "Un instrumentista competente durante cuatro horas continuas. Operador coordina y valida fuera de las 4 HH de Instrumentación de la cartera.",
+    "fuente": "Cartera_OT, TF-06"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 14,
+    "campo": "HH instrumentación",
+    "desarrollo": 4,
+    "fuente": "1 técnico × 4 horas continuas"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 15,
+    "campo": "Recursos",
+    "desarrollo": "Simulador y medición calibrados, protocolo, P&ID, matriz causa-efecto y hoja de resultados.",
+    "fuente": "Instrumentación"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 16,
+    "campo": "Ventana y estado",
+    "desarrollo": "Retenida",
+    "fuente": "Ventana original 07/01/2026 08:00–12:00. Sin nueva fecha autorizada."
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 17,
+    "campo": "Si la prueba falla",
+    "desarrollo": "Mantener el caso abierto y escalar a Operaciones, Ingeniería y Seguridad de Procesos. Reevaluar H4 y la salida H5.",
+    "fuente": "Registro de no conformidad"
+   },
+   {
+    "hoja": "OT_Detalle",
+    "fila": 18,
+    "campo": "Aceptación",
+    "desarrollo": "Señal, secuencia y tiempo conformes al límite aprobado y restitución verificada. No se asigna intervalo hasta validar tasa peligrosa, cobertura y disponibilidad.",
+    "fuente": "Matriz causa-efecto y acta técnica"
+   }
+  ]
+ },
+ "fmeca": [
+  {
+   "hoja": "Criticidad_FMECA",
+   "fila": 16,
+   "equipo": "U-100-K-008",
+   "funcionEstandar": "Comprimir gas a 950 Nm³/h y 7 bar sin fuga detectable.",
+   "fallaFuncional": "Se pierde la contención durante la marcha.",
+   "modo": "Falla sello",
+   "efecto": "Desgaste del sello; posible liberación de gas.",
+   "consecuencia": "Potencial de lesión fatal; seguridad 5.",
+   "controles": "Alarma y aislamiento propuestos en TF-06; eficacia pendiente.",
+   "evidencia": "Maestro 01; avisos 8700438 y 8700439. Se supone fuga evidente en operación; verificar detección y tiempo de respuesta.",
+   "accion": "Evaluación de ingeniería y rediseño obligatorio según K08-01. TF-09 queda retenida por alcance.",
+   "id": "K08-01"
+  },
+  {
+   "hoja": "Criticidad_FMECA",
+   "fila": 17,
+   "equipo": "U-100-K-008",
+   "funcionEstandar": "Función protectora asociada: detectar fuga y ordenar aislamiento en demanda. Estándar de respuesta por definir.",
+   "fallaFuncional": "La protección permanece inactiva al producirse una fuga.",
+   "modo": "Fallo oculto de la cadena alarma–aislamiento",
+   "efecto": "Latente durante operación normal; en demanda puede prolongar la liberación.",
+   "consecuencia": "Falla múltiple con posible lesión grave.",
+   "controles": "Prueba funcional propuesta en TF-06; permiso pendiente.",
+   "evidencia": "Hipótesis FMECA basada en el alcance de TF-06. El CSV 03 no confirma fallas de esta protección.",
+   "accion": "Búsqueda de fallas provisional K08-02 mediante TF-06, retenida hasta autorización.",
+   "id": "K08-02"
+  }
+ ],
+ "fmecaNota": {
+  "hoja": "Criticidad_FMECA",
+  "fila": 18,
+  "texto": "Activo FMECA: U-100-K-008, Destilación Atmosférica, compresor de gas de proceso, sin respaldo total. Estándar 950 Nm³/h a 7 bar y sin fuga detectable. La respuesta de la protección y el modo de detección en operación requieren validación."
+ },
+ "criticidadNotas": [
+  {
+   "hoja": "Criticidad_FMECA",
+   "fila": 8,
+   "texto": "U-600-P-009: clase B del maestro. El riesgo 20 se explica por 6 fallas confirmadas de cavitación y severidad de producción 4. La cavitación es aguda en bombas. Validar condiciones de succión y desempeño con Operaciones."
+  },
+  {
+   "hoja": "Criticidad_FMECA",
+   "fila": 9,
+   "texto": "U-100-K-008: A del maestro, riesgo 15 y seguridad 5. La prioridad histórica Media y el menor recuento no capturan la consecuencia fatal. Escalar primero a Ingeniería y Seguridad de Procesos. Verificar contención y barreras antes de liberar trabajos."
+  }
+ ],
+ "rcm": [
+  {
+   "hoja": "Decision_RCM",
+   "fila": 5,
+   "id": "K08-01",
+   "equipo": "U-100-K-008",
+   "modo": "Falla sello",
+   "hseo": "H Sí (provisional). S Sí. E y O no aplican en esta ruta.",
+   "consecuencia": "S/E",
+   "fallaMultiple": "No aplica",
+   "ruta": "S1 No → S2 No → S3 No → S4 No",
+   "factibilidad": "S1: sin precursor con P–F probado. S2 y S3: no hay relación con edad o uso. S4: eficacia combinada sin acreditar. Salida: rediseño obligatorio.",
+   "justificacion": "El maestro advierte lesión fatal ante liberación de gas. La evidencia al operador se supone disponible y debe confirmarse.",
+   "datoPendiente": "Ingeniería debe verificar detectabilidad, riesgo residual y especificación del sello."
+  },
+  {
+   "hoja": "Decision_RCM",
+   "fila": 6,
+   "id": "K08-02",
+   "equipo": "U-100-K-008",
+   "modo": "Fallo oculto de la cadena alarma–aislamiento",
+   "hseo": "H No. S, E y O no aplican en esta ruta.",
+   "consecuencia": "H",
+   "fallaMultiple": "Sí: fuga + protección indisponible",
+   "ruta": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
+   "factibilidad": "Sin señal previa ni relación con edad. TF-06 prevé una prueba de la cadena completa.",
+   "justificacion": "FMECA K08-02: la pérdida latente se revela cuando una fuga demanda alarma y aislamiento. La falla múltiple puede prolongar la liberación.",
+   "datoPendiente": "¹Viabilidad condicionada a procedimiento autorizado y prueba representativa. Si H4 resulta No: H5 Sí → rediseño obligatorio."
+  }
+ ],
+ "plan": [
+  {
+   "hoja": "Decision_RCM",
+   "fila": 12,
+   "id": "K08-01",
+   "politica": "Rediseño obligatorio",
+   "tarea": "Abrir acción de ingeniería y definir alcance de TF-09.",
+   "intervalo": "Inmediato por seguridad 5; antes de liberar TF-09.",
+   "baseIntervalo": "Escalamiento por consecuencia, sin intervalo periódico justificable.",
+   "responsable": "Ingeniería de confiabilidad + proceso",
+   "recursos": "4 HH de ingeniería estimadas; independientes de capacidad de talleres. TF-09 prevé 10 HH mecánicas.",
+   "aceptacion": "Alternativas comparadas, riesgo residual y criterios de liberación aprobados.",
+   "escalamiento": "Escalar a jefatura y responsable de seguridad de procesos.",
+   "estado": "Propuesta pendiente de aprobación"
+  },
+  {
+   "hoja": "Decision_RCM",
+   "fila": 13,
+   "id": "K08-02",
+   "politica": "Búsqueda de fallas provisional",
+   "tarea": "TF-06: prueba documentada de alarma y aislamiento ante demanda simulada.",
+   "intervalo": "Primera prueba tras aprobar permiso y ventana; repetir según disponibilidad requerida.",
+   "baseIntervalo": "Con tasa peligrosa λ y baja demanda, indisponibilidad media ≈ λT/2. Definir T con objetivo y cobertura verificados.",
+   "responsable": "Instrumentación + operador responsable",
+   "recursos": "1 instrumentista × 4 h = 4 HH; protocolo, equipo de prueba y registro autorizado.",
+   "aceptacion": "Alarma y aislamiento cumplen secuencia y tiempo de la especificación aprobada; registrar restitución.",
+   "escalamiento": "Si falla o no se puede probar: informar a Operaciones e Ingeniería para evaluar riesgo y rediseño.",
+   "estado": "Permiso, tiempo objetivo, cobertura y λ pendientes"
+  }
+ ],
+ "programa": [
+  {
+   "hoja": "Programa",
+   "fila": 11,
+   "ot": "TF-01",
+   "estado": "Programada",
+   "fecha": "2026-01-05",
+   "inicio": "08:00",
+   "fin": "12:00",
+   "motivo": "Vence antes que TF-02. Dos mecánicos ocupados toda la ventana.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 12,
+   "ot": "TF-02",
+   "estado": "Diferida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "Compite con TF-01 por la misma cuadrilla y ventana. Solicitar nueva ventana antes del 09/01 y reevaluar riesgo de fuga.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 13,
+   "ot": "TF-03",
+   "estado": "Retenida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "Faltan materiales. Confirmar reserva y recepción del kit.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 14,
+   "ot": "TF-04",
+   "estado": "Diferida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "TF-05 consume el único instrumentista durante la ventana. Solicitar nueva ventana antes del 08/01.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 15,
+   "ot": "TF-05",
+   "estado": "Programada",
+   "fecha": "2026-01-06",
+   "inicio": "08:00",
+   "fin": "12:00",
+   "motivo": "Vence el mismo martes. Precede a TF-04 en programación.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 16,
+   "ot": "TF-06",
+   "estado": "Retenida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "Permiso pendiente. Escalar hoy a Operaciones por función protectora; acordar control temporal y nueva ventana.",
+   "idFmeca": "K08-02"
+  },
+  {
+   "hoja": "Programa",
+   "fila": 17,
+   "ot": "TF-07",
+   "estado": "Programada",
+   "fecha": "2026-01-07",
+   "inicio": "08:00",
+   "fin": "11:00",
+   "motivo": "Vence antes que TF-08. Quedan 3 HH eléctricas netas.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 18,
+   "ot": "TF-08",
+   "estado": "Diferida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "Después de TF-07 hay ventana de reloj, pero quedarían 3 HH netas y requiere 4. Solicitar nueva ventana.",
+   "idFmeca": null
+  },
+  {
+   "hoja": "Programa",
+   "fila": 19,
+   "ot": "TF-09",
+   "estado": "Retenida",
+   "fecha": null,
+   "inicio": null,
+   "fin": null,
+   "motivo": "Alcance sin cerrar. Ingeniería define alcance y criterios por riesgo de seguridad; no liberar hasta aprobación.",
+   "idFmeca": "K08-01"
+  },
+  {
+   "hoja": "Programa",
+   "fila": 20,
+   "ot": "TF-10",
+   "estado": "Programada",
+   "fecha": "2026-01-09",
+   "inicio": "08:00",
+   "fin": "13:00",
+   "motivo": "2 mecánicos × 5 h; 10 de 12 HH netas.",
+   "idFmeca": null
+  }
+ ],
+ "backlogNotas": [
+  {
+   "hoja": "Programa",
+   "fila": 5,
+   "especialidad": "Mecánica",
+   "texto": "18 HH por liberar (materiales y alcance). TF-01 y TF-02 compiten en la misma ventana."
+  },
+  {
+   "hoja": "Programa",
+   "fila": 6,
+   "especialidad": "Eléctrica",
+   "texto": "7 HH listas. El miércoles solo hay 6 HH netas, aunque exista tiempo de reloj."
+  },
+  {
+   "hoja": "Programa",
+   "fila": 7,
+   "especialidad": "Instrumentación",
+   "texto": "4 HH retenidas por permiso (TF-06). TF-04 y TF-05 compiten por un técnico."
+  }
+ ],
+ "seguimiento": [
+  {
+   "hoja": "Programa",
+   "fila": 26,
+   "indicador": "Detención atribuible a Falla sello en U-100-K-008",
+   "lineaBase": 9.7,
+   "meta": 5.2379999999999995,
+   "responsable": "Confiabilidad",
+   "plazo": "12 meses desde implementar el tratamiento",
+   "fuente": "Cohorte 2025 y CMMS de seguimiento",
+   "formula": "Suma Downtime_h del mismo equipo y modo en la ventana anual.",
+   "unidad": "h/año",
+   "frecuencia": "Trimestral con cierre anual",
+   "accionDesvio": "Verificar exposición y causas de sello. Revisar acciones y supuestos antes de atribuir la diferencia."
+  },
+  {
+   "hoja": "Programa",
+   "fila": 27,
+   "indicador": "Pruebas TF-06 aprobadas en la ventana",
+   "lineaBase": "Línea base no disponible. Levantar del acta y cartera autorizada.",
+   "meta": "100 % de pruebas autorizadas con aceptación y restitución",
+   "responsable": "Instrumentación y Operaciones",
+   "plazo": "Primera ventana autorizada",
+   "fuente": "Programa, OT, permiso y acta",
+   "formula": "Pruebas terminadas con acta aprobada ÷ pruebas programadas en la ventana. Sin programadas: no estimable.",
+   "unidad": "%",
+   "frecuencia": "Por ventana y revisión mensual",
+   "accionDesvio": "Informar el incumplimiento y reprogramar con Operaciones. Si falla la función, escalar a Seguridad e Ingeniería."
+  }
+ ],
+ "otReferencia": {
+  "hoja": "Programa",
+  "fila": 31,
+  "ot": "TF-06 · K08-02",
+  "competencia": "Instrumentista autorizado en alarmas y lazos de protección; coordinación con Operaciones.",
+  "recursos": "1 instrumentista, 4 HH, equipo de prueba compatible y protocolo aprobado.",
+  "autorizaciones": "Permiso pendiente; acordar ventana, estado seguro y plan de restitución.",
+  "ejecucion": "Verificar función ante demanda simulada conforme al protocolo; registrar resultado y desviaciones.",
+  "aceptacion": "Firma de Operaciones e Instrumentación, secuencia y tiempo dentro de especificación, restitución confirmada."
+ },
+ "programaNota": {
+  "hoja": "Programa",
+  "fila": 33,
+  "texto": "Efecto esperado modelado con el tratamiento del CSV 06. La prueba TF-06 mide preparación de la protección y su ejecución tiene evidencia separada."
+ },
+ "economia": {
+  "hoja": "Economia",
+  "registro": "OT 4501162 / aviso 8700439",
+  "tratamiento": "Validación del control de fugas y estrategia de sellado",
+  "interpretacion": "El beneficio estimado es negativo bajo las reducciones del escenario y el supuesto de costo directo constante por evento. El escalamiento por seguridad 5 sigue vigente. El tratamiento económico y la prueba de protección TF-06 responden a objetivos distintos."
+ },
+ "diagnostico": [
+  {
+   "hoja": "Diagnostico",
+   "fila": 5,
+   "pregunta": "¿Qué mide cada Pareto?",
+   "respuesta": "Planta: temperatura de rodamiento alta lidera frecuencia (34) y costo ($55.452.668). Vibración alta pasa de tercera en frecuencia a primera en horas (249,9 h). Priorizar el tiempo perdido cambia la selección."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 6,
+   "pregunta": "¿Cómo cambia en bombas?",
+   "respuesta": "La familia representa 134 avisos, 947,4 h y $192.154.376. Temperatura de rodamiento alta lidera las tres medidas. En planta los cortes son 7,79 avisos y 7,89 h/aviso; en bombas, 26,80 y 7,07."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 7,
+   "pregunta": "¿Qué dos modos investigar?",
+   "respuesta": "En bombas, temperatura rodamiento alta es crónica: 34 avisos, 6,65 h/aviso; U-500-P-028 concentra cinco. Cavitación es aguda: 22 avisos, 8,85 h/aviso. Cinco se concentran en U-600-P-009. Normalizar por marcha antes de comparar equipos."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 8,
+   "pregunta": "¿Qué explica junio?",
+   "respuesta": "De mayo a junio la cantidad baja de 31 a 21 y las horas suben de 238,9 a 259,5. Alta temperatura descarga aporta 102,1 h en junio. Contrastar reparación efectiva y esperas por OT."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 9,
+   "pregunta": "¿Cómo se trataron los vacíos?",
+   "respuesta": "En la base, 327 avisos tienen horas, costo y modo. Las 944 OT de la mezcla aportan HH y costo."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 10,
+   "pregunta": "Control cronológico",
+   "respuesta": "Se excluyeron 106 OT con fin anterior al inicio. Se conservaron 17 con fin igual y 70 con fin vacío. Quedan 129 marcas de detención mayor que duración."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 11,
+   "pregunta": "¿Qué hace falta al corte?",
+   "respuesta": "55 avisos: 30 en ejecución, 22 abiertos y tres con cierre posterior al corte. Las 50 fallas confirmadas de pilotos usan ocurrencia e incluyen abiertos."
+  },
+  {
+   "hoja": "Diagnostico",
+   "fila": 12,
+   "pregunta": "Seguimiento académico",
+   "respuesta": "01/12/2026. Aplicado el filtro de calidad de la guía. Ver Control_Datos y Exclusiones."
+  }
+ ],
+ "cierre": [
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 5,
+   "etapa": "Selección",
+   "estado": "Completa",
+   "responsable": "Confiabilidad",
+   "evidencia": "Malos_Actores!A54:K62 y Modos_por_equipo",
+   "observacion": "Cavitación y temperatura de rodamiento. Transición al escenario de seguridad."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 6,
+   "etapa": "Criticidad",
+   "estado": "Completa",
+   "responsable": "Confiabilidad y Seguridad",
+   "evidencia": "Criticidad_FMECA!A4:L9",
+   "observacion": "Escalar U-100-K-008 por seguridad 5."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 7,
+   "etapa": "FMECA",
+   "estado": "Completa",
+   "responsable": "Ingeniería",
+   "evidencia": "Criticidad_FMECA!A15:J18",
+   "observacion": "K08-01 y K08-02. Protección hipotética por verificar."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 8,
+   "etapa": "RCM",
+   "estado": "Provisional",
+   "responsable": "Ingeniería y Operaciones",
+   "evidencia": "Decision_RCM!A4:J22",
+   "observacion": "H4 depende de la cobertura, el permiso y especificación de prueba."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 9,
+   "etapa": "Backlog",
+   "estado": "Completo",
+   "responsable": "Planificación",
+   "evidencia": "Programa!A4:G7",
+   "observacion": "Pendiente y listo, en semanas por especialidad."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 10,
+   "etapa": "Programa",
+   "estado": "Completo",
+   "responsable": "Planificación",
+   "evidencia": "Programa!A10:K20, Control_OT y Control_programa",
+   "observacion": "25 HH asignadas. TF-06 y TF-09 retenidas."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 11,
+   "etapa": "OT detallada",
+   "estado": "Preparada",
+   "responsable": "Instrumentación",
+   "evidencia": "OT_Detalle!A4:C18",
+   "observacion": "TF-06 pendiente de permiso y nueva ventana."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 12,
+   "etapa": "Economía",
+   "estado": "Completa",
+   "responsable": "Confiabilidad",
+   "evidencia": "Economia!A4:D28",
+   "observacion": "La conclusión económica no reemplaza el escalamiento."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 13,
+   "etapa": "Seguimiento",
+   "estado": "Definido",
+   "responsable": "Confiabilidad e Instrumentación",
+   "evidencia": "Programa!A25:J27",
+   "observacion": "Línea base de ejecución pendiente de levantar con acta."
+  },
+  {
+   "hoja": "Cierre_Entrega",
+   "fila": 14,
+   "etapa": "Integración y prueba",
+   "estado": "Conforme Excel / plataforma",
+   "responsable": "Equipo del proyecto",
+   "evidencia": "Tablero!A52:F61, Validacion_IA y Prueba_Lote",
+   "observacion": "16 contrastes por versión. Evidencia JSON y CSV junto al ejecutable."
+  }
+ ]
+}

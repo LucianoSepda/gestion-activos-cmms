@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ref:extract": "python3 -I scripts/extract_reference.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.0",

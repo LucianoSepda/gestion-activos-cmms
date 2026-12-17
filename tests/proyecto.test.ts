@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { exportProject, importProject, initialProject, caseDecisionsApply } from '../src/core/project';
 import { computeEngine } from '../src/core/engine';
 import { SOURCES } from '../src/core/sources';
-import { platformValues } from '../src/core/validation';
+import { platformMap } from '../src/core/validation';
+import { PILOT } from '../src/core/caseDecisions';
 import { loadCase } from './helpers';
 
 const { sources } = loadCase();
@@ -28,7 +29,7 @@ describe('P07 · proyecto JSON', () => {
     expect(r.project.lote.applied).toEqual(['abcd1234']);
     // Las fuentes reconstruyen exactamente los mismos cálculos
     const src = Object.fromEntries(r.project.sources.map((s) => [s.id, s]));
-    expect(platformValues(computeEngine(src, false), p.schedule)).toEqual(platformValues(computeEngine(sources, false), p.schedule));
+    expect(Object.fromEntries(platformMap(computeEngine(src, false), p.schedule))).toEqual(Object.fromEntries(platformMap(computeEngine(sources, false), p.schedule)));
   });
   it('rechaza esquemas inválidos con mensajes', () => {
     expect(importProject('{').ok).toBe(false);
@@ -45,6 +46,6 @@ describe('P07 · proyecto JSON', () => {
     const r = importProject(JSON.stringify(p));
     expect(r.ok && r.warnings.length).toBeTruthy();
     expect(caseDecisionsApply(['U-999-P-001'])).toBe(false);
-    expect(caseDecisionsApply(['U-600-P-009'])).toBe(true);
+    expect(caseDecisionsApply([PILOT.equipo])).toBe(true);
   });
 });

@@ -4,7 +4,7 @@ import { Card, Badge, DataTable, Note } from '../ui';
 import { Chart } from '../Chart';
 import { waterfallFigure } from '../figures';
 import { ASSUMPTION_LABELS, evaluate, type Assumptions } from '../../core/economics';
-import { FOLLOW_UP, PILOT } from '../../core/caseDecisions';
+import { ECONOMIA_NOTE, FOLLOW_UP, PILOT, origenTexto } from '../../core/caseDecisions';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
 
 const KEYS = Object.keys(ASSUMPTION_LABELS) as (keyof Assumptions)[];
@@ -34,9 +34,9 @@ export function Economia({ ctx }: { ctx: Ctx }) {
       return { ...p, econOverrides: o };
     });
   const sc = engine.scenarios.find((s) => s.equipo === sel.treatment.equipo && s.modo === sel.treatment.modo);
-  const pilot = engine.pilots.find((p) => p.equipo === PILOT.equipo);
-  const baseRate = pilot && pilot.marcha ? (1000 * (pilot.scenarioEvents ?? 0)) / pilot.marcha : null;
-  const pilotA = project.econOverrides[`${PILOT.equipo}|${PILOT.modo}`] ?? rows.find((r) => r.treatment.equipo === PILOT.equipo)?.assumptions;
+    const pilotEcon = rows.find((r) => r.treatment.equipo === PILOT.equipo && r.treatment.modo === PILOT.modo);
+  const pilotOv = project.econOverrides[`${PILOT.equipo}|${PILOT.modo}`];
+  const pilotRes = pilotEcon ? (pilotOv ? evaluate(pilotEcon.base.H0, pilotEcon.base.C0, pilotOv) : pilotEcon.result) : null;
 
   return (
     <div className="stack">
@@ -113,6 +113,11 @@ export function Economia({ ctx }: { ctx: Ctx }) {
               )}
             </dd>
           </dl>
+          {k === `${PILOT.equipo}|${PILOT.modo}` && (
+            <Note tone="ctx">
+              <Badge variant="decision" /> {ECONOMIA_NOTE.interpretacion} <span className="muted small">(Economia · {ECONOMIA_NOTE.registro})</span>
+            </Note>
+          )}
           {res.problems.length > 0 && (
             <Note tone="pend">
               <strong>No estimable:</strong> {res.problems.join(' ')}
@@ -199,11 +204,19 @@ export function Economia({ ctx }: { ctx: Ctx }) {
         <div className="grid two">
           {FOLLOW_UP.map((f) => {
             const efecto = f.id === 'efecto';
-            const linea = efecto ? (baseRate === null ? 'No estimable' : `${fmtNum(baseRate, 4)} eventos/1.000 h (${pilot?.scenarioEvents} eventos / ${fmtNum(pilot?.marcha ?? null, 1)} h, 2025)`) : 'Sin línea base histórica de ejecución';
-            const meta = efecto ? (baseRate !== null && pilotA?.rf !== null && pilotA ? `${fmtNum(baseRate * (1 - (pilotA.rf ?? 0)), 4)} eventos/1.000 h con la misma exposición (rf = ${fmtNum(pilotA.rf, 2)})` : 'No estimable') : '100 % de OT programadas terminadas y aceptadas';
+            const fmtX = (x: number | string) => (typeof x === 'number' ? fmtNum(x, 3, true) : x);
+            const linea = efecto
+              ? `${pilotRes ? `${fmtNum(pilotRes.H0, 1)} h/año calculadas (H0, ${pilotEcon?.base.avisos} aviso(s) de ${PILOT.equipo} · ${PILOT.modo})` : 'No estimable'} · Excel: ${fmtX(f.lineaBaseExcel)}`
+              : String(f.lineaBaseExcel);
+            const meta = efecto
+              ? `${pilotRes?.H1 !== null && pilotRes?.H1 !== undefined ? `${fmtNum(pilotRes.H1, 3)} h/año (H1 con supuestos ${pilotOv ? 'editados' : 'CSV 06'})` : 'No estimable'} · Excel: ${fmtX(f.metaExcel)}`
+              : String(f.metaExcel);
             return (
               <section key={f.id} className="card" style={{ padding: 16 }} aria-label={f.titulo}>
-                <h3 style={{ marginBottom: 8 }}>{f.titulo}</h3>
+                <h3 style={{ marginBottom: 4 }}>{f.titulo}</h3>
+                <div className="muted small" style={{ marginBottom: 8 }}>
+                  <Badge variant="decision">Decisión validada del Excel</Badge> {origenTexto(f.origen)}
+                </div>
                 <dl className="fact">
                   <dt>Fórmula</dt>
                   <dd>{f.formula}</dd>
