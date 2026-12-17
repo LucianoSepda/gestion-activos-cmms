@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { CircleCheck, CircleX, Clock } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note, Seg, type BadgeVariant } from '../ui';
 import { computeEngine, computeView, type Engine, type Sources } from '../../core/engine';
@@ -70,10 +71,20 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
   return (
     <div className="stack">
       <Card title="Concordancia con el libro de referencia" scope={`Valores calculados por el motor antes de formatear · fuentes: ${fuente}`}>
-        <div className="row" style={{ marginBottom: 12 }}>
-          <Badge variant="coincide">Coincide {count('Coincide')}</Badge>
-          <Badge variant="difiere">Difiere {count('Difiere')}</Badge>
-          <Badge variant="pendiente">Pendiente {count('Pendiente')}</Badge>
+        <div className="grid three summary-cards" role="list" aria-label="Resumen de la concordancia">
+          {(['Coincide', 'Difiere', 'Pendiente'] as Estado[]).map((e) => {
+            const Icon = e === 'Coincide' ? CircleCheck : e === 'Difiere' ? CircleX : Clock;
+            return (
+              <button key={e} type="button" role="listitem" className={`sumcard sum-${VARIANT[e]} ${res === e ? 'active' : ''}`} onClick={() => setRes(res === e ? 'todas' : e)} aria-pressed={res === e} aria-label={`${e}: ${count(e)} de ${rows.length} controles. Filtrar tabla`}>
+                <Icon size={22} aria-hidden="true" />
+                <span className="sum-n tab">{count(e)}</span>
+                <span className="sum-l">
+                  {e}
+                  <span className="muted small"> de {rows.length} controles</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
         {preview && (
           <Note tone="pend">

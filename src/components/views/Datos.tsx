@@ -73,13 +73,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
 
       {q && (
         <Card title="Calidad del historial" scope={`P01 · ${engine.loteApplied ? 'Base + lote 07' : 'Base'} · reglas sobre los 25 campos de negocio`}>
-          <div className="grid three" style={{ marginBottom: 16 }}>
-            <Stat label="Filas recibidas" v={fmtInt(q.received)} />
-            <Stat label="Duplicados exactos" v={fmtInt(q.duplicates)} />
-            <Stat label="Exclusiones cronológicas" v={fmtInt(q.inverted)} />
-            <Stat label="Filas tratadas" v={fmtInt(q.treated.length)} sub={`${fmtInt(q.received)} − ${fmtInt(q.duplicates)} − ${fmtInt(q.inverted)}`} />
-            <Stat label="Observaciones" v={fmtInt(q.observations.length)} sub={Object.entries(q.counts).map(([k, n]) => `${k}: ${n}`).join(' · ')} />
-          </div>
+          <Funnel q={q} loteRows={engine.loteApplied ? engine.loteRecords.length : 0} />
           <Note>
             Reglas: se quita solo el apóstrofe inicial y se normalizan espacios en una copia tipificada; OT, Aviso y Equipo se mantienen como texto; fechas DD-MM-AAAA HH:mm sin zona horaria; vacío ≠ cero. Duplicado exacto = mismos
             25 campos normalizados, sin archivo ni fila. Fin anterior al inicio se excluye y se conserva con su motivo; fechas iguales y registros sin fin se mantienen. Detención mayor que duración se marca y el cálculo
@@ -186,15 +180,43 @@ function typeLabel(t: string) {
   )[t];
 }
 
-function Stat({ label, v, sub }: { label: string; v: string; sub?: string }) {
+function Funnel({ q, loteRows }: { q: NonNullable<Ctx['engine']['quality']>; loteRows: number }) {
+  const base = q.received - loteRows;
+  const afterDup = q.received - q.duplicates;
+  const steps = [
+    { label: 'Filas recibidas', v: q.received, sub: loteRows ? `${fmtInt(base)} historial + ${fmtInt(loteRows)} lote 07` : '00_Descarga_CMMS.csv', tone: 'neutral' },
+    { label: 'Duplicados exactos', v: -q.duplicates, sub: '25 campos normalizados iguales', tone: 'crit' },
+    { label: 'Sin duplicados', v: afterDup, sub: 'Una aparición por registro', tone: 'neutral' },
+    { label: 'Fin anterior al inicio', v: -q.inverted, sub: 'Excluidas y conservadas con su motivo', tone: 'crit' },
+    { label: 'Base tratada', v: q.treated.length, sub: `${fmtInt(q.observations.length)} observaciones conservadas`, tone: 'ok' },
+  ];
   return (
-    <div>
-      <div className="muted small">{label}</div>
-      <div className="big">{v}</div>
-      {sub && <div className="muted small">{sub}</div>}
-    </div>
+    <figure className="funnel" aria-label={`Embudo de calidad: ${steps.map((s) => `${s.label} ${s.v}`).join(', ')}`}>
+      {steps.map((st) => {
+        const total = st.v >= 0;
+        const w = total ? (st.v / q.received) * 100 : Math.max((Math.abs(st.v) / q.received) * 100, 0.6);
+        return (
+          <div key={st.label} className={`funnel-row ${total ? 'total' : 'loss'}`}>
+            <div className="funnel-label">
+              <strong>{st.label}</strong>
+              <span className="muted small">{st.sub}</span>
+            </div>
+            <div className="funnel-track">
+              <div className={`funnel-bar ${st.tone}`} style={{ width: `${w}%` }} />
+            </div>
+            <div className="funnel-value tab">{total ? fmtInt(st.v) : `− ${fmtInt(-st.v)}`}</div>
+          </div>
+        );
+      })}
+      <figcaption className="muted small">
+        {fmtInt(q.received)} − {fmtInt(q.duplicates)} − {fmtInt(q.inverted)} = {fmtInt(q.treated.length)} filas tratadas. Valores del motor sobre {loteRows ? 'base + lote 07' : 'la base'}.
+        <br />
+        Observaciones en la base tratada: {Object.entries(q.counts).map(([k, n]) => `${k}: ${fmtInt(n)}`).join(' · ') || 'ninguna'}.
+      </figcaption>
+    </figure>
   );
 }
+
 
 function loteDiff(b: ReturnType<typeof computeEngine>, l: ReturnType<typeof computeEngine>) {
   const n = (x: number | null | undefined) => (x === undefined ? null : x);

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { checkSchedule, type ScheduleCheck, type ScheduleEntry, type ScheduleStatus } from '../../core/planning';
 import { ESCALATION_NOTE, EXECUTION_STATUS, OT_TF01_DETAIL, PILOT, SCHEDULE_DEFAULT } from '../../core/caseDecisions';
 import { fmtDate, fmtInt, fmtNum, fmtTime } from '../../core/format';
 import type { ScheduleSnapshot } from '../../core/project';
-import type { WorkOrder } from '../../core/attachments';
+import type { CapacityRow, WorkOrder } from '../../core/attachments';
 
 const DAYS = ['2026-01-05', '2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09'];
 const DAY_LABEL = ['Lun 05/01', 'Mar 06/01', 'Mié 07/01', 'Jue 08/01', 'Vie 09/01'];
@@ -103,6 +104,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
             </div>
           )}
           {mode === 'calendario' && check && <Calendar orders={orders} schedule={project.schedule} check={check} />}
+          {check && <CapacityBars capacity={capacity} check={check} />}
           {mode === 'tabla' && check && <ScheduleTable ctx={ctx} orders={orders} check={check} setEntry={setEntry} />}
           {mode === 'calendario' && <p className="muted small">El calendario es una lectura; edite estado, fecha y horario en «Tabla».</p>}
 
@@ -341,6 +343,7 @@ function Calendar({ orders, schedule, check }: { orders: WorkOrder[]; schedule: 
                 const bad = conflictOts.has(e.ot) || overDay.has(e.ot);
                 return (
                   <div key={e.ot} className={`blk ${bad ? 'conflict' : ''}`} style={{ top: `${top}%`, height: `${h}%`, left: `calc(${(idx * 100) / items.length}% + 2px)`, right: 'auto', width: `calc(${100 / items.length}% - 4px)` }}>
+                    {bad && <TriangleAlert size={12} aria-hidden="true" className="blk-warn" />}
                     <strong>{e.ot}</strong> {e.inicio}–{e.fin} · {v(o.tecnicos)} téc.{bad ? ' · conflicto' : ''}
                   </div>
                 );
@@ -387,5 +390,53 @@ function TfCard({ order }: { order?: WorkOrder }) {
         />
       </div>
     </div>
+  );
+}
+
+/** Uso de capacidad: HH programadas / HH netas por día y especialidad. */
+function CapacityBars({ capacity, check }: { capacity: CapacityRow[]; check: ScheduleCheck }) {
+  return (
+    <div style={{ overflowX: 'auto', margin: 'var(--space-3) 0' }}>
+      <h3 style={{ margin: '0 0 var(--space-2)' }}>Uso de capacidad diaria (HH programadas / HH netas)</h3>
+      <div className="capgrid" role="table" aria-label="Uso de capacidad por día y especialidad">
+        <div className="h" role="columnheader" />
+        {DAY_LABEL.map((d) => (
+          <div key={d} className="h" role="columnheader">
+            {d}
+          </div>
+        ))}
+        {ESPS.map((esp) => (
+          <CapRow key={esp} esp={esp} capacity={capacity} check={check} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CapRow({ esp, capacity, check }: { esp: string; capacity: CapacityRow[]; check: ScheduleCheck }) {
+  return (
+    <>
+      <div className="h" role="rowheader">
+        {esp}
+      </div>
+      {DAYS.map((d) => {
+        const ms = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+        const cap = capacity.find((c) => c.especialidad === esp && v(c.fecha) === ms);
+        const net = cap ? v(cap.hh) : null;
+        const hh = check.daily.find((x) => x.especialidad === esp && x.fecha === ms)?.hh ?? 0;
+        const over = net !== null && hh > net;
+        const pct = net ? Math.min(hh / net, 1) * 100 : 0;
+        return (
+          <div key={d} className={`capcell ${over ? 'over' : ''}`} role="cell" aria-label={`${esp} ${d}: ${fmtNum(hh, 1)} de ${net === null ? 'sin dato' : fmtNum(net, 1)} HH${over ? ', excede la capacidad' : ''}`}>
+            <div className="captrack">
+              <div className="capbar" style={{ width: `${pct}%` }} />
+            </div>
+            <span className="tab small">
+              {over && <TriangleAlert size={12} aria-hidden="true" />} {fmtNum(hh, 1)} / {net === null ? '—' : fmtNum(net, 1)} HH{over ? ' · excede' : ''}
+            </span>
+          </div>
+        );
+      })}
+    </>
   );
 }

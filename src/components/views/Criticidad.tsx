@@ -128,60 +128,85 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
                 Restaurar propuesta
               </button>
             </div>
-            <div className="form-grid">
-              <label>ID</label>
-              <div style={{ paddingTop: 8 }}>
-                <strong>{card.id}</strong> · {card.equipo}
-              </div>
-              {FIELDS.map((f) =>
-                f.source ? (
+            <fieldset className="group group-fuente">
+              <legend>
+                <Badge variant="fuente" /> CSV 01 · no editable
+              </legend>
+              <div className="form-grid">
+                <label>ID</label>
+                <div style={{ paddingTop: 8 }}>
+                  <strong>{card.id}</strong> · {card.equipo}
+                </div>
+                {FIELDS.filter((f) => f.source).map((f) => (
                   <FieldSource key={f.key} label={f.label} value={f.key === 'funcion' ? asset?.funcion : asset?.estandar} />
-                ) : (
+                ))}
+                <label>Hallazgo observado</label>
+                <div style={{ paddingTop: 8 }} className="small">
+                  {modeEvents(card.modo) ?? '—'} eventos confirmados 2025 (CSV 03) y {modeAvisos(card.modo) ?? '—'} avisos cerrados del modo en el equipo (CSV 00). <Badge variant="calculo" />
+                </div>
+              </div>
+            </fieldset>
+            <fieldset className="group group-decision">
+              <legend>
+                <Badge variant="decision" /> Decisión del equipo · editable
+              </legend>
+              <div className="form-grid">
+                {FIELDS.filter((f) => !f.source && f.key !== 'incertidumbre').map((f) => (
                   <FieldEdit key={f.key} id={`fm-${f.key}`} label={f.label} area={f.area} value={card[f.key]} onChange={(v) => setField(f.key, v)} />
-                ),
-              )}
-            </div>
-            <p className="muted small" style={{ marginTop: 8 }}>
-              <Badge variant="fuente" /> Función y estándar provienen del CSV 01. Hallazgo observado: {modeEvents(card.modo) ?? '—'} eventos confirmados 2025 y {modeAvisos(card.modo) ?? '—'} avisos cerrados de este modo en el equipo. Lo
-              demás es <Badge variant="decision" /> y puede editarse.
-            </p>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="group group-supuesto">
+              <legend>
+                <Badge variant="supuesto" /> Supuesto pendiente · hipótesis por comprobar
+              </legend>
+              <div className="form-grid">
+                {FIELDS.filter((f) => f.key === 'incertidumbre').map((f) => (
+                  <FieldEdit key={f.key} id={`fm-${f.key}`} label={f.label} area={f.area} value={card[f.key]} onChange={(v) => setField(f.key, v)} />
+                ))}
+              </div>
+            </fieldset>
           </div>
           <div>
             <h3 style={{ marginBottom: 8 }}>Ruta RCM {route.id}</h3>
             <Note tone="pend">{RCM_TREE_STATUS}</Note>
-            <dl className="fact" style={{ marginTop: 12 }}>
-              <dt>Efecto (FMECA)</dt>
-              <dd className="small">{card.efecto}</dd>
-              <dt>H / S / E / O</dt>
-              <dd>{route.hseo}</dd>
-              <dt>Consecuencia</dt>
-              <dd>
-                {route.consecuencia} <Badge variant="supuesto" /> S00
-              </dd>
-              <dt>Falla múltiple</dt>
-              <dd>{route.fallaMultiple}</dd>
-            </dl>
-            <ol className="steps" style={{ marginTop: 12 }}>
+            <ol className="flow" aria-label={`Ruta RCM ${route.id}`}>
+              <li className="flow-node">
+                <div className="flow-k">Efecto (FMECA)</div>
+                <div className="small">{card.efecto}</div>
+              </li>
+              <li className="flow-node node-supuesto">
+                <div className="flow-k">Consecuencia</div>
+                <div>
+                  <strong>{route.consecuencia}</strong> · {route.hseo}
+                </div>
+                <div className="small muted">
+                  Falla múltiple: {route.fallaMultiple} <Badge variant="supuesto">S00</Badge>
+                </div>
+              </li>
               {route.steps.map((s, i) => (
-                <li key={i}>
-                  <span className="n">{i + 1}</span>
+                <li key={i} className="flow-node node-decision">
+                  <div className="flow-k">Pregunta {i + 1}</div>
                   <div>
                     <strong>{s.q}</strong>
-                    <div>
-                      Respuesta: <Badge tone={s.answer.startsWith('Sí') ? 'pend' : 'neutral'}>{s.answer}</Badge>
-                    </div>
-                    <div className="muted small">{s.justification}</div>
                   </div>
+                  <div className="flow-answer">
+                    <Badge tone={s.answer.startsWith('Sí') ? 'pend' : 'neutral'}>Respuesta: {s.answer}</Badge>
+                    <span className="small muted">{s.answer.startsWith('Sí') ? '→ salida' : i < route.steps.length - 1 ? '→ siguiente pregunta' : '→ acción por defecto'}</span>
+                  </div>
+                  <div className="small muted">{s.justification}</div>
                 </li>
               ))}
+              <li className={`flow-node flow-out ${route.estado === 'Provisional' ? 'is-prov' : ''}`}>
+                <div className="flow-k">Salida</div>
+                <div>
+                  <strong>{route.salida}</strong>
+                </div>
+                <div className="small">
+                  Estado: {route.estado} · {route.estadoDetalle}
+                </div>
+              </li>
             </ol>
-            <Note tone={route.estado === 'Provisional' ? 'pend' : 'ctx'}>
-              <strong>Salida:</strong> {route.salida}
-              <br />
-              <span className="small">
-                Estado: {route.estado} · {route.estadoDetalle}
-              </span>
-            </Note>
           </div>
         </div>
 

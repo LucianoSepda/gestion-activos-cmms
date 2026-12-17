@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, DataTable, Modal, Note, Seg } from '../ui';
+import { Card, DataTable, Modal, Note, Tabs } from '../ui';
 import { CohortKpis } from '../Kpi';
 import { Intervencion } from './Intervencion';
 import { Chart } from '../Chart';
@@ -34,7 +34,7 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
         <Card
           title={`Pareto de modos por ${critLabel.label.toLowerCase()}`}
           scope={`Cohorte correctiva cerrada 2025 · ${scope} · ${fmtInt(view.stats.length)} modos · barras en ${critLabel.unit}, línea acumulada en %`}
-          actions={<Seg label="Criterio del Pareto" value={crit} onChange={setCrit} options={CRITERIA.map((x) => ({ id: x.id, label: x.label }))} />}
+          actions={<Tabs label="Criterio del Pareto" value={crit} onChange={setCrit} options={CRITERIA.map((x) => ({ id: x.id, label: x.label }))} />}
         >
           {empty ? (
             <div className="empty">Sin avisos cerrados para este filtro. Use «Limpiar filtros».</div>

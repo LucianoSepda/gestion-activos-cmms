@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note } from '../ui';
 import { Chart } from '../Chart';
-import { lossFigure } from '../figures';
+import { waterfallFigure } from '../figures';
 import { ASSUMPTION_LABELS, evaluate, type Assumptions } from '../../core/economics';
 import { FOLLOW_UP, PILOT } from '../../core/caseDecisions';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
@@ -17,7 +17,7 @@ export function Economia({ ctx }: { ctx: Ctx }) {
   const override = sel ? project.econOverrides[`${sel.treatment.equipo}|${sel.treatment.modo}`] : undefined;
   const a: Assumptions | null = sel ? override ?? sel.assumptions : null;
   const res = useMemo(() => (sel && a ? evaluate(sel.base.H0, sel.base.C0, a) : null), [sel, a]);
-  const fig = useMemo(() => (res && res.status === 'ok' && a?.ctrat !== null && a ? lossFigure(res.L0!, res.L1!, a.ctrat!) : null), [res, a]);
+  const fig = useMemo(() => (res && res.status === 'ok' && a?.ctrat !== null && a ? waterfallFigure(res.L0!, res.L1!, a.ctrat!) : null), [res, a]);
 
   if (!engine.present.has('06')) return <Note tone="pend">Falta el CSV 06 de tratamientos: la evaluación económica no es estimable.</Note>;
   if (!engine.cohort) return <Note tone="pend">Falta el historial (CSV 00): H0 y C0 no son estimables.</Note>;
@@ -166,7 +166,7 @@ export function Economia({ ctx }: { ctx: Ctx }) {
                           max={d.fraction ? 1 : undefined}
                           value={cur === null ? '' : cur}
                           onChange={(e) => setA(f, e.target.value)}
-                          style={{ width: 160 }}
+                          style={{ width: 120 }}
                         />
                       </td>
                     </tr>
@@ -178,9 +178,22 @@ export function Economia({ ctx }: { ctx: Ctx }) {
           <p className="muted small" style={{ marginTop: 8 }}>
             <Badge variant="supuesto" /> Un cero es válido y calcula; un campo vacío impide estimar y se explica. Las fracciones deben estar entre 0 y 1.
           </p>
-          {fig && <Chart fig={fig} label="Pérdida anual antes y después del tratamiento" height={260} />}
+          
         </Card>
       </div>
+
+      <Card title={`Cascada de pérdidas · ${sel.treatment.equipo} · ${sel.treatment.modo}`} scope={`CLP/año · ${override ? 'copia de escenario editada' : 'supuestos originales del CSV 06'}`} actions={<Badge variant="estimacion" />}>
+        {fig ? (
+          <>
+            <Chart fig={fig} label={`Cascada: L0, reducción, tratamiento, L1 más Ctrat y beneficio neto ${res.benefit !== null ? fmtNum(res.benefit, 0) : ''} CLP por año`} height={340} />
+            <p className="muted small">
+              Lectura: la pérdida base L0 baja en L0 − L1 por el tratamiento y sube en su costo Ctrat. El beneficio neto es la diferencia entre L0 y L1 + Ctrat. Es una estimación con los supuestos rf, rd, s y m; no es una mejora observada.
+            </p>
+          </>
+        ) : (
+          <div className="empty">Cascada no estimable: {res.problems.join(' ') || 'faltan supuestos.'}</div>
+        )}
+      </Card>
 
       <Card title="Fichas de seguimiento" scope={`Activo piloto ${PILOT.equipo} · metas propuestas separadas de mediciones reales`}>
         <div className="grid two">

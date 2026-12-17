@@ -32,6 +32,8 @@ export interface PlotTheme {
   others: string;
   grid: string;
   font: string;
+  /** Fondos de cuadrantes del Jack Knife (mismos pasteles de la escala de riesgo). */
+  quad: { ambos: string; cronico: string; agudo: string; bajo: string };
 }
 
 let cached: PlotTheme | null = null;
@@ -56,6 +58,12 @@ export function plotTheme(): PlotTheme {
     others: token('--chart-muted', FALLBACK.others),
     grid: token('--chart-grid', FALLBACK.grid),
     font: token('--font-sans', FALLBACK.font),
+    quad: {
+      ambos: token('--risk-critico', '#F6DADB'),
+      cronico: token('--risk-alto', '#FAEACF'),
+      agudo: token('--risk-medio', '#DCEAF8'),
+      bajo: token('--risk-bajo', '#D9EEE4'),
+    },
   };
   if (typeof document !== 'undefined') cached = t;
   return t;

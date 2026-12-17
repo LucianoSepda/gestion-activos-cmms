@@ -105,6 +105,33 @@ export function Seg<T extends string>({ options, value, onChange, label }: { opt
   );
 }
 
+/** Pestañas accesibles (flechas izquierda/derecha para cambiar). */
+export function Tabs<T extends string>({ options, value, onChange, label }: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
+  const idx = options.findIndex((o) => o.id === value);
+  return (
+    <div className="tabs" role="tablist" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          role="tab"
+          aria-selected={value === o.id}
+          tabIndex={value === o.id ? 0 : -1}
+          onClick={() => onChange(o.id)}
+          onKeyDown={(e) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            const n = options[(idx + (e.key === 'ArrowRight' ? 1 : options.length - 1)) % options.length];
+            onChange(n.id);
+            (e.currentTarget.parentElement?.children[options.indexOf(n)] as HTMLElement | undefined)?.focus();
+          }}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Modal({ open, onClose, title, subtitle, children, drawer }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; drawer?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {

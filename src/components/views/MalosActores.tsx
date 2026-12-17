@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Badge, DataTable, Note, Seg } from '../ui';
+import { Card, Badge, DataTable, Note, Seg, Tabs } from '../ui';
 import { Chart } from '../Chart';
 import { jackKnifeFigure, paretoFigure } from '../figures';
 import { CRITERIA, EQUALITY_RULE, paretoTop, type Criterion, type Quadrant } from '../../core/badActors';
@@ -36,7 +36,7 @@ export function MalosActores({ ctx }: { ctx: Ctx }) {
       <Card
         title={`Pareto por ${cl.label.toLowerCase()}`}
         scope={`Cohorte correctiva cerrada 2025 · ${scopeTxt} · ${P.rows.length} modos · total ${fmtNum(P.total, dec)} ${cl.unit}`}
-        actions={<Seg label="Criterio" value={crit} onChange={setCrit} options={CRITERIA.map((c) => ({ id: c.id, label: c.label }))} />}
+        actions={<Tabs label="Criterio del Pareto" value={crit} onChange={setCrit} options={CRITERIA.map((c) => ({ id: c.id, label: c.label }))} />}
       >
         {P.rows.length === 0 ? (
           <div className="empty">Sin resultados para este filtro.</div>

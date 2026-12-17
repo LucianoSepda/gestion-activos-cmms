@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Estimate, Note } from '../ui';
+import type { Estimate as Est } from '../../core/pilots';
 import { Chart } from '../Chart';
 import { CohortKpis } from '../Kpi';
 import { trendFigure } from '../figures';
@@ -94,6 +95,29 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
           Otra población: la cohorte cuenta avisos cerrados del historial; aquí se cuentan <strong>eventos confirmados por ocurrencia</strong>, incluidos los abiertos al corte, y se dividen por horas de marcha del mismo equipo y
           período. Una OT cerrada no sustituye un evento confirmado.
         </Note>
+        {engine.pilots.length > 0 && (
+          <div className="pilot-grid" role="list" aria-label="Tarjetas de pilotos">
+            {engine.pilots.map((p) => (
+              <article key={p.equipo} className={`pilot-card ${p.equipo === PILOT.equipo ? 'is-pilot' : ''}`} role="listitem" aria-label={`Piloto ${p.equipo}`}>
+                <header>
+                  <strong>{p.equipo}</strong>
+                  {p.equipo === PILOT.equipo && <Badge tone="ctx">Activo del caso</Badge>}
+                  <div className="muted small">
+                    Escenario: {p.modoEscenario} · {p.events === null ? 'eventos sin dato' : `${p.events} eventos 2025 (${p.openEvents} ${p.openEvents === 1 ? 'abierto' : 'abiertos'})`}
+                  </div>
+                </header>
+                <dl className="pilot-metrics">
+                  <Metric label="Tasa de fallas" unit="fallas/1.000 h" e={p.rate} fmt={(n) => fmtNum(n, 2)} />
+                  <Metric label="MTBF" unit="h" e={p.mtbf} fmt={(n) => fmtNum(n, 0)} />
+                  <Metric label="Disponibilidad" unit="%" e={p.availability} fmt={(n) => fmtNum(n * 100, 2)} />
+                </dl>
+                <div className="muted small">
+                  Marcha {p.marcha === null ? 'sin dato' : `${fmtNum(p.marcha, 1)} h`} · requeridas {p.req === null ? 'sin dato' : `${fmtNum(p.req, 1)} h`} · {p.notes.join(' ') || `${p.months} meses`}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
         {engine.pilots.length === 0 ? (
           <div className="empty">Falta el maestro de activos (CSV 01).</div>
         ) : (
@@ -125,3 +149,24 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
   );
 }
 
+
+function Metric({ label, unit, e, fmt }: { label: string; unit: string; e: Est; fmt: (n: number) => string }) {
+  const ok = e.status === 'ok' && e.value !== null;
+  return (
+    <div className={ok ? '' : 'metric-na'}>
+      <dt>{label}</dt>
+      <dd>
+        {ok ? (
+          <>
+            <span className="metric-v tab">{fmt(e.value!)}</span> <span className="muted small">{unit}</span>
+          </>
+        ) : (
+          <>
+            <Badge variant="no-estimable">{e.status === 'sin_finito' ? 'Sin estimación finita' : 'No estimable'}</Badge>
+            <div className="small muted">{e.reason}</div>
+          </>
+        )}
+      </dd>
+    </div>
+  );
+}
