@@ -42,7 +42,7 @@ export const BADGE_VARIANTS = {
   critico: { tone: 'crit', icon: OctagonAlert, label: 'Crítico' },
   escalar: { tone: 'crit', icon: Siren, label: 'Escalar a revisión técnica' },
   'sin-ejecucion': { tone: 'pend', icon: ClipboardX, label: 'Sin registros de ejecución' },
-  'vista-previa': { tone: 'pend', icon: FileSpreadsheet, label: 'Vista previa con datos del Excel' },
+  'caso-docente': { tone: 'neutral', icon: FileSpreadsheet, label: 'Datos del caso docente' },
   simulacion: { tone: 'sim', icon: FlaskConical, label: 'Simulación' },
   estimacion: { tone: 'sim', icon: Calculator, label: 'Estimación' },
   'no-estimable': { tone: 'neutral', icon: CircleSlash, label: 'No estimable' },

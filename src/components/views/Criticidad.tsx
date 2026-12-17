@@ -3,7 +3,9 @@ import { PencilLine } from 'lucide-react';
 import type { Ctx } from '../context';
 import { Card, Badge, DataTable, Note, RISK_VARIANT } from '../ui';
 import { riskClass, type RiskClass } from '../../core/criticality';
-import { CRITICIDAD_NOTES, DECISIONES_LIBRO, FMECA_DEFAULT, FMECA_NOTE, PENDIENTES, PILOT, RCM_ROUTES, RCM_TREE_STATUS, origenTexto, type FmecaCard } from '../../core/caseDecisions';
+import { conformidad } from '../../core/rcm';
+import { RcmRuta } from '../RcmRuta';
+import { CRITICIDAD_NOTES, DECISIONES_LIBRO, FMECA_DEFAULT, FMECA_NOTE, PENDIENTES, PILOT, RCM_ROUTES, origenTexto, type FmecaCard } from '../../core/caseDecisions';
 
 const CELL_BG: Record<RiskClass, string> = { Bajo: 'var(--risk-bajo)', Medio: 'var(--risk-medio)', Alto: 'var(--risk-alto)', Crítico: 'var(--risk-critico)' };
 
@@ -25,6 +27,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
   const card = project.fmeca.find((c) => c.id === sel)!;
   const orig = FMECA_DEFAULT.find((c) => c.id === sel)!;
   const route = RCM_ROUTES.find((r) => r.id === sel)!;
+  const rcm = conformidad(route);
   const setField = (k: keyof FmecaCard, v: string) => ctx.update((p) => ({ ...p, fmeca: p.fmeca.map((c) => (c.id === sel ? { ...c, [k]: v } : c)) }));
   const edited = FIELDS.some((f) => card[f.key] !== orig[f.key]);
   const modeEvents = (modo: string) => (engine.failures ? engine.failures.filter((f) => f.equipo === PILOT.equipo && f.modo === modo && f.ocurrencia.status === 'ok' && f.ocurrencia.value >= Date.UTC(2025, 0, 1) && f.ocurrencia.value < Date.UTC(2026, 0, 1)).length : null);
@@ -174,48 +177,8 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
             )}
           </div>
           <div>
-            <h3 style={{ marginBottom: 8 }}>Ruta RCM {route.id}</h3>
-            <Note tone="pend">{RCM_TREE_STATUS}</Note>
-            <ol className="flow" aria-label={`Ruta RCM ${route.id}`}>
-              <li className="flow-node">
-                <div className="flow-k">Efecto (FMECA)</div>
-                <div className="small">{card.efecto}</div>
-              </li>
-              <li className="flow-node node-supuesto">
-                <div className="flow-k">Evaluación de consecuencias</div>
-                <div>
-                  <strong>Consecuencia {route.consecuencia}</strong> · {route.hseo}
-                </div>
-                <div className="small muted">¿Falla múltiple? {route.fallaMultiple}</div>
-              </li>
-              {route.steps.map((s, i) => (
-                <li key={i} className="flow-node node-decision">
-                  <div className="flow-k">Pregunta {s.code || i + 1}</div>
-                  <div className="flow-answer">
-                    <Badge tone={/^S[ií]/.test(s.answer) ? 'pend' : 'neutral'}>
-                      {s.code} · {s.answer}
-                    </Badge>
-                    <span className="small muted">{/^S[ií]/.test(s.answer) ? '→ salida' : i < route.steps.length - 1 ? '→ siguiente pregunta' : '→ acción por defecto'}</span>
-                  </div>
-                </li>
-              ))}
-              {route.alternativa && (
-                <li className="flow-node node-supuesto">
-                  <div className="flow-k">Rama condicionada</div>
-                  <div className="small">{route.alternativa}</div>
-                </li>
-              )}
-              <li className={`flow-node flow-out ${/provisional|pendiente/i.test(route.estado + route.salida) ? 'is-prov' : ''}`}>
-                <div className="flow-k">Salida</div>
-                <div>
-                  <strong>{route.salida}</strong>
-                </div>
-                <div className="small">Estado: {route.estado}</div>
-              </li>
-            </ol>
-            <p className="small muted" style={{ marginTop: 8 }}>
-              Factibilidad y evidencia: {route.factibilidad} <span className="muted">({origenTexto(route.origen)})</span>
-            </p>
+            <h3 style={{ marginBottom: 8 }}>Ruta RCM II {route.id}</h3>
+            <RcmRuta id={route.id} c={rcm} factibilidad={route.factibilidad} justificacion={route.justificacion} fallaMultiple={route.fallaMultiple} estado={route.estado} />
           </div>
         </div>
 
@@ -223,7 +186,9 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
         <DataTable
           rows={[
             ['ID modo FMECA', route.id, origenTexto(route.origen)],
+            ['Respuestas H/S/E/O', route.hseo, origenTexto(route.origen)],
             ['Ruta registrada', route.ruta, origenTexto(route.origen)],
+            ['Ruta según el diagrama', rcm.rutaDiagrama, 'Diagrama_RCM_II.pdf'],
             ['Política RCM', route.politica, origenTexto(route.origenPlan)],
             ['Tarea / acción', route.tarea, origenTexto(route.origenPlan)],
             ['Intervalo o disparador', route.intervalo, origenTexto(route.origenPlan)],

@@ -6,11 +6,11 @@ Fecha de revisión: 17/12/2026.
 
 | Archivo | Ubicación revisada | Estado | Filas (sin encabezado) | Referencia |
 |---|---|---|---:|---:|
-| Guia_plataforma_IA_CSV_y_presentacion.pdf | ~/Downloads | Leída (19 páginas) | — | — |
-| referencia_trabajo_final_Gestion_Activos (1).xlsx | ~/Downloads | Leído (35 hojas). Idéntico byte a byte a la copia sin «(1)» | — | — |
+| Guia_plataforma_IA_CSV_y_presentacion.pdf | documentacion/fuentes/ | Leída (19 páginas) | — | — |
+| referencia_trabajo_final_Gestion_Activos (1).xlsx | Copia local (no versionada) | Leído (35 hojas). Idéntico byte a byte a la copia sin «(1)» | — | — |
 | Adjuntos_CMMS/ | No encontrada | **Ausente** | — | — |
 | public/data/00–07 originales | No encontrados | **Ausentes** | — | — |
-| Diagrama_RCM_II.pdf | No encontrado | **Ausente**: ramas generales del árbol RCM pendientes | — | — |
+| Diagrama_RCM_II.pdf | documentacion/fuentes/ | Leído (1 página). Implementado en `src/core/rcm.ts` | — | — |
 | vista_previa_excel/00_Descarga_CMMS.csv | Hoja CMMS_Original (B:Z) | Copia provisional | 1.587 | 1.587 |
 | vista_previa_excel/01_Maestro_activos.csv | Hoja Maestro_activos (A:M) | Copia provisional | 6 | 6 |
 | vista_previa_excel/02_Parte_operacion.csv | Hoja Parte_operacion (A:E) | Copia provisional | 72 | 72 |

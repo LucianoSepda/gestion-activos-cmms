@@ -37,7 +37,7 @@
   /* Semánticos: fondo pastel + texto oscuro */
   --color-success-bg: #d9eee4; /* Coincide, Cumple */
   --color-success-fg: #1e5c3f;
-  --color-warning-bg: #faeacf; /* Pendiente, Vista previa */
+  --color-warning-bg: #faeacf; /* Pendiente */
   --color-warning-fg: #6e4706;
   --color-danger-bg: #f6dadb; /* Difiere, Crítico, conflicto */
   --color-danger-fg: #8a1c22;

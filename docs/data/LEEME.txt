@@ -1,6 +1,3 @@
-Copie aquí los ocho CSV originales de Adjuntos_CMMS con sus nombres:
-00_Descarga_CMMS.csv ... 07_Lote_prueba.csv
-
-Si no están, «Cargar caso» usa vista_previa_excel/ y la aplicación rotula
-el estado como «Vista previa con datos del Excel». Esas copias provienen de
-las hojas fuente del libro de referencia y NO son los CSV originales.
+Datos del caso docente que lee «Cargar caso»: vista_previa_excel/00_…07_*.csv.
+Provienen de las hojas fuente del libro de referencia (sin títulos, totales ni
+columnas calculadas). Para trabajar con otros archivos use «Cargar mis CSV».

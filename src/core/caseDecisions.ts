@@ -138,9 +138,6 @@ export const RCM_ROUTES: RcmRoute[] = dec.rcm.map((r) => {
 /** Datos pendientes de cada ruta: se presentan como supuestos por validar. */
 export const PENDIENTES = RCM_ROUTES.map((r) => ({ id: r.id, pendiente: r.datoPendiente, estado: r.estado, origen: r.origen }));
 
-export const RCM_TREE_STATUS =
-  'Diagrama_RCM_II.pdf no está disponible en el proyecto. Se muestran las rutas validadas en Decision_RCM del Excel del grupo, con sus códigos y respuestas tal como fueron registrados; la validación de las ramas generales del árbol queda pendiente.';
-
 export const OT_DETAIL: { campo: string; desarrollo: string; fuente: string; origen: Origen }[] = dec.otDetalle.filas.map((f) => ({
   campo: String(f.campo),
   desarrollo: String(f.desarrollo ?? ''),

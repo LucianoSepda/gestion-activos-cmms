@@ -13,12 +13,10 @@ async function fetchCsv(url: string): Promise<string | null> {
   }
 }
 
-/** «Cargar caso»: CSV originales en ./data/; si faltan, copias provisionales en ./data/vista_previa_excel/. Rutas relativas. */
+/** «Cargar caso»: datos del caso docente en ./data/vista_previa_excel/. Rutas relativas. */
 export async function loadCaseFiles(): Promise<{ sources: LoadedSource[]; missing: SourceId[] }> {
   const results = await Promise.all(
     SOURCES.map(async (s) => {
-      const orig = await fetchCsv(`./data/${s.file}`);
-      if (orig !== null) return { id: s.id, file: s.file, kind: 'original', text: orig } as LoadedSource;
       const prev = await fetchCsv(`./data/vista_previa_excel/${s.file}`);
       if (prev !== null) return { id: s.id, file: s.file, kind: 'vista_previa', text: prev } as LoadedSource;
       return null;

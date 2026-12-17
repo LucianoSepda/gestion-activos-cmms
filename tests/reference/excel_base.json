@@ -8622,6 +8622,21 @@
    "tolerancia": 1e-06
   },
   {
+   "id": "rcm:K08-01.rama",
+   "grupo": "Decisiones",
+   "prueba": "K08-01 · consecuencia RCM (rama del diagrama)",
+   "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+   "etiqueta": "Excel Base",
+   "version": "Base",
+   "hoja": "Decision_RCM",
+   "celda": "E5",
+   "unidad": "texto",
+   "poblacion": "Respuestas H/S/E/O de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "tipo": "texto",
+   "valor": "S/E",
+   "tolerancia": 0
+  },
+  {
    "id": "rcm:K08-01.ruta",
    "grupo": "Decisiones",
    "prueba": "K08-01 · ruta RCM",
@@ -8631,9 +8646,24 @@
    "hoja": "Decision_RCM",
    "celda": "G5",
    "unidad": "texto",
-   "poblacion": "Decisión validada del Excel",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
    "tipo": "texto",
    "valor": "S1 No → S2 No → S3 No → S4 No",
+   "tolerancia": 0
+  },
+  {
+   "id": "rcm:K08-02.rama",
+   "grupo": "Decisiones",
+   "prueba": "K08-02 · consecuencia RCM (rama del diagrama)",
+   "libro": "01_Gestion_Activos_Excel_Base.xlsx",
+   "etiqueta": "Excel Base",
+   "version": "Base",
+   "hoja": "Decision_RCM",
+   "celda": "E6",
+   "unidad": "texto",
+   "poblacion": "Respuestas H/S/E/O de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
+   "tipo": "texto",
+   "valor": "H",
    "tolerancia": 0
   },
   {
@@ -8646,7 +8676,7 @@
    "hoja": "Decision_RCM",
    "celda": "G6",
    "unidad": "texto",
-   "poblacion": "Decisión validada del Excel",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
    "tipo": "texto",
    "valor": "H1 No → H2 No → H3 No → H4 Sí provisional. Si H4 No: H5 Sí → rediseño obligatorio.",
    "tolerancia": 0
@@ -8654,14 +8684,14 @@
   {
    "id": "rcm:K08-01.politica",
    "grupo": "Decisiones",
-   "prueba": "K08-01 · política",
+   "prueba": "K08-01 · política (salida del diagrama)",
    "libro": "01_Gestion_Activos_Excel_Base.xlsx",
    "etiqueta": "Excel Base",
    "version": "Base",
    "hoja": "Decision_RCM",
    "celda": "B12",
    "unidad": "texto",
-   "poblacion": "Decisión validada del Excel",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
    "tipo": "texto",
    "valor": "Rediseño obligatorio",
    "tolerancia": 0
@@ -8669,14 +8699,14 @@
   {
    "id": "rcm:K08-02.politica",
    "grupo": "Decisiones",
-   "prueba": "K08-02 · política",
+   "prueba": "K08-02 · política (salida del diagrama)",
    "libro": "01_Gestion_Activos_Excel_Base.xlsx",
    "etiqueta": "Excel Base",
    "version": "Base",
    "hoja": "Decision_RCM",
    "celda": "B13",
    "unidad": "texto",
-   "poblacion": "Decisión validada del Excel",
+   "poblacion": "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf",
    "tipo": "texto",
    "valor": "Búsqueda de fallas provisional",
    "tolerancia": 0

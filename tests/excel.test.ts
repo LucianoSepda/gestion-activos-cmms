@@ -11,14 +11,14 @@ import { concordance, platformMap, type RefBook, type DecisionTexts } from '../s
 import { SCHEDULE_DEFAULT } from '../src/core/caseDecisions';
 import { loadCase } from './helpers';
 
-const { sources, kind } = loadCase();
+const { sources } = loadCase();
 const texts: DecisionTexts = {
   activo: { equipo: dec.activo.equipo, modo: dec.activo.modo },
-  rcm: Object.fromEntries([...dec.rcm.map((r) => [r.id, { ruta: r.ruta }]), ...dec.plan.map((p) => [p.id, { politica: p.politica }])].reduce((acc, [id, v]) => acc.set(id as string, { ...(acc.get(id as string) ?? {}), ...(v as object) }), new Map<string, object>())),
+  rcm: Object.fromEntries(dec.rcm.map((r) => [r.id, { hseo: r.hseo, consecuencia: r.consecuencia, ruta: r.ruta, politica: dec.plan.find((p) => p.id === r.id)!.politica }])),
 };
 
 for (const [book, withLote] of [[base, false], [lote, true]] as [RefBook, boolean][]) {
-  describe(`${book.etiqueta} (${book.libro}) · fuentes: ${kind}`, () => {
+  describe(`${book.etiqueta} (${book.libro}) · datos del caso docente`, () => {
     const rows = concordance(book, platformMap(computeEngine(sources, withLote), SCHEDULE_DEFAULT, texts));
     it(`tiene controles extraídos`, () => expect(rows.length).toBeGreaterThan(100));
     const values = new Map(book.controles.map((c) => [c.id, c.valor]));

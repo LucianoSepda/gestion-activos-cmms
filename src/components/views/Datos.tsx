@@ -27,12 +27,6 @@ export function Datos({ ctx }: { ctx: Ctx }) {
   return (
     <div className="stack">
       <Card title="Fuentes del caso" scope={`Inventario de archivos accesibles · ${ctx.dataLabel}`}>
-        {project.sources.some((s) => s.kind === 'vista_previa') && (
-          <Note tone="pend">
-            <strong>Vista previa con datos del Excel.</strong> Las copias provienen de las hojas fuente del libro de referencia (sin títulos, totales ni columnas calculadas). No son los CSV originales de Adjuntos_CMMS; la
-            comprobación con los originales queda pendiente.
-          </Note>
-        )}
         <DataTable
           rows={engine.statuses}
           rowKey={(s) => s.id}
@@ -47,7 +41,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
                 !s.present ? <Badge tone="crit">Ausente</Badge> : s.missingFields.length ? <Badge tone="crit">Campos faltantes</Badge> : s.rows === s.expectedRows ? <Badge tone="ok">Leído</Badge> : <Badge tone="pend">Filas distintas</Badge>,
               csv: (s) => (!s.present ? 'Ausente' : s.missingFields.length ? 'Campos faltantes' : s.rows === s.expectedRows ? 'Leído' : 'Filas distintas'),
             },
-            { key: 'k', label: 'Origen', nowrap: true, render: (s) => (s.kind === 'vista_previa' ? 'Vista previa Excel' : s.kind === 'usuario' ? 'Cargado por el usuario' : s.kind === 'original' ? 'CSV original' : '—') },
+            { key: 'k', label: 'Origen', nowrap: true, render: (s) => (s.kind === 'vista_previa' ? 'Caso docente' : s.kind === 'usuario' ? 'Cargado por el usuario' : s.kind === 'original' ? 'CSV original' : '—') },
             { key: 'r', label: 'Filas', num: true, render: (s) => (s.rows === null ? '—' : fmtInt(s.rows)) },
             { key: 'e', label: 'Referencia', num: true, render: (s) => fmtInt(s.expectedRows) },
             { key: 'b', label: 'BOM', render: (s) => (s.present ? (s.hadBom ? 'Sí' : 'No') : '—') },

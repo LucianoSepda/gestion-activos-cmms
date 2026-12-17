@@ -21,7 +21,7 @@ export function DataPanel({ engine, loteApplied, actions, busy }: { engine: Engi
       <div className="grid two" style={{ gap: 16 }}>
         <section>
           <h3>Fuentes</h3>
-          <p className="muted small">«Cargar caso» lee los CSV de <code>data/</code> (o la vista previa del Excel si faltan). «Cargar mis CSV» lee archivos locales en este navegador: no se suben a ningún servidor.</p>
+          <p className="muted small">«Cargar caso» lee los datos del caso docente incluidos en la aplicación. «Cargar mis CSV» lee archivos locales en este navegador: no se suben a ningún servidor.</p>
           <div className="row">
             <button className="btn" type="button" onClick={actions.loadCase} disabled={busy}>
               Cargar caso
@@ -99,7 +99,7 @@ export function DataPanel({ engine, loteApplied, actions, busy }: { engine: Engi
                     ) : s.missingFields.length ? (
                       <Badge tone="crit">Campos faltantes</Badge>
                     ) : s.kind === 'vista_previa' ? (
-                      <Badge variant="vista-previa">Vista previa Excel</Badge>
+                      <Badge variant="caso-docente">Caso docente</Badge>
                     ) : s.kind === 'usuario' ? (
                       <Badge tone="ctx">Cargado</Badge>
                     ) : (

@@ -1,15 +1,14 @@
 import { useEffect } from 'react';
-import { CalendarRange, FileCheck, Maximize2, Minimize2, Printer, Upload, X } from 'lucide-react';
+import { CalendarRange, FileSpreadsheet, Maximize2, Minimize2, Printer, Upload, X } from 'lucide-react';
 import { ROUTES, type Route } from '../context';
 import { Badge, type Tone } from '../ui';
-import { EQUIPO } from '../../config/equipo';
+import { EQUIPO, IDENTIFICACION, equipoTexto } from '../../config/equipo';
 import { SCHEMA_VERSION } from '../../core/project';
 
 /** Barra de contexto fija: período, estado del historial, origen de datos y carga. */
 export function ContextBar({
   loteApplied,
   dataLabel,
-  preview,
   ready,
   onLoad,
   present,
@@ -19,7 +18,6 @@ export function ContextBar({
 }: {
   loteApplied: boolean;
   dataLabel: string;
-  preview: boolean;
   ready: boolean;
   onLoad: () => void;
   present: boolean;
@@ -32,7 +30,7 @@ export function ContextBar({
       <div className="context-row">
         <Badge tone="neutral" icon={CalendarRange}>Período 01/01/2025 – 31/12/2025</Badge>
         <Badge variant={loteApplied ? 'base-lote' : 'base'} title="Estado del historial" />
-        {ready && (preview ? <Badge variant="vista-previa" /> : <Badge tone="ok" icon={FileCheck}>{dataLabel}</Badge>)}
+        {ready && <Badge tone="neutral" icon={FileSpreadsheet} title="Origen de los datos">{dataLabel}</Badge>}
         <span className="spacer" />
         <button className="btn btn-icon" type="button" onClick={() => window.print()} title="Imprimir esta vista en A4 (también Ctrl/Cmd + P)">
           <Printer size={16} aria-hidden="true" />
@@ -78,10 +76,10 @@ export function Toast({ msg, tone, onClose }: { msg: string; tone: Tone; onClose
 }
 
 export function Footer({ dataLabel }: { dataLabel: string }) {
-  const parts = [EQUIPO.institucion, EQUIPO.carrera, EQUIPO.curso, String(EQUIPO.anio)].filter(Boolean);
   return (
     <footer className="foot small muted">
-      <span>{parts.join(' · ')}</span>
+      <span>{IDENTIFICACION} · {EQUIPO.anio}</span>
+      <span>{equipoTexto()}</span>
       <span>
         Datos: {dataLabel} · Proyecto JSON v{SCHEMA_VERSION} · App {__APP_VERSION__}
       </span>
@@ -104,7 +102,7 @@ export function PrintHeader({ title, scope, dataLabel, estado }: { title: string
           {EQUIPO.curso} · {title}
         </strong>
         <div>
-          {EQUIPO.institucion} · {scope}
+          {EQUIPO.institucion} · {EQUIPO.sede} · {EQUIPO.carrera} · {scope}
         </div>
         <div>
           Datos: {dataLabel} · Estado: {estado} · Impreso el {fecha}

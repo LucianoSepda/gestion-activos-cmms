@@ -45,7 +45,7 @@
   "build": {
     "appId": "cl.usm.act010b.gestionactivos",
     "productName": "Gestion de Activos ACT010-B",
-    "copyright": "Grupo ACT010-B · Universidad Técnica Federico Santa María",
+    "copyright": "Grupo ACT010-B · Universidad Técnica Federico Santa María · Sede Viña del Mar",
     "directories": {
       "output": "dist-desktop",
       "buildResources": "build"

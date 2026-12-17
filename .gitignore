@@ -8,3 +8,21 @@ venv/
 coverage/
 ~$*
 dist-desktop/
+
+# Claves y credenciales (nunca al repositorio)
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+credentials*.json
+secrets*.json
+.npmrc
+.claude/settings.local.json
+
+# Registros y cachés locales
+*.log
+.vite/
+.cache/

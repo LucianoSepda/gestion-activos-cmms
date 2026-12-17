@@ -11,6 +11,7 @@ import type { HistRecord } from '../../core/history';
 import type { Ref } from '../../core/attachments';
 import { RecordsTable } from '../RecordsTable';
 import { fmtExact } from '../../core/format';
+import { integrantesVisibles } from '../../config/equipo';
 // Referencia de comparación: valores guardados de los libros del grupo (scripts/extract_reference.py).
 import excelBase from '../../../tests/reference/excel_base.json';
 import excelLote from '../../../tests/reference/excel_lote.json';
@@ -29,7 +30,7 @@ const cellValue = (x: RefValue | null | undefined) => (typeof x === 'string' && 
 
 const decisionTexts: DecisionTexts = {
   activo: { equipo: PILOT.equipo, modo: PILOT.modo },
-  rcm: Object.fromEntries(RCM_ROUTES.map((r) => [r.id, { ruta: r.ruta, politica: r.politica }])),
+  rcm: Object.fromEntries(RCM_ROUTES.map((r) => [r.id, { hseo: r.hseo, consecuencia: r.consecuencia, ruta: r.ruta, politica: r.politica }])),
 };
 
 type Row = ConcordanceRow & { key: string; explicada?: (typeof explicadas.diferencias)[number] };
@@ -75,7 +76,7 @@ function evidence(id: string, e: Engine): { hist?: HistRecord[]; refs?: Ref[]; n
   if (/^(bl:|ot:|cot:)/.test(id) && e.orders) return { refs: [...e.orders.map((o) => o.ref), ...(e.capacity?.map((x) => x.ref) ?? [])] };
   if (id.startsWith('lote:')) return { hist: e.loteRecords };
   if (id.startsWith('tipo:') || id === 'mezcla.ot') return { note: 'Base tratada · Estado CERRADA · creación y fin en 2025 (resumen por tipo en Indicadores).' };
-  if (id.startsWith('rcm:')) return { note: 'Decisión validada importada del Excel (Decision_RCM). No proviene de registros del CMMS.' };
+  if (id.startsWith('rcm:')) return { note: 'Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf: la plataforma fija rama, códigos y salida con el diagrama y las compara con lo escrito en el Excel. No proviene de registros del CMMS.' };
   return { note: 'Sin registros enlazados para este control.' };
 }
 
@@ -85,8 +86,7 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
   const [res, setRes] = useState<'todas' | Estado>('todas');
   const [grupo, setGrupo] = useState('todos');
   const srcMap: Sources = useMemo(() => Object.fromEntries(project.sources.map((s) => [s.id, s])), [project.sources]);
-  const preview = project.sources.some((s) => s.kind === 'vista_previa');
-  const fuente = preview ? 'vista previa (hojas de datos del libro docente)' : project.sources.some((s) => s.kind === 'usuario') ? 'CSV del usuario' : 'CSV originales';
+  const fuente = project.sources.some((s) => s.kind === 'usuario') ? 'CSV del usuario' : 'datos del caso docente';
 
   const { rows, engines } = useMemo(() => {
     const engines: Record<string, Engine> = {};
@@ -123,12 +123,6 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
             );
           })}
         </div>
-        {preview && (
-          <Note tone="pend">
-            <strong>Concordancia con CSV originales: Pendiente.</strong> La plataforma calcula hoy con copias de las hojas de datos del libro docente. Copie los ocho CSV de Adjuntos_CMMS en <code>public/data/</code> y repita la
-            comparación; los valores Excel no cambian.
-          </Note>
-        )}
         {diffs.length > 0 && (
           <Note tone={diffs.every((d) => d.explicada) ? 'pend' : 'crit'}>
             <strong>Diferencias reales ({diffs.length}).</strong>
@@ -195,6 +189,7 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
         </p>
       </Card>
 
+      <Aportes />
       <RegistroIA />
 
       <Card title="Pruebas automáticas" scope="Vitest · se ejecutan con npm test, fuera del navegador">
@@ -266,6 +261,25 @@ function Evidence({ row, engine }: { row: Row; engine: Engine }) {
         />
       )}
     </>
+  );
+}
+
+/** Integrantes con su rol o módulo (src/config/equipo.ts) para la tabla de aportes (P11) y el responsable del registro de IA. */
+function Aportes() {
+  const team = integrantesVisibles();
+  return (
+    <Card title="Integrantes y aportes" scope="src/config/equipo.ts · rol o módulo de cada integrante para la tabla de aportes (P11) y Validacion_IA">
+      <DataTable
+        rows={team}
+        rowKey={(p) => p.nombre}
+        file="integrantes_aportes.csv"
+        caption="Integrantes y aportes"
+        cols={[
+          { key: 'n', label: 'Integrante', nowrap: true, render: (p) => p.nombre },
+          { key: 'r', label: 'Rol o módulo', minWidth: 240, render: (p) => (p.rol?.trim() ? p.rol : <span className="muted">Por asignar</span>), csv: (p) => p.rol?.trim() || 'Por asignar' },
+        ]}
+      />
+    </Card>
   );
 }
 

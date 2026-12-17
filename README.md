@@ -1,5 +1,9 @@
 # Gestión de Activos · ACT010-B
 
+**Equipo:** Luciano Sepulveda, Matías Silva, Ziomara Zamora y Ángela Valenzuela · 2026.
+
+Universidad Técnica Federico Santa María · Sede Viña del Mar · Ingeniería en Mantenimiento Industrial · Gestión de Activos ACT010-B. Los integrantes y su rol o módulo (opcional, por asignar) se editan en `src/config/equipo.ts`.
+
 Aplicación web docente para pasar del historial del CMMS a una decisión de mantenimiento con respaldo técnico y económico. Procesa los CSV en el navegador: no sube archivos, no usa un servidor de cálculo ni una API de IA.
 
 - **Repositorio:** código editable (`src/`), pruebas (`tests/`), datos del caso (`public/data/`) y sitio compilado (`docs/`).
@@ -14,9 +18,7 @@ Aplicación web docente para pasar del historial del CMMS a una decisión de man
 
 ## Estado de las fuentes
 
-Los CSV originales de `Adjuntos_CMMS/` **no estaban disponibles** al construir esta versión. «Cargar caso» busca primero `public/data/00_…07_*.csv`; si faltan, usa copias provisionales en `public/data/vista_previa_excel/`, extraídas de las hojas fuente del libro de referencia con `herramientas/extraer_vista_previa.py`. La aplicación lo rotula como **«Vista previa con datos del Excel»**.
-
-**Pendiente:** copiar los ocho CSV originales en `public/data/`, ejecutar `npm test` y `npm run build`, y revisar la vista Validación. Las pruebas usan automáticamente los originales cuando existen.
+«Cargar caso» lee los ocho CSV de `public/data/vista_previa_excel/`, extraídos de las hojas fuente del libro docente con `herramientas/extraer_vista_previa.py`. La aplicación rotula el origen como **«Datos del caso docente»**. «Cargar mis CSV» permite procesar otros archivos en el navegador.
 
 ## Requisitos e instalación
 
@@ -41,11 +43,11 @@ referencia/        libros Excel del grupo (referencia de comparación, no entrad
 scripts/           extract_reference.py (npm run ref:extract)
 tests/reference/   valores esperados extraídos de los libros: SOLO pruebas y vista Validación
 src/components/    interfaz React (vistas, tablas, gráficos Plotly)
-public/data/       CSV originales (copiar aquí) y vista_previa_excel/
+public/data/       datos del caso docente (vista_previa_excel/)
 tests/             pruebas Vitest
 docs/              sitio compilado para GitHub Pages (incluye .nojekyll)
 documentacion/     diccionario de datos, registro de IA y guion de demostración
-herramientas/      extracción opcional de la vista previa (Python + openpyxl, solo desarrollo)
+herramientas/      extracción opcional de los datos del caso (Python + openpyxl, solo desarrollo)
 ```
 
 ## Reglas de datos implementadas
@@ -61,7 +63,7 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 
 ## Concordancia y pruebas
 
-`npm test` ejecuta 815 pruebas: 753 controles de los libros Excel del grupo (752 coinciden y 1 diferencia explicada), los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto. Resultado con la vista previa: 815/815 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
+`npm test` ejecuta 815 pruebas: 753 controles de los libros Excel del grupo (752 coinciden y 1 diferencia explicada), los controles de la guía P08 y del enunciado, y las pruebas de importación, motor, planificación y proyecto. Resultado con los datos del caso docente: 815/815 aprobadas. Tolerancias: igualdad exacta en conteos, claves, listas y textos; 0,000001 en horas, cortes, tasas y fracciones; 1 CLP en montos.
 
 ## Accesibilidad, impresión y presentación
 
@@ -70,7 +72,7 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 - **Modo presentación:** oculta la barra lateral, muestra una navegación compacta arriba y amplía texto y gráficos para grabar a 1920×1080.
 - **Fuentes faltantes:** cada vista avisa qué fuente falta y qué deja de calcularse (por ejemplo, «Disponibilidad, tasa de fallas y MTBF no estimables: falta el parte de operación (CSV 02)»); no se muestran valores inventados.
 
-## Capturas (vista previa con datos del Excel, 1440×900)
+## Capturas (datos del caso docente, 1440×900)
 
 | Resumen | Datos |
 |---|---|
@@ -81,8 +83,6 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 | ![Planificación](documentacion/capturas/planificacion.png) | ![Economía](documentacion/capturas/economia.png) |
 | **Validación** | |
 | ![Validación](documentacion/capturas/validacion.png) | |
-
-Estas capturas muestran la vista previa; reemplácelas por capturas con los CSV originales antes de entregar.
 
 ## Aplicación de escritorio (.dmg y .exe)
 

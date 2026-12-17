@@ -1,24 +1,18 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SOURCES, type LoadedSource, type SourceId } from '../src/core/sources';
 import type { Sources } from '../src/core/engine';
 
-const ORIG = resolve(__dirname, '../public/data');
-const PREVIEW = resolve(__dirname, '../public/data/vista_previa_excel');
+const CASE_DIR = resolve(__dirname, '../public/data/vista_previa_excel');
 
-/** Carga los CSV originales si existen; si no, las copias provisionales del Excel. */
-export function loadCase(): { sources: Sources; kind: 'original' | 'vista_previa' } {
+/** Carga los datos del caso docente (los mismos que lee «Cargar caso»). */
+export function loadCase(): { sources: Sources } {
   const sources: Sources = {};
-  let kind: 'original' | 'vista_previa' = 'original';
   for (const s of SOURCES) {
-    const o = resolve(ORIG, s.file);
-    const p = resolve(PREVIEW, s.file);
-    const useOrig = existsSync(o);
-    if (!useOrig) kind = 'vista_previa';
-    const text = readFileSync(useOrig ? o : p, 'utf8');
-    sources[s.id] = { id: s.id, file: s.file, kind: useOrig ? 'original' : 'vista_previa', text } as LoadedSource;
+    const text = readFileSync(resolve(CASE_DIR, s.file), 'utf8');
+    sources[s.id] = { id: s.id, file: s.file, kind: 'vista_previa', text } as LoadedSource;
   }
-  return { sources, kind };
+  return { sources };
 }
 
 export function without(sources: Sources, ...ids: SourceId[]): Sources {

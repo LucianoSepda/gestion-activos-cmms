@@ -188,10 +188,11 @@ def base_book():
     b.add("seg.meta", "Seguimiento", "Meta del indicador de efecto", "Programa", "C26", "h/año", "H1 con los supuestos del CSV 06")
     for r in (5, 6):
         i = b.v("Decision_RCM", f"A{r}")
-        b.add(f"rcm:{i}.ruta", "Decisiones", f"{i} · ruta RCM", "Decision_RCM", f"G{r}", "texto", "Decisión validada del Excel")
+        b.add(f"rcm:{i}.rama", "Decisiones", f"{i} · consecuencia RCM (rama del diagrama)", "Decision_RCM", f"E{r}", "texto", "Respuestas H/S/E/O de Decision_RCM recorridas en Diagrama_RCM_II.pdf")
+        b.add(f"rcm:{i}.ruta", "Decisiones", f"{i} · ruta RCM", "Decision_RCM", f"G{r}", "texto", "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf")
     for r in (12, 13):
         i = b.v("Decision_RCM", f"A{r}")
-        b.add(f"rcm:{i}.politica", "Decisiones", f"{i} · política", "Decision_RCM", f"B{r}", "texto", "Decisión validada del Excel")
+        b.add(f"rcm:{i}.politica", "Decisiones", f"{i} · política (salida del diagrama)", "Decision_RCM", f"B{r}", "texto", "Respuestas Sí/No de Decision_RCM recorridas en Diagrama_RCM_II.pdf")
     return b
 
 

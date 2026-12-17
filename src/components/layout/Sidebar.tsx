@@ -69,11 +69,11 @@ export function Sidebar({
           <span className="dot dot-ok" aria-hidden="true" /> fuentes completas · <span className="dot dot-warn" aria-hidden="true" /> falta una fuente
         </div>
         <div className="small">
-          <strong>Equipo</strong>
+          <strong>Equipo:</strong>
           {team.length ? (
-            <ul className="plain team">
-              {team.map((n) => (
-                <li key={n}>{n}</li>
+            <ul className="plain team" aria-label="Integrantes del equipo">
+              {team.map((p) => (
+                <li key={p.nombre}>{p.nombre}</li>
               ))}
             </ul>
           ) : (

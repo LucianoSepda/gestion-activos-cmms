@@ -7,6 +7,7 @@ import { checkSchedule, type ScheduleEntry } from './planning';
 import { evaluate } from './economics';
 import { value } from './values';
 import { NO_MODE } from './badActors';
+import { conformidad } from './rcm';
 
 export type RefKind = 'numero' | 'texto' | 'lista' | 'claves';
 export type RefValue = number | string | string[];
@@ -38,9 +39,13 @@ export interface RefBook {
 
 export type Estado = 'Coincide' | 'Difiere' | 'Pendiente';
 
-/** Texto que el grupo valida en RCM (se importa del Excel). Se inyecta para no acoplar el núcleo al caso. */
+/**
+ * Respuestas que el grupo registró en Decision_RCM (se importan del Excel y se inyectan para no
+ * acoplar el núcleo al caso). La plataforma solo usa las respuestas Sí/No: rama, códigos y salida
+ * los fija el recorrido de Diagrama_RCM_II.pdf (core/rcm.ts).
+ */
 export interface DecisionTexts {
-  rcm: Record<string, { ruta?: string; politica?: string }>;
+  rcm: Record<string, { hseo: string; consecuencia: string; ruta: string; politica: string }>;
   activo: { equipo: string; modo: string };
 }
 
@@ -171,8 +176,10 @@ export function platformMap(engine: Engine, schedule: ScheduleEntry[], dec?: Dec
   }
   if (dec) {
     for (const [id, t] of Object.entries(dec.rcm)) {
-      if (t.ruta !== undefined) set(`rcm:${id}.ruta`, t.ruta);
-      if (t.politica !== undefined) set(`rcm:${id}.politica`, t.politica);
+      const c = conformidad(t);
+      set(`rcm:${id}.rama`, c.recorrido.rama);
+      set(`rcm:${id}.ruta`, c.rutaDiagrama);
+      set(`rcm:${id}.politica`, c.politicaDiagrama);
     }
   }
   if (engine.loteApplied && q && c) {

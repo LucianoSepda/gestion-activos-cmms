@@ -95,7 +95,7 @@ export default function App() {
     setProject(initialProject(sources));
     setStatus('listo');
     if (missing.length) notify(`Caso cargado sin ${missing.length} fuente(s). Revise «Datos».`, 'pend');
-    else notify(sources.some((s) => s.kind === 'vista_previa') ? 'Caso cargado: vista previa con datos del Excel.' : 'Caso cargado con los CSV originales.', sources.some((s) => s.kind === 'vista_previa') ? 'pend' : 'ok');
+    else notify('Caso cargado: datos del caso docente.', 'ok');
   }, [notify]);
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export default function App() {
   const opts = useMemo(() => (engine?.quality ? filterOptions(engine.cohort!.candidates, project.filters) : { areas: [], familias: [], equipos: [] }), [engine, project.filters]);
 
   const kinds = new Set(project.sources.map((s) => s.kind));
-  const dataLabel = kinds.has('vista_previa') ? 'Vista previa con datos del Excel' : kinds.has('usuario') ? 'CSV cargados por el usuario' : 'CSV originales del caso';
+  const dataLabel = kinds.has('usuario') ? 'CSV cargados por el usuario' : 'Datos del caso docente';
   const caseApplies = caseDecisionsApply(engine?.assets?.map((a) => a.equipo) ?? null);
 
   const go = useCallback((r: Route) => {
@@ -194,7 +194,7 @@ export default function App() {
           <p>{T.s}</p>
         </header>
 
-        <ContextBar loteApplied={loteApplied} dataLabel={dataLabel} preview={kinds.has('vista_previa')} ready={status === 'listo'} onLoad={() => setPanel(true)} present={present} onPresent={() => setPresent((x) => !x)} route={route}>
+        <ContextBar loteApplied={loteApplied} dataLabel={dataLabel} ready={status === 'listo'} onLoad={() => setPanel(true)} present={present} onPresent={() => setPresent((x) => !x)} route={route}>
           {status === 'listo' && engine?.quality && (
             <div className="filters" role="search" aria-label="Filtros del historial">
               <label>
@@ -242,7 +242,7 @@ export default function App() {
         {status === 'sin_fuentes' && (
           <div className="stack">
             <Note tone="pend">
-              <strong>No se encontraron fuentes.</strong> Copie los ocho CSV de Adjuntos_CMMS en <code>public/data/</code> o use «Cargar mis CSV» para seleccionarlos desde su equipo. Los archivos se procesan en este navegador.
+              <strong>No se encontraron fuentes.</strong> Use «Cargar mis CSV» para seleccionarlos desde su equipo. Los archivos se procesan en este navegador.
             </Note>
             <section className="card">
               <DataPanel engine={null} loteApplied={false} actions={actions} busy={busy} />
