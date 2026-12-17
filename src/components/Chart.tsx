@@ -8,25 +8,11 @@ type PlotlyLib = {
 let lib: Promise<PlotlyLib> | null = null;
 const loadPlotly = () => (lib ??= import('plotly.js-basic-dist-min').then((m) => (m.default ?? m) as PlotlyLib));
 
-export const COLORS = { bar: '#537FA5', line: '#164954', others: '#A9BFD3', text: '#203347', muted: '#506276', grid: '#E7ECF0' };
+export { baseLayout } from './plotTheme';
 
 export interface Figure {
   data: unknown[];
   layout: Record<string, unknown>;
-}
-
-export function baseLayout(extra: Record<string, unknown> = {}): Record<string, unknown> {
-  return {
-    font: { family: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif', size: 13, color: COLORS.text },
-    separators: ',.',
-    paper_bgcolor: '#FFFFFF',
-    plot_bgcolor: '#FFFFFF',
-    margin: { l: 64, r: 64, t: 16, b: 96 },
-    hoverlabel: { bgcolor: '#FFFFFF', bordercolor: '#DFE6EB', font: { color: COLORS.text } },
-    showlegend: true,
-    legend: { orientation: 'h', x: 0, y: 1.08, font: { size: 13 } },
-    ...extra,
-  };
 }
 
 export function Chart({ fig, label, height = 360, onPointClick }: { fig: Figure; label: string; height?: number; onPointClick?: (customdata: unknown) => void }) {

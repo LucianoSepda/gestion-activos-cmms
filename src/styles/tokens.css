@@ -1,0 +1,100 @@
+/*
+ * Sistema de diseño · Gestión de Activos ACT010-B
+ * Colores institucionales extraídos del escudo oficial (public/brand/escudo-usm.jpg):
+ *   azul #00609A · oro #F0A818 · rojo #D00C24.
+ * Los pasteles semánticos se usan solo como fondo; el texto siempre es oscuro y
+ * cada estado lleva símbolo y palabra (no depende solo del color).
+ */
+:root {
+  /* Marca */
+  --brand-blue: #00609a;
+  --brand-blue-dark: #004b78;
+  --brand-navy: #0b3a5b;
+  --brand-gold: #f0a818;
+  --brand-red: #d00c24;
+
+  /* Roles */
+  --color-primary: var(--brand-blue);
+  --color-primary-hover: var(--brand-blue-dark);
+  --color-on-primary: #ffffff;
+  --color-secondary: var(--brand-gold);
+  --color-focus: var(--brand-blue);
+
+  /* Neutros */
+  --color-bg: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbfcfd;
+  --color-border: #dfe6eb;
+  --color-border-strong: #b9c7d2;
+  --color-text: #203347;
+  --color-text-muted: #506276;
+  --color-overlay: rgba(32, 51, 71, 0.35);
+
+  /* Semánticos: fondo pastel + texto oscuro */
+  --color-success-bg: #d9eee4; /* Coincide, Cumple */
+  --color-success-fg: #1e5c3f;
+  --color-warning-bg: #faeacf; /* Pendiente, Vista previa */
+  --color-warning-fg: #6e4706;
+  --color-danger-bg: #f6dadb; /* Difiere, Crítico, conflicto */
+  --color-danger-fg: #8a1c22;
+  --color-danger-line: #9b3b3f;
+  --color-info-bg: #dceaf8; /* Selección, contexto, decisión propuesta */
+  --color-info-fg: #1d4e7a;
+  --color-sim-bg: #e9e3f6; /* Simulación */
+  --color-sim-fg: #4b3a78;
+
+  /* Escala de riesgo (la misma en matriz, tablas e insignias) */
+  --risk-bajo: var(--color-success-bg);
+  --risk-medio: var(--color-info-bg);
+  --risk-alto: var(--color-warning-bg);
+  --risk-critico: var(--color-danger-bg);
+
+  /* Gráficos (Plotly los lee en src/components/plotTheme.ts) */
+  --chart-1: #2f79ad; /* barras: azul institucional aclarado */
+  --chart-2: var(--brand-navy); /* línea acumulada y cortes */
+  --chart-3: var(--brand-gold); /* realce del piloto */
+  --chart-4: #7a8fa3;
+  --chart-muted: #a9c3d8; /* «Otros» */
+  --chart-grid: #e7ecf0;
+
+  /* Tipografía */
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-ui: 14px;
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 17px;
+  --fs-h2: 20px;
+  --fs-h1: 28px;
+  --fs-h1-sm: 24px;
+  --fs-figure: 28px;
+  --fs-kpi: 30px;
+  --fw-regular: 400;
+  --fw-medium: 550;
+  --fw-semibold: 600;
+  --fw-bold: 650;
+  --lh-base: 1.5;
+
+  /* Espaciado (cuadrícula de 8 px, con medio paso de 4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radios y sombras */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(32, 51, 71, 0.06);
+  --shadow-modal: 0 8px 24px rgba(32, 51, 71, 0.12);
+
+  /* Layout */
+  --sidebar-w: 216px;
+  color-scheme: light;
+}

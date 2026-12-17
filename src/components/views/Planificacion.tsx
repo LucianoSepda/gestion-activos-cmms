@@ -169,7 +169,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
               cols={[
                 { key: 'l', label: 'Estado', render: (s) => s.label },
                 { key: 'a', label: 'Registrado', render: (s) => new Date(s.at).toLocaleString('es-CL') },
-                { key: 's', label: 'Resultado', render: (s) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 13 }}>{s.summary}</pre>, csv: (s) => s.summary },
+                { key: 's', label: 'Resultado', render: (s) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 'var(--fs-sm)' }}>{s.summary}</pre>, csv: (s) => s.summary },
               ]}
             />
           )}

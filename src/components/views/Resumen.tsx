@@ -83,7 +83,7 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
           ) : (
             <div className="stack" style={{ gap: 12 }}>
               <div>
-                <strong style={{ fontSize: 17 }}>{PILOT.equipo}</strong> · {PILOT.modo} <span className="muted small">(ID {PILOT.fmecaId})</span>
+                <strong style={{ fontSize: 'var(--fs-lg)' }}>{PILOT.equipo}</strong> · {PILOT.modo} <span className="muted small">(ID {PILOT.fmecaId})</span>
                 <div className="muted small">
                   {ps.asset?.familia} · {ps.asset?.area}
                 </div>
