@@ -57,11 +57,11 @@ export function MalosActores({ ctx }: { ctx: Ctx }) {
           caption={`Pareto por ${cl.label}`}
           cols={[
             { key: 'k', label: '#', num: true, render: (r) => r.rank },
-            { key: 'm', label: 'Modo', render: (r) => r.modo },
+            { key: 'm', label: 'Modo', minWidth: 180, render: (r) => r.modo },
             { key: 'v', label: `${cl.label} (${cl.unit})`, num: true, render: (r) => fmtNum(r.value, dec), csv: (r) => r.value },
             { key: 's', label: 'Proporción', num: true, render: (r) => `${fmtNum(r.share * 100, 2)} %`, csv: (r) => r.share },
             { key: 'c', label: 'Acumulado', num: true, render: (r) => `${fmtNum(r.cumulative * 100, 2)} %`, csv: (r) => r.cumulative },
-            { key: 'o', label: 'Registros', render: (r) => <button className="btn link" type="button" onClick={() => openMode(ctx, view.stats, r.modo, scopeTxt)}>OT y avisos</button>, csv: () => '' },
+            { key: 'o', label: 'Registros', nowrap: true, render: (r) => <button className="btn link" type="button" onClick={() => openMode(ctx, view.stats, r.modo, scopeTxt)}>OT y avisos</button>, csv: () => '' },
           ]}
         />
       </Card>
@@ -82,7 +82,7 @@ export function MalosActores({ ctx }: { ctx: Ctx }) {
           caption="Cortes por alcance"
           selected={(x) => x.v === jkView}
           cols={[
-            { key: 'a', label: 'Alcance', render: (x) => x.k },
+            { key: 'a', label: 'Alcance', nowrap: true, render: (x) => x.k },
             { key: 'n', label: 'N avisos', num: true, render: (x) => fmtInt(x.v!.jk.N), csv: (x) => x.v!.jk.N },
             { key: 'q', label: 'Q modos', num: true, render: (x) => fmtInt(x.v!.jk.Q), csv: (x) => x.v!.jk.Q },
             { key: 'd', label: 'D horas', num: true, render: (x) => fmtNum(x.v!.jk.D, 1), csv: (x) => x.v!.jk.D },
@@ -113,13 +113,13 @@ export function MalosActores({ ctx }: { ctx: Ctx }) {
             file={`jack_knife_${jks}.csv`}
             caption="Puntos del Jack Knife"
             cols={[
-              { key: 'm', label: 'Modo', render: (p) => p.modo },
+              { key: 'm', label: 'Modo', minWidth: 180, render: (p) => p.modo },
               { key: 'n', label: 'Avisos', num: true, render: (p) => fmtInt(p.avisos), csv: (p) => p.avisos },
               { key: 'd', label: 'Detención h', num: true, render: (p) => fmtNum(p.downtime, 1), csv: (p) => p.downtime },
               { key: 'y', label: 'Detención media h/aviso', num: true, render: (p) => fmtNum(p.meanDowntime, 3), csv: (p) => p.meanDowntime },
-              { key: 'q', label: 'Cuadrante', render: (p) => (p.quadrant ? <Badge tone={QTONE[p.quadrant]}>{p.quadrant}</Badge> : '—'), csv: (p) => p.quadrant },
-              { key: 'r', label: 'En gráfico', render: (p) => (p.representable ? 'Sí' : `No: ${p.reason}`) },
-              { key: 'o', label: 'Registros', render: (p) => <button className="btn link" type="button" onClick={() => openMode(ctx, jkView.stats, p.modo, jkScope)}>OT y avisos</button>, csv: () => '' },
+              { key: 'q', label: 'Cuadrante', nowrap: true, render: (p) => (p.quadrant ? <Badge tone={QTONE[p.quadrant]}>{p.quadrant}</Badge> : '—'), csv: (p) => p.quadrant },
+              { key: 'r', label: 'En gráfico', nowrap: true, render: (p) => (p.representable ? 'Sí' : `No: ${p.reason}`) },
+              { key: 'o', label: 'Registros', nowrap: true, render: (p) => <button className="btn link" type="button" onClick={() => openMode(ctx, jkView.stats, p.modo, jkScope)}>OT y avisos</button>, csv: () => '' },
             ]}
           />
         )}

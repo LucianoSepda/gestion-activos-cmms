@@ -90,7 +90,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
           caption="Escenarios"
           cols={[
             { key: 'e', label: 'Equipo', nowrap: true, render: (s) => s.equipo },
-            { key: 'm', label: 'Modo del escenario', render: (s) => s.modo },
+            { key: 'm', label: 'Modo del escenario', minWidth: 170, render: (s) => s.modo },
             { key: 'abc', label: 'A/B/C maestro', render: (s) => s.abc },
             { key: 'ev', label: 'Eventos 2025', num: true, render: (s) => s.events ?? 'No estimable', csv: (s) => s.events },
             { key: 'f', label: 'Frecuencia', num: true, render: (s) => s.freq ?? '—' },
@@ -98,8 +98,8 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
             { key: 'a', label: 'Ambiente', num: true, render: (s) => s.amb ?? '—' },
             { key: 'p', label: 'Producción', num: true, render: (s) => s.prod ?? '—' },
             { key: 'r', label: 'Riesgo', num: true, render: (s) => s.risk ?? 'No estimable', csv: (s) => s.risk },
-            { key: 'c', label: 'Clase', render: (s) => (s.clase ? <Badge variant={RISK_VARIANT[s.clase]} /> : '—'), csv: (s) => s.clase },
-            { key: 'x', label: 'Escalamiento', render: (s) => (s.escalate ? <Badge variant="escalar" /> : 'Sin escalamiento automático'), csv: (s) => (s.escalate ? 'Escalar a revisión técnica' : 'Sin escalamiento automático') },
+            { key: 'c', label: 'Clase', nowrap: true, render: (s) => (s.clase ? <Badge variant={RISK_VARIANT[s.clase]} /> : '—'), csv: (s) => s.clase },
+            { key: 'x', label: 'Escalamiento', nowrap: true, render: (s) => (s.escalate ? <Badge variant="escalar" /> : 'Sin escalamiento automático'), csv: (s) => (s.escalate ? 'Escalar a revisión técnica' : 'Sin escalamiento automático') },
           ]}
         />
       </Card>
@@ -207,8 +207,8 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
           file={`ruta_rcm_${route.id}.csv`}
           caption="Trazabilidad del ID"
           cols={[
-            { key: 'k', label: 'Campo', render: (r) => r[0] },
-            { key: 'v', label: 'Contenido', render: (r) => r[1] },
+            { key: 'k', label: 'Campo', minWidth: 170, render: (r) => r[0] },
+            { key: 'v', label: 'Contenido', minWidth: 360, render: (r) => r[1] },
           ]}
         />
         {route.ot && (
@@ -232,11 +232,11 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
           caption="Supuestos"
           cols={[
             { key: 'i', label: 'ID', render: (s) => s.id },
-            { key: 'n', label: 'Supuesto', render: (s) => s.nombre },
+            { key: 'n', label: 'Supuesto', minWidth: 160, render: (s) => s.nombre },
             { key: 'v', label: 'Valor', num: true, render: (s) => s.valor },
-            { key: 'u', label: 'Unidad', render: (s) => s.unidad },
-            { key: 'a', label: 'Alcance y validación', render: (s) => s.alcance },
-            { key: 'e', label: 'Estado', render: (s) => <Badge variant="pendiente">{s.estado}</Badge>, csv: (s) => s.estado },
+            { key: 'u', label: 'Unidad', nowrap: true, render: (s) => s.unidad },
+            { key: 'a', label: 'Alcance y validación', minWidth: 320, render: (s) => s.alcance },
+            { key: 'e', label: 'Estado', nowrap: true, render: (s) => <Badge variant="pendiente">{s.estado}</Badge>, csv: (s) => s.estado },
           ]}
         />
         <p className="muted small" style={{ marginTop: 8 }}>

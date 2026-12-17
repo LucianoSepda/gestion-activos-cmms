@@ -53,7 +53,7 @@ export function Economia({ ctx }: { ctx: Ctx }) {
           caption="Tratamientos"
           cols={[
             { key: 'e', label: 'Equipo', nowrap: true, render: (r) => <button className="btn link" type="button" onClick={() => setKey(r.kk)}>{r.treatment.equipo}</button>, csv: (r) => r.treatment.equipo },
-            { key: 'm', label: 'Modo', render: (r) => r.treatment.modo },
+            { key: 'm', label: 'Modo', minWidth: 180, render: (r) => r.treatment.modo },
             { key: 'n', label: 'Avisos', num: true, render: (r) => fmtInt(r.base.avisos), csv: (r) => r.base.avisos },
             { key: 'h0', label: 'H0 h/año', num: true, render: (r) => fmtNum(r.base.H0, 1), csv: (r) => r.base.H0 },
             { key: 'c0', label: 'C0 CLP/año', num: true, render: (r) => fmtInt(r.base.C0), csv: (r) => r.base.C0 },

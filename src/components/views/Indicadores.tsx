@@ -62,7 +62,7 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
               file="tendencia_mensual.csv"
               caption="Tendencia mensual"
               cols={[
-                { key: 'm', label: 'Mes', render: (t) => fmtMonthKey(t.month), csv: (t) => t.month },
+                { key: 'm', label: 'Mes', nowrap: true, render: (t) => fmtMonthKey(t.month), csv: (t) => t.month },
                 { key: 'a', label: 'Avisos', num: true, render: (t) => fmtInt(t.avisos), csv: (t) => t.avisos },
                 { key: 'h', label: 'Detención h', num: true, render: (t) => fmtNum(t.downtime, 1), csv: (t) => t.downtime },
                 { key: 'c', label: 'Costo CLP', num: true, render: (t) => fmtInt(t.cost), csv: (t) => t.cost },
@@ -77,7 +77,7 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
               file="resumen_por_tipo.csv"
               caption="Resumen por tipo"
               cols={[
-                { key: 't', label: 'Tipo', render: (t) => t.tipo },
+                { key: 't', label: 'Tipo', nowrap: true, render: (t) => t.tipo },
                 { key: 'o', label: 'OT', num: true, render: (t) => fmtInt(t.ot), csv: (t) => t.ot },
                 { key: 'h', label: 'Detención h', num: true, render: (t) => fmtNum(t.downtime, 1), csv: (t) => t.downtime },
                 { key: 'hh', label: 'HH', num: true, render: (t) => fmtNum(t.hh, 1), csv: (t) => t.hh },
@@ -112,7 +112,7 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
               { key: 't', label: 'Fallas/1.000 h', num: true, render: (p) => <Estimate e={p.rate} fmt={(n) => fmtNum(n, 4)} />, csv: (p) => p.rate.value },
               { key: 'mt', label: 'MTBF h', num: true, render: (p) => <Estimate e={p.mtbf} fmt={(n) => fmtNum(n, 1)} />, csv: (p) => p.mtbf.value },
               { key: 'd', label: 'Disponibilidad', num: true, render: (p) => <Estimate e={p.availability} fmt={(n) => fmtPct(n, 2)} />, csv: (p) => p.availability.value },
-              { key: 'n', label: 'Notas', render: (p) => p.notes.join(' ') || `${p.months} meses` },
+              { key: 'n', label: 'Notas', minWidth: 220, render: (p) => p.notes.join(' ') || `${p.months} meses` },
             ]}
           />
         )}

@@ -65,7 +65,7 @@ export function Resumen({ ctx }: { ctx: Ctx }) {
             caption="Modos de falla"
             cols={[
               { key: 'rank', label: '#', num: true, render: (r) => r.rank },
-              { key: 'modo', label: 'Modo', render: (r) => r.modo },
+              { key: 'modo', label: 'Modo', minWidth: 180, render: (r) => r.modo },
               { key: 'n', label: 'Avisos', num: true, render: (r) => fmtInt(view.stats.find((s) => s.modo === r.modo)!.avisos), csv: (r) => view.stats.find((s) => s.modo === r.modo)!.avisos },
               { key: 'h', label: 'Detención h', num: true, render: (r) => fmtNum(view.stats.find((s) => s.modo === r.modo)!.downtime, 1), csv: (r) => view.stats.find((s) => s.modo === r.modo)!.downtime },
               { key: 'acc', label: 'Acum.', num: true, render: (r) => `${fmtNum(r.cumulative * 100, 1)} %`, csv: (r) => r.cumulative },

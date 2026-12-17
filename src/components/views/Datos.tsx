@@ -4,7 +4,7 @@ import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { SOURCES, missingImpact } from '../../core/sources';
 import { computeEngine, loteEffects, type Sources } from '../../core/engine';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
-import type { Exclusion, Observation } from '../../core/history';
+import type { Exclusion, HistRecord, Observation } from '../../core/history';
 
 type QRow = { kind: 'Exclusión' | 'Observación'; e: Exclusion | Observation };
 
@@ -39,7 +39,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
           file="inventario_fuentes.csv"
           caption="Inventario de fuentes"
           cols={[
-            { key: 'f', label: 'Archivo', render: (s) => s.file },
+            { key: 'f', label: 'Archivo', nowrap: true, render: (s) => s.file },
             {
               key: 'st',
               label: 'Estado',
@@ -47,12 +47,12 @@ export function Datos({ ctx }: { ctx: Ctx }) {
                 !s.present ? <Badge tone="crit">Ausente</Badge> : s.missingFields.length ? <Badge tone="crit">Campos faltantes</Badge> : s.rows === s.expectedRows ? <Badge tone="ok">Leído</Badge> : <Badge tone="pend">Filas distintas</Badge>,
               csv: (s) => (!s.present ? 'Ausente' : s.missingFields.length ? 'Campos faltantes' : s.rows === s.expectedRows ? 'Leído' : 'Filas distintas'),
             },
-            { key: 'k', label: 'Origen', render: (s) => (s.kind === 'vista_previa' ? 'Vista previa Excel' : s.kind === 'usuario' ? 'Cargado por el usuario' : s.kind === 'original' ? 'CSV original' : '—') },
+            { key: 'k', label: 'Origen', nowrap: true, render: (s) => (s.kind === 'vista_previa' ? 'Vista previa Excel' : s.kind === 'usuario' ? 'Cargado por el usuario' : s.kind === 'original' ? 'CSV original' : '—') },
             { key: 'r', label: 'Filas', num: true, render: (s) => (s.rows === null ? '—' : fmtInt(s.rows)) },
             { key: 'e', label: 'Referencia', num: true, render: (s) => fmtInt(s.expectedRows) },
             { key: 'b', label: 'BOM', render: (s) => (s.present ? (s.hadBom ? 'Sí' : 'No') : '—') },
-            { key: 'm', label: 'Observaciones', render: (s) => [...s.missingFields.map((m) => `Falta «${m}»`), ...s.parseErrors.slice(0, 3)].join(' · ') || '—' },
-            { key: 'u', label: 'Se usa para', render: (s) => SOURCES.find((d) => d.id === s.id)!.usedFor.join(', ') },
+            { key: 'm', label: 'Observaciones', minWidth: 220, render: (s) => [...s.missingFields.map((m) => `Falta «${m}»`), ...s.parseErrors.slice(0, 3)].join(' · ') || '—' },
+            { key: 'u', label: 'Se usa para', minWidth: 240, render: (s) => SOURCES.find((d) => d.id === s.id)!.usedFor.join(', ') },
           ]}
         />
         {impact.length > 0 && (
@@ -95,15 +95,17 @@ export function Datos({ ctx }: { ctx: Ctx }) {
             rowKey={(r, i) => `${r.e.rec.id}-${i}`}
             file="exclusiones_y_observaciones.csv"
             caption="Exclusiones y observaciones"
+            expandLabel="Ver registro original"
+            expand={(r) => <RawRecord rec={r.e.rec} />}
             cols={[
-              { key: 'k', label: 'Tipo', render: (r) => (r.kind === 'Exclusión' ? <Badge tone="crit">Exclusión</Badge> : <Badge tone="pend">Observación</Badge>), csv: (r) => r.kind },
-              { key: 'm', label: 'Motivo', render: (r) => ('reason' in r.e ? r.e.reason : r.e.type) },
-              { key: 'f', label: 'Archivo', render: (r) => r.e.rec.file },
+              { key: 'k', label: 'Tipo', nowrap: true, render: (r) => (r.kind === 'Exclusión' ? <Badge tone="crit">Exclusión</Badge> : <Badge tone="pend">Observación</Badge>), csv: (r) => r.kind },
+              { key: 'm', label: 'Motivo', minWidth: 200, render: (r) => ('reason' in r.e ? r.e.reason : r.e.type) },
+              { key: 'f', label: 'Archivo', nowrap: true, render: (r) => r.e.rec.file },
               { key: 'r', label: 'Fila', num: true, render: (r) => r.e.rec.row },
-              { key: 'ot', label: 'OT', render: (r) => r.e.rec.ot },
-              { key: 'av', label: 'Aviso', render: (r) => r.e.rec.aviso || '—' },
-              { key: 'd', label: 'Detalle', render: (r) => r.e.detail },
-              { key: 'a', label: 'Cálculo afectado', render: (r) => r.e.affects },
+              { key: 'ot', label: 'OT', nowrap: true, render: (r) => r.e.rec.ot },
+              { key: 'av', label: 'Aviso', nowrap: true, render: (r) => r.e.rec.aviso || '—' },
+              { key: 'd', label: 'Detalle', minWidth: 280, render: (r) => r.e.detail },
+              { key: 'a', label: 'Cálculo afectado', minWidth: 220, render: (r) => r.e.affects },
             ]}
           />
         </Card>
@@ -123,14 +125,14 @@ export function Datos({ ctx }: { ctx: Ctx }) {
             caption="Registros del lote"
             cols={[
               { key: 'r', label: 'Fila', num: true, render: (r) => r.rec.row },
-              { key: 'ot', label: 'OT', render: (r) => r.rec.ot },
-              { key: 'av', label: 'Aviso', render: (r) => r.rec.aviso || '—' },
-              { key: 't', label: 'Tipo', render: (r) => `${r.rec.tipo} · Planif. ${r.rec.planificado}` },
-              { key: 'e', label: 'Estado', render: (r) => r.rec.estado },
+              { key: 'ot', label: 'OT', nowrap: true, render: (r) => r.rec.ot },
+              { key: 'av', label: 'Aviso', nowrap: true, render: (r) => r.rec.aviso || '—' },
+              { key: 't', label: 'Tipo', nowrap: true, render: (r) => `${r.rec.tipo} · Planif. ${r.rec.planificado}` },
+              { key: 'e', label: 'Estado', nowrap: true, render: (r) => r.rec.estado },
               { key: 'h', label: 'Detención h', num: true, render: (r) => (r.rec.downtime.status === 'ok' ? fmtNum(r.rec.downtime.value, 1) : 'Sin dato') },
               { key: 'c', label: 'Costo CLP', num: true, render: (r) => (r.rec.costo.status === 'ok' ? fmtInt(r.rec.costo.value) : 'Sin dato') },
-              { key: 'ef', label: 'Efecto', render: (r) => <Badge tone={r.effect.startsWith('Ingresa') ? 'ok' : r.effect.startsWith('Pendiente') ? 'pend' : r.effect.startsWith('Descartado') ? 'crit' : 'neutral'}>{r.effect}</Badge>, csv: (r) => r.effect },
-              { key: 'd', label: 'Explicación', render: (r) => r.detail },
+              { key: 'ef', label: 'Efecto', minWidth: 200, render: (r) => <Badge tone={r.effect.startsWith('Ingresa') ? 'ok' : r.effect.startsWith('Pendiente') ? 'pend' : r.effect.startsWith('Descartado') ? 'crit' : 'neutral'}>{r.effect}</Badge>, csv: (r) => r.effect },
+              { key: 'd', label: 'Explicación', minWidth: 280, render: (r) => r.detail },
             ]}
           />
           <h3 style={{ margin: '16px 0 8px' }}>Antes y después</h3>
@@ -162,10 +164,10 @@ export function Datos({ ctx }: { ctx: Ctx }) {
               rowKey={(f) => f.name}
               caption={`Campos de ${s.file}`}
               cols={[
-                { key: 'n', label: 'Campo', render: (f) => <code>{f.name}</code>, csv: (f) => f.name },
-                { key: 't', label: 'Tipo', render: (f) => typeLabel(f.type) },
-                { key: 'u', label: 'Unidad', render: (f) => f.unit ?? '—' },
-                { key: 'o', label: 'Nota', render: (f) => f.note ?? '' },
+                { key: 'n', label: 'Campo', minWidth: 170, render: (f) => <code>{f.name}</code>, csv: (f) => f.name },
+                { key: 't', label: 'Tipo', nowrap: true, render: (f) => typeLabel(f.type) },
+                { key: 'u', label: 'Unidad', nowrap: true, render: (f) => f.unit ?? '—' },
+                { key: 'o', label: 'Nota', minWidth: 240, render: (f) => f.note ?? '' },
               ]}
             />
           </details>
@@ -215,4 +217,26 @@ function loteDiff(b: ReturnType<typeof computeEngine>, l: ReturnType<typeof comp
     { label: 'Tasa U-600-P-009 (fallas/1.000 h)', base: pB?.rate.value ?? null, lote: pL?.rate.value ?? null, fmt: (x: number | null) => fmtNum(x, 6) },
     { label: 'Disponibilidad U-600-P-009', base: pB?.availability.value ?? null, lote: pL?.availability.value ?? null, fmt: (x: number | null) => fmtNum(x, 6) },
   ];
+}
+
+/** Los 25 campos tal como vienen en el CSV (con apóstrofes y formato original) junto a la copia tipificada. */
+function RawRecord({ rec }: { rec: HistRecord }) {
+  return (
+    <div>
+      <p className="small muted">
+        {rec.file} · fila {rec.row} · valor original y copia tipificada
+      </p>
+      <dl className="raw-grid">
+        {Object.keys(rec.raw).map((k) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>
+              <code>{rec.raw[k] === '' ? '(vacío)' : rec.raw[k]}</code>
+              {rec.t[k] !== rec.raw[k] && rec.raw[k] !== '' && <span className="muted small"> → {rec.t[k]}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
 }

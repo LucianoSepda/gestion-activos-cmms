@@ -67,7 +67,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
           file="backlog.csv"
           caption="Backlog"
           cols={[
-            { key: 'e', label: 'Especialidad', render: (b) => b.especialidad },
+            { key: 'e', label: 'Especialidad', nowrap: true, render: (b) => b.especialidad },
             { key: 'c', label: 'Capacidad semanal HH', num: true, render: (b) => (b.capacidadSemana === null ? 'Sin dato' : fmtNum(b.capacidadSemana, 1)), csv: (b) => b.capacidadSemana },
             { key: 'p', label: 'HH pendientes', num: true, render: (b) => fmtNum(b.hhPendientes, 1), csv: (b) => b.hhPendientes },
             { key: 'l', label: 'HH listas', num: true, render: (b) => fmtNum(b.hhListas, 1), csv: (b) => b.hhListas },
@@ -133,12 +133,12 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
                 caption="HH diarias"
                 empty="Sin OT programadas."
                 cols={[
-                  { key: 'f', label: 'Fecha', render: (d) => fmtDate(d.fecha) },
-                  { key: 'e', label: 'Especialidad', render: (d) => d.especialidad },
-                  { key: 'o', label: 'OT', render: (d) => d.ots.join(', ') },
+                  { key: 'f', label: 'Fecha', nowrap: true, render: (d) => fmtDate(d.fecha) },
+                  { key: 'e', label: 'Especialidad', nowrap: true, render: (d) => d.especialidad },
+                  { key: 'o', label: 'OT', nowrap: true, render: (d) => d.ots.join(', ') },
                   { key: 'h', label: 'HH programadas', num: true, render: (d) => fmtNum(d.hh, 1), csv: (d) => d.hh },
                   { key: 'c', label: 'Capacidad neta HH', num: true, render: (d) => fmtNum(d.capacidad, 1), csv: (d) => d.capacidad },
-                  { key: 's', label: 'Resultado', render: (d) => <Badge variant={d.ok ? 'cumple' : 'no-cumple'}>{d.ok ? 'Cumple' : 'Excede'}</Badge>, csv: (d) => (d.ok ? 'Cumple' : 'Excede') },
+                  { key: 's', label: 'Resultado', nowrap: true, render: (d) => <Badge variant={d.ok ? 'cumple' : 'no-cumple'}>{d.ok ? 'Cumple' : 'Excede'}</Badge>, csv: (d) => (d.ok ? 'Cumple' : 'Excede') },
                 ]}
               />
               <p className="muted small">La dotación concurrente se comprueba aparte con los intervalos de inicio y fin; no basta con dividir las HH del día por las horas del turno.</p>
@@ -167,9 +167,9 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
               file="evidencia_programa.csv"
               caption="Evidencia del programa"
               cols={[
-                { key: 'l', label: 'Estado', render: (s) => s.label },
-                { key: 'a', label: 'Registrado', render: (s) => new Date(s.at).toLocaleString('es-CL') },
-                { key: 's', label: 'Resultado', render: (s) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 'var(--fs-sm)' }}>{s.summary}</pre>, csv: (s) => s.summary },
+                { key: 'l', label: 'Estado', nowrap: true, render: (s) => s.label },
+                { key: 'a', label: 'Registrado', nowrap: true, render: (s) => new Date(s.at).toLocaleString('es-CL') },
+                { key: 's', label: 'Resultado', minWidth: 260, render: (s) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: 'var(--fs-sm)' }}>{s.summary}</pre>, csv: (s) => s.summary },
               ]}
             />
           )}
@@ -189,8 +189,8 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
           rowKey={(e) => e.ot}
           caption="Ejecución futura"
           cols={[
-            { key: 'o', label: 'OT', render: (e) => e.ot },
-            { key: 'f', label: 'Fecha prevista', render: (e) => e.fecha.split('-').reverse().join('/') },
+            { key: 'o', label: 'OT', nowrap: true, render: (e) => e.ot },
+            { key: 'f', label: 'Fecha prevista', nowrap: true, render: (e) => e.fecha.split('-').reverse().join('/') },
             { key: 't', label: 'Terminada', render: () => 'Sin registro' },
             { key: 'a', label: 'Aceptación aprobada', render: () => 'Sin registro' },
           ]}
@@ -380,9 +380,9 @@ function TfCard({ order }: { order?: WorkOrder }) {
           file="ot_TF-01.csv"
           caption="Detalle de TF-01"
           cols={[
-            { key: 'c', label: 'Campo', render: (r) => r.campo },
-            { key: 'd', label: 'Desarrollo', render: (r) => r.desarrollo },
-            { key: 'f', label: 'Fuente o condición', render: (r) => r.fuente },
+            { key: 'c', label: 'Campo', minWidth: 170, render: (r) => r.campo },
+            { key: 'd', label: 'Desarrollo', minWidth: 320, render: (r) => r.desarrollo },
+            { key: 'f', label: 'Fuente o condición', minWidth: 240, render: (r) => r.fuente },
           ]}
         />
       </div>
