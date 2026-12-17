@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { Engine } from '../core/engine';
 import { SOURCES } from '../core/sources';
-import { Chip, Note } from './ui';
+import { Badge, Note } from './ui';
 
 export interface DataActions {
   loadCase: () => void;
@@ -95,15 +95,15 @@ export function DataPanel({ engine, loteApplied, actions, busy }: { engine: Engi
                   <td>{s.file}</td>
                   <td>
                     {!s.present ? (
-                      <Chip tone="crit">Ausente</Chip>
+                      <Badge tone="crit">Ausente</Badge>
                     ) : s.missingFields.length ? (
-                      <Chip tone="crit">Campos faltantes</Chip>
+                      <Badge tone="crit">Campos faltantes</Badge>
                     ) : s.kind === 'vista_previa' ? (
-                      <Chip tone="pend">Vista previa Excel</Chip>
+                      <Badge variant="vista-previa">Vista previa Excel</Badge>
                     ) : s.kind === 'usuario' ? (
-                      <Chip tone="ctx">Cargado</Chip>
+                      <Badge tone="ctx">Cargado</Badge>
                     ) : (
-                      <Chip tone="ok">Original</Chip>
+                      <Badge tone="ok">Original</Badge>
                     )}
                   </td>
                   <td className="num">{s.rows ?? '—'}</td>

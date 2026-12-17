@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Kind, Note, Seg } from '../ui';
+import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { SOURCES, missingImpact } from '../../core/sources';
 import { computeEngine, loteEffects, type Sources } from '../../core/engine';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
@@ -44,7 +44,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
               key: 'st',
               label: 'Estado',
               render: (s) =>
-                !s.present ? <Chip tone="crit">Ausente</Chip> : s.missingFields.length ? <Chip tone="crit">Campos faltantes</Chip> : s.rows === s.expectedRows ? <Chip tone="ok">Leído</Chip> : <Chip tone="pend">Filas distintas</Chip>,
+                !s.present ? <Badge tone="crit">Ausente</Badge> : s.missingFields.length ? <Badge tone="crit">Campos faltantes</Badge> : s.rows === s.expectedRows ? <Badge tone="ok">Leído</Badge> : <Badge tone="pend">Filas distintas</Badge>,
               csv: (s) => (!s.present ? 'Ausente' : s.missingFields.length ? 'Campos faltantes' : s.rows === s.expectedRows ? 'Leído' : 'Filas distintas'),
             },
             { key: 'k', label: 'Origen', render: (s) => (s.kind === 'vista_previa' ? 'Vista previa Excel' : s.kind === 'usuario' ? 'Cargado por el usuario' : s.kind === 'original' ? 'CSV original' : '—') },
@@ -96,7 +96,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
             file="exclusiones_y_observaciones.csv"
             caption="Exclusiones y observaciones"
             cols={[
-              { key: 'k', label: 'Tipo', render: (r) => (r.kind === 'Exclusión' ? <Chip tone="crit">Exclusión</Chip> : <Chip tone="pend">Observación</Chip>), csv: (r) => r.kind },
+              { key: 'k', label: 'Tipo', render: (r) => (r.kind === 'Exclusión' ? <Badge tone="crit">Exclusión</Badge> : <Badge tone="pend">Observación</Badge>), csv: (r) => r.kind },
               { key: 'm', label: 'Motivo', render: (r) => ('reason' in r.e ? r.e.reason : r.e.type) },
               { key: 'f', label: 'Archivo', render: (r) => r.e.rec.file },
               { key: 'r', label: 'Fila', num: true, render: (r) => r.e.rec.row },
@@ -113,7 +113,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
         <Card
           title="Lote de prueba 07"
           scope="Se agrega a una copia del historial · no modifica parte de operación, fallas confirmadas ni cartera"
-          actions={<Chip tone={ctx.loteApplied ? 'sim' : 'neutral'}>{ctx.loteApplied ? 'Estado: Base + lote' : 'Estado: Base'}</Chip>}
+          actions={<Badge tone={ctx.loteApplied ? 'sim' : 'neutral'}>{ctx.loteApplied ? 'Estado: Base + lote' : 'Estado: Base'}</Badge>}
         >
           <p className="muted small">Predicción antes de aplicar: un correctivo cerrado entra a la cohorte (6 h, 1.200.000 CLP), una preventiva queda fuera, un aviso abierto suma un pendiente y una copia exacta se descarta.</p>
           <DataTable
@@ -129,7 +129,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
               { key: 'e', label: 'Estado', render: (r) => r.rec.estado },
               { key: 'h', label: 'Detención h', num: true, render: (r) => (r.rec.downtime.status === 'ok' ? fmtNum(r.rec.downtime.value, 1) : 'Sin dato') },
               { key: 'c', label: 'Costo CLP', num: true, render: (r) => (r.rec.costo.status === 'ok' ? fmtInt(r.rec.costo.value) : 'Sin dato') },
-              { key: 'ef', label: 'Efecto', render: (r) => <Chip tone={r.effect.startsWith('Ingresa') ? 'ok' : r.effect.startsWith('Pendiente') ? 'pend' : r.effect.startsWith('Descartado') ? 'crit' : 'neutral'}>{r.effect}</Chip>, csv: (r) => r.effect },
+              { key: 'ef', label: 'Efecto', render: (r) => <Badge tone={r.effect.startsWith('Ingresa') ? 'ok' : r.effect.startsWith('Pendiente') ? 'pend' : r.effect.startsWith('Descartado') ? 'crit' : 'neutral'}>{r.effect}</Badge>, csv: (r) => r.effect },
               { key: 'd', label: 'Explicación', render: (r) => r.detail },
             ]}
           />
@@ -171,7 +171,7 @@ export function Datos({ ctx }: { ctx: Ctx }) {
           </details>
         ))}
         <p className="muted small">
-          <Kind k="fuente" /> Los nombres con tildes se relacionan con una clave auxiliar sin tildes solo para encontrar el encabezado; el valor visible se conserva.
+          <Badge variant="fuente" /> Los nombres con tildes se relacionan con una clave auxiliar sin tildes solo para encontrar el encabezado; el valor visible se conserva.
         </p>
       </Card>
     </div>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Upload, X } from 'lucide-react';
-import { Chip, type Tone } from '../ui';
+import { CalendarRange, FileCheck, Upload, X } from 'lucide-react';
+import { Badge, type Tone } from '../ui';
 import { EQUIPO } from '../../config/equipo';
 import { SCHEMA_VERSION } from '../../core/project';
 
@@ -9,11 +9,9 @@ export function ContextBar({ loteApplied, dataLabel, preview, ready, onLoad, chi
   return (
     <div className="contextbar" role="region" aria-label="Contexto de los datos">
       <div className="context-row">
-        <Chip tone="neutral">Período 01/01/2025 – 31/12/2025</Chip>
-        <Chip tone={loteApplied ? 'sim' : 'ctx'} title="Estado del historial">
-          {loteApplied ? 'Base + lote' : 'Base'}
-        </Chip>
-        {ready && <Chip tone={preview ? 'pend' : 'ok'}>{dataLabel}</Chip>}
+        <Badge tone="neutral" icon={CalendarRange}>Período 01/01/2025 – 31/12/2025</Badge>
+        <Badge variant={loteApplied ? 'base-lote' : 'base'} title="Estado del historial" />
+        {ready && (preview ? <Badge variant="vista-previa" /> : <Badge tone="ok" icon={FileCheck}>{dataLabel}</Badge>)}
         <span className="spacer" />
         <button className="btn" type="button" onClick={onLoad}>
           <Upload size={16} aria-hidden="true" />

@@ -1,34 +1,76 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  Calculator,
+  Circle,
+  CircleArrowRight,
+  CircleCheck,
+  CircleHelp,
+  CircleSlash,
+  CircleX,
+  ClipboardX,
+  Clock,
+  Database,
+  FileSpreadsheet,
+  FlaskConical,
+  Info,
+  Layers,
+  OctagonAlert,
+  ShieldAlert,
+  ShieldCheck,
+  ShieldHalf,
+  Sigma,
+  Siren,
+  TriangleAlert,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 import { toCsv } from '../core/csv';
 
 export type Tone = 'neutral' | 'ctx' | 'ok' | 'sim' | 'pend' | 'crit';
-const SYM: Record<Tone, string> = { neutral: '·', ctx: '◆', ok: '✓', sim: '◇', pend: '…', crit: '!' };
 
-export function Chip({ tone = 'neutral', children, title }: { tone?: Tone; children: ReactNode; title?: string }) {
-  return (
-    <span className={`chip ${tone}`} title={title}>
-      <span className="sym" aria-hidden="true">
-        {SYM[tone]}
-      </span>
-      {children}
-    </span>
-  );
-}
+const TONE_ICON: Record<Tone, LucideIcon> = { neutral: Circle, ctx: Info, ok: CircleCheck, sim: FlaskConical, pend: Clock, crit: TriangleAlert };
 
-export type Nature = 'fuente' | 'calculo' | 'decision' | 'supuesto';
-const NATURE: Record<Nature, string> = {
-  fuente: 'Dato de fuente',
-  calculo: 'Cálculo',
-  decision: 'Decisión propuesta',
-  supuesto: 'Supuesto por comprobar',
-};
-/** Distingue datos originales, cálculos, decisiones propuestas y supuestos. */
-export function Kind({ k }: { k: Nature }) {
-  const sym = k === 'fuente' ? '▤' : k === 'calculo' ? 'ƒ' : k === 'decision' ? '➜' : '?';
+/** Variantes con significado fijo: el mismo estado se ve igual en toda la aplicación. */
+export const BADGE_VARIANTS = {
+  coincide: { tone: 'ok', icon: CircleCheck, label: 'Coincide' },
+  difiere: { tone: 'crit', icon: CircleX, label: 'Difiere' },
+  pendiente: { tone: 'pend', icon: Clock, label: 'Pendiente' },
+  cumple: { tone: 'ok', icon: CircleCheck, label: 'Cumple' },
+  'no-cumple': { tone: 'crit', icon: CircleX, label: 'No cumple' },
+  bajo: { tone: 'ok', icon: ShieldCheck, label: 'Bajo' },
+  medio: { tone: 'ctx', icon: ShieldHalf, label: 'Medio' },
+  alto: { tone: 'pend', icon: ShieldAlert, label: 'Alto' },
+  critico: { tone: 'crit', icon: OctagonAlert, label: 'Crítico' },
+  escalar: { tone: 'crit', icon: Siren, label: 'Escalar a revisión técnica' },
+  'sin-ejecucion': { tone: 'pend', icon: ClipboardX, label: 'Sin registros de ejecución' },
+  'vista-previa': { tone: 'pend', icon: FileSpreadsheet, label: 'Vista previa con datos del Excel' },
+  simulacion: { tone: 'sim', icon: FlaskConical, label: 'Simulación' },
+  estimacion: { tone: 'sim', icon: Calculator, label: 'Estimación' },
+  'no-estimable': { tone: 'neutral', icon: CircleSlash, label: 'No estimable' },
+  base: { tone: 'ctx', icon: Database, label: 'Base' },
+  'base-lote': { tone: 'sim', icon: Layers, label: 'Base + lote' },
+  // Naturaleza del contenido (contorno)
+  fuente: { tone: 'outline', icon: Database, label: 'Dato de fuente' },
+  calculo: { tone: 'outline', icon: Sigma, label: 'Cálculo' },
+  decision: { tone: 'outline', icon: CircleArrowRight, label: 'Decisión propuesta' },
+  supuesto: { tone: 'outline', icon: CircleHelp, label: 'Supuesto por comprobar' },
+} as const satisfies Record<string, { tone: Tone | 'outline'; icon: LucideIcon; label: string }>;
+export type BadgeVariant = keyof typeof BADGE_VARIANTS;
+
+export const RISK_VARIANT: Record<string, BadgeVariant> = { Bajo: 'bajo', Medio: 'medio', Alto: 'alto', Crítico: 'critico' };
+
+/**
+ * Insignia única: ícono + texto, nunca solo color.
+ * Use `variant` para estados con significado fijo o `tone` para estados descriptivos.
+ */
+export function Badge({ variant, tone, children, title, icon }: { variant?: BadgeVariant; tone?: Tone; children?: ReactNode; title?: string; icon?: LucideIcon }) {
+  const v = variant ? BADGE_VARIANTS[variant] : null;
+  const t = v ? v.tone : tone ?? 'neutral';
+  const Icon = icon ?? (v ? v.icon : TONE_ICON[t as Tone]);
   return (
-    <span className="kind">
-      <span aria-hidden="true">{sym}</span>
-      {NATURE[k]}
+    <span className={`chip ${t}`} title={title}>
+      <Icon size={14} strokeWidth={2.25} aria-hidden="true" className="chip-icon" />
+      {children ?? v?.label}
     </span>
   );
 }
@@ -64,7 +106,7 @@ export function Seg<T extends string>({ options, value, onChange, label }: { opt
   );
 }
 
-export function Modal({ open, onClose, title, subtitle, children }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode }) {
+export function Modal({ open, onClose, title, subtitle, children, drawer }: { open: boolean; onClose: () => void; title: ReactNode; subtitle?: ReactNode; children: ReactNode; drawer?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -73,7 +115,7 @@ export function Modal({ open, onClose, title, subtitle, children }: { open: bool
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} className="modal" onClose={onClose} onCancel={onClose}>
+    <dialog ref={ref} className={`modal ${drawer ? 'drawer' : ''}`} onClose={onClose} onCancel={onClose} aria-label={typeof title === 'string' ? title : undefined}>
       {open && (
         <>
           <div className="modal-head">
@@ -82,6 +124,7 @@ export function Modal({ open, onClose, title, subtitle, children }: { open: bool
               {subtitle && <div className="muted small">{subtitle}</div>}
             </div>
             <button className="btn" type="button" onClick={onClose} aria-label="Cerrar">
+              <X size={16} aria-hidden="true" />
               Cerrar
             </button>
           </div>
@@ -219,7 +262,7 @@ export function Estimate({ e, fmt }: { e: { status: string; value: number | null
   if (e.status === 'ok' && e.value !== null) return <>{fmt(e.value)}</>;
   return (
     <span title={e.reason}>
-      <Chip tone="pend">{e.status === 'sin_finito' ? 'Sin estimación finita' : 'No estimable'}</Chip>
+      <Badge variant="no-estimable">{e.status === 'sin_finito' ? 'Sin estimación finita' : 'No estimable'}</Badge>
       <div className="muted small" style={{ whiteSpace: 'normal' }}>
         {e.reason}
       </div>

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Kind, Note } from '../ui';
+import { Card, Badge, DataTable, Note } from '../ui';
 import { Chart } from '../Chart';
 import { lossFigure } from '../figures';
 import { ASSUMPTION_LABELS, evaluate, type Assumptions } from '../../core/economics';
-import { EXECUTION_STATUS, FOLLOW_UP, PILOT } from '../../core/caseDecisions';
+import { FOLLOW_UP, PILOT } from '../../core/caseDecisions';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
 
 const KEYS = Object.keys(ASSUMPTION_LABELS) as (keyof Assumptions)[];
@@ -61,9 +61,9 @@ export function Economia({ ctx }: { ctx: Ctx }) {
             { key: 'l0', label: 'L0 CLP/año', num: true, render: (r) => (r.res.L0 === null ? '—' : fmtInt(r.res.L0)), csv: (r) => r.res.L0 },
             { key: 'l1', label: 'L1 CLP/año', num: true, render: (r) => (r.res.L1 === null ? '—' : fmtInt(r.res.L1)), csv: (r) => r.res.L1 },
             { key: 'ct', label: 'Ctrat CLP/año', num: true, render: (r) => fmtInt((r.ov ?? r.assumptions).ctrat), csv: (r) => (r.ov ?? r.assumptions).ctrat },
-            { key: 'b', label: 'Beneficio neto CLP/año', num: true, render: (r) => (r.res.benefit === null ? <Chip tone="pend">No estimable</Chip> : fmtInt(r.res.benefit)), csv: (r) => r.res.benefit },
+            { key: 'b', label: 'Beneficio neto CLP/año', num: true, render: (r) => (r.res.benefit === null ? <Badge variant="no-estimable" /> : fmtInt(r.res.benefit)), csv: (r) => r.res.benefit },
             { key: 'r', label: 'Riesgo', num: true, render: (r) => engine.scenarios.find((s) => s.equipo === r.treatment.equipo)?.risk ?? '—' },
-            { key: 's', label: 'Supuestos', render: (r) => (r.ov ? <Chip tone="sim">Copia editada</Chip> : <Chip tone="neutral">CSV 06</Chip>), csv: (r) => (r.ov ? 'Copia editada' : 'CSV 06') },
+            { key: 's', label: 'Supuestos', render: (r) => (r.ov ? <Badge tone="sim">Copia editada</Badge> : <Badge tone="neutral">CSV 06</Badge>), csv: (r) => (r.ov ? 'Copia editada' : 'CSV 06') },
           ]}
         />
         {engine.scenarios.filter((s) => s.escalate).map((s) => {
@@ -81,12 +81,12 @@ export function Economia({ ctx }: { ctx: Ctx }) {
           <dl className="fact">
             <dt>H0</dt>
             <dd className="tab">
-              {fmtNum(res.H0, 1)} h/año <Kind k="calculo" />
+              {fmtNum(res.H0, 1)} h/año <Badge variant="calculo" />
               <div className="muted small">Σ Downtime_h de {sel.base.avisos} avisos cerrados (CSV 00, cohorte 2025, mismo equipo y modo)</div>
             </dd>
             <dt>C0</dt>
             <dd className="tab">
-              {fmtClp(res.C0)}/año <Kind k="calculo" />
+              {fmtClp(res.C0)}/año <Badge variant="calculo" />
               <div className="muted small">Σ Costo_total_CLP directo de las mismas filas</div>
             </dd>
             <dt>H1</dt>
@@ -105,10 +105,10 @@ export function Economia({ ctx }: { ctx: Ctx }) {
             <dd>
               L0 − L1 − Ctrat ={' '}
               {res.benefit === null ? (
-                <Chip tone="pend">No estimable</Chip>
+                <Badge variant="no-estimable" />
               ) : (
                 <>
-                  <span className="big">{fmtNum(res.benefit, 2)}</span> CLP/año <Chip tone="sim">Estimación</Chip>
+                  <span className="big">{fmtNum(res.benefit, 2)}</span> CLP/año <Badge variant="estimacion" />
                 </>
               )}
             </dd>
@@ -176,7 +176,7 @@ export function Economia({ ctx }: { ctx: Ctx }) {
             </table>
           </div>
           <p className="muted small" style={{ marginTop: 8 }}>
-            <Kind k="supuesto" /> Un cero es válido y calcula; un campo vacío impide estimar y se explica. Las fracciones deben estar entre 0 y 1.
+            <Badge variant="supuesto" /> Un cero es válido y calcula; un campo vacío impide estimar y se explica. Las fracciones deben estar entre 0 y 1.
           </p>
           {fig && <Chart fig={fig} label="Pérdida anual antes y después del tratamiento" height={260} />}
         </Card>
@@ -200,11 +200,11 @@ export function Economia({ ctx }: { ctx: Ctx }) {
                   <dd>{f.unidad}</dd>
                   <dt>Línea base</dt>
                   <dd className="tab">
-                    {linea} {efecto && <Kind k="calculo" />}
+                    {linea} {efecto && <Badge variant="calculo" />}
                   </dd>
                   <dt>Meta propuesta</dt>
                   <dd className="tab">
-                    {meta} <Kind k="decision" />
+                    {meta} <Badge variant="decision" />
                   </dd>
                   <dt>Responsable</dt>
                   <dd>{f.responsable}</dd>
@@ -216,7 +216,7 @@ export function Economia({ ctx }: { ctx: Ctx }) {
                   <dd>{f.accionDesvio}</dd>
                   <dt>Medición real</dt>
                   <dd>
-                    <Chip tone="pend">{EXECUTION_STATUS}</Chip>
+                    <Badge variant="sin-ejecucion" />
                   </dd>
                 </dl>
               </section>

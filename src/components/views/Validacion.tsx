@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Note, Seg } from '../ui';
+import { Card, Badge, DataTable, Note, Seg, type BadgeVariant } from '../ui';
 import { computeEngine, type Sources } from '../../core/engine';
 import { compare, platformValues, type ConcordanceRow, type Estado } from '../../core/validation';
 import { REFERENCE } from '../../reference/excelReference';
 import { fmtExact } from '../../core/format';
 
-const TONE: Record<Estado, 'ok' | 'crit' | 'pend'> = { Coincide: 'ok', Difiere: 'crit', Pendiente: 'pend' };
+const VARIANT: Record<Estado, BadgeVariant> = { Coincide: 'coincide', Difiere: 'difiere', Pendiente: 'pendiente' };
 const show = (x: unknown) => (typeof x === 'number' ? fmtExact(x) : x === null || x === undefined ? '—' : String(x));
 
 export function Validacion({ ctx }: { ctx: Ctx }) {
@@ -33,9 +33,9 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
         actions={<Seg label="Versión" value={ver} onChange={setVer} options={[{ id: 'todas', label: 'Todas' }, { id: 'Base', label: 'Base' }, { id: 'Base + lote 07', label: 'Base + lote' }]} />}
       >
         <div className="row" style={{ marginBottom: 12 }}>
-          <Chip tone="ok">Coincide {count('Coincide')}</Chip>
-          <Chip tone="crit">Difiere {count('Difiere')}</Chip>
-          <Chip tone="pend">Pendiente {count('Pendiente')}</Chip>
+          <Badge variant="coincide">Coincide {count('Coincide')}</Badge>
+          <Badge variant="difiere">Difiere {count('Difiere')}</Badge>
+          <Badge variant="pendiente">Pendiente {count('Pendiente')}</Badge>
         </div>
         {preview && (
           <Note tone="pend">
@@ -59,7 +59,7 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
             { key: 'd', label: 'Diferencia', num: true, render: (r) => (r.diferencia === null ? '—' : r.diferencia === 0 ? '0' : r.diferencia.toExponential(2).replace('.', ',')), csv: (r) => r.diferencia },
             { key: 't', label: 'Tolerancia', num: true, render: (r) => (r.tolerancia === 0 ? 'Exacta' : r.tolerancia.toExponential(0).replace('.', ',')), csv: (r) => r.tolerancia },
             { key: 'ev', label: 'Evidencia', render: (r) => `${r.hoja} · ${r.evidencia}` },
-            { key: 'e', label: 'Estado', render: (r) => <Chip tone={TONE[r.estado]}>{r.estado}</Chip>, csv: (r) => r.estado },
+            { key: 'e', label: 'Estado', render: (r) => <Badge variant={VARIANT[r.estado]} />, csv: (r) => r.estado },
           ]}
         />
         <p className="muted small" style={{ marginTop: 8 }}>

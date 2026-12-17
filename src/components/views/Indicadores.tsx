@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Estimate, Kind, Note } from '../ui';
+import { Card, Badge, DataTable, Estimate, Note } from '../ui';
 import { Chart } from '../Chart';
+import { CohortKpis } from '../Kpi';
 import { trendFigure } from '../figures';
 import { CLOSE_RULE, COHORT_RULE, TYPE_RULE, scopeLabel } from '../../core/cohort';
 import { fmtInt, fmtMonthKey, fmtNum, fmtPct } from '../../core/format';
@@ -18,6 +19,9 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
           <Note tone="ctx">
             <strong>Filtro exacto.</strong> {COHORT_RULE}. Cierre: {CLOSE_RULE}. Pendientes = candidatos que no cumplen el cierre. N cuenta avisos distintos; horas y costos se suman una vez por fila elegible.
           </Note>
+          <div style={{ margin: 'var(--space-3) 0' }}>
+            <CohortKpis ctx={ctx} ids={['avisos', 'detencion', 'dn', 'costoAviso']} />
+          </div>
           <DataTable
             rows={[view.cohort]}
             rowKey={() => 'c'}
@@ -40,7 +44,7 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
             </Note>
           ) : (
             <p className="muted small" style={{ marginTop: 8 }}>
-              <Chip tone="ok">Sin conflictos</Chip> Ningún aviso de este alcance presenta modos incompatibles.
+              <Badge tone="ok">Sin conflictos</Badge> Ningún aviso de este alcance presenta modos incompatibles.
             </p>
           )}
         </Card>
@@ -113,7 +117,7 @@ export function Indicadores({ ctx }: { ctx: Ctx }) {
           />
         )}
         <p className="muted small" style={{ marginTop: 8 }}>
-          <Kind k="calculo" /> Tasa = 1.000 × eventos / horas de marcha · MTBF = horas de marcha / eventos · Disponibilidad = 1 − horas indisponibles en ventana / horas requeridas. Denominador ausente o cero → «No estimable»; cero
+          <Badge variant="calculo" /> Tasa = 1.000 × eventos / horas de marcha · MTBF = horas de marcha / eventos · Disponibilidad = 1 − horas indisponibles en ventana / horas requeridas. Denominador ausente o cero → «No estimable»; cero
           eventos con marcha positiva → tasa 0 y MTBF sin estimación finita.
         </p>
       </Card>

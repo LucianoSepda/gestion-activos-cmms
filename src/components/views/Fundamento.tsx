@@ -1,8 +1,8 @@
 import type { Ctx, Route } from '../context';
-import { Chip, Kind, Note } from '../ui';
+import { Badge, Note, RISK_VARIANT } from '../ui';
 import { PILOT, RCM_ROUTES, EXECUTION_STATUS } from '../../core/caseDecisions';
 import { fmtClp, fmtInt, fmtNum } from '../../core/format';
-import { pilotSummary } from './Resumen';
+import { pilotSummary } from './Intervencion';
 
 export function Fundamento({ ctx, onGo }: { ctx: Ctx; onGo: (r: Route) => void }) {
   const { plant, pumps, engine } = ctx;
@@ -73,7 +73,7 @@ export function Fundamento({ ctx, onGo }: { ctx: Ctx; onGo: (r: Route) => void }
             <h3>Escenario del activo {PILOT.equipo}</h3>
             <p>
               {ps.scen?.events ?? '—'} eventos confirmados de cavitación en 2025 (incluye abiertos) → nivel de frecuencia {ps.scen?.freq ?? '—'}; severidades S {ps.scen?.seg ?? '—'}, A {ps.scen?.amb ?? '—'}, P {ps.scen?.prod ?? '—'} →
-              riesgo {ps.scen?.freq ?? '—'} × {ps.scen?.maxSev ?? '—'} = <strong>{ps.scen?.risk ?? '—'}</strong> <Chip tone="crit">{ps.scen?.clase ?? '—'}</Chip>. Clasificación A/B/C del maestro: {ps.scen?.abc}. El equipo
+              riesgo {ps.scen?.freq ?? '—'} × {ps.scen?.maxSev ?? '—'} = <strong>{ps.scen?.risk ?? '—'}</strong> {ps.scen?.clase ? <Badge variant={RISK_VARIANT[ps.scen.clase]} /> : '—'}. Clasificación A/B/C del maestro: {ps.scen?.abc}. El equipo
               registra {pilotInd?.events ?? '—'} eventos confirmados de todos los modos (tasa {fmtNum(pilotInd?.rate.value ?? null, 4)} fallas/1.000 h; MTBF {fmtNum(pilotInd?.mtbf.value ?? null, 1)} h).
             </p>
             <div className="pop change">
@@ -93,7 +93,7 @@ export function Fundamento({ ctx, onGo }: { ctx: Ctx; onGo: (r: Route) => void }
               {m01.hseo} Consecuencia {m01.consecuencia.toLowerCase()}. {m01.steps.map((s) => `${s.q.split(' · ')[0]} = ${s.answer}`).join('; ')}. Salida: <strong>{m01.salida}</strong>
             </p>
             <p className="small">
-              <Kind k="decision" /> {m01.justificacion} <Kind k="supuesto" /> S00 contexto operacional, pendiente de validación.
+              <Badge variant="decision" /> {m01.justificacion} <Badge variant="supuesto" /> S00 contexto operacional, pendiente de validación.
             </p>
             <div className="pop">Hallazgo observado: recurrencia del modo. Hipótesis causal por comprobar: restricción de succión o régimen fuera de diseño.</div>
           </div>
@@ -106,7 +106,7 @@ export function Fundamento({ ctx, onGo }: { ctx: Ctx; onGo: (r: Route) => void }
               {ps.order?.alcance}. {ps.order ? `${fmtNum(ps.order.tecnicos.status === 'ok' ? ps.order.tecnicos.value : null)} técnicos × ${fmtNum(ps.order.duracion.status === 'ok' ? ps.order.duracion.value : null)} h = ${fmtNum(ps.order.hh.status === 'ok' ? ps.order.hh.value : null)} HH` : ''}; preparación{' '}
               {ps.order?.listo ? 'lista' : 'no lista'}. Estado en el programa: <strong>{ps.plan?.status ?? '—'}</strong>
               {ps.plan?.status === 'Programada' ? ` el ${ps.plan.fecha.split('-').reverse().join('/')} de ${ps.plan.inicio} a ${ps.plan.fin}` : ''}.{' '}
-              {ps.entry && (ps.entry.ok ? <Chip tone="ok">Comprobaciones cumplen</Chip> : <Chip tone="crit">Revisar comprobaciones</Chip>)}
+              {ps.entry && (ps.entry.ok ? <Badge tone="ok">Comprobaciones cumplen</Badge> : <Badge tone="crit">Revisar comprobaciones</Badge>)}
             </p>
             <div className="pop change">Cambia la población: cartera de 10 OT (CSV 04) y capacidad de la semana simulada 05–09/01/2026 (CSV 05). Programa simulado · {EXECUTION_STATUS}.</div>
             <button className="btn link" type="button" onClick={() => onGo('planificacion')}>

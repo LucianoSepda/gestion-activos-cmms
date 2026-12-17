@@ -1,11 +1,11 @@
 import { useState } from 'react';
+import { PencilLine } from 'lucide-react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Kind, Note, type Tone } from '../ui';
+import { Card, Badge, DataTable, Note, RISK_VARIANT } from '../ui';
 import { riskClass, type RiskClass } from '../../core/criticality';
 import { ASSUMPTIONS_S, FMECA_DEFAULT, PILOT, RCM_ROUTES, RCM_TREE_STATUS, type FmecaCard } from '../../core/caseDecisions';
 
-const CLS_TONE: Record<RiskClass, Tone> = { Bajo: 'ok', Medio: 'ctx', Alto: 'pend', Crítico: 'crit' };
-const CELL_BG: Record<RiskClass, string> = { Bajo: 'var(--ok)', Medio: 'var(--sel)', Alto: 'var(--pend)', Crítico: 'var(--crit)' };
+const CELL_BG: Record<RiskClass, string> = { Bajo: 'var(--risk-bajo)', Medio: 'var(--risk-medio)', Alto: 'var(--risk-alto)', Crítico: 'var(--risk-critico)' };
 
 const FIELDS: { key: keyof FmecaCard; label: string; area?: boolean; source?: boolean }[] = [
   { key: 'funcion', label: 'Función', source: true },
@@ -98,8 +98,8 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
             { key: 'a', label: 'Ambiente', num: true, render: (s) => s.amb ?? '—' },
             { key: 'p', label: 'Producción', num: true, render: (s) => s.prod ?? '—' },
             { key: 'r', label: 'Riesgo', num: true, render: (s) => s.risk ?? 'No estimable', csv: (s) => s.risk },
-            { key: 'c', label: 'Clase', render: (s) => (s.clase ? <Chip tone={CLS_TONE[s.clase]}>{s.clase}</Chip> : '—'), csv: (s) => s.clase },
-            { key: 'x', label: 'Escalamiento', render: (s) => (s.escalate ? <Chip tone="crit">Escalar a revisión técnica</Chip> : 'Sin escalamiento automático'), csv: (s) => (s.escalate ? 'Escalar a revisión técnica' : 'Sin escalamiento automático') },
+            { key: 'c', label: 'Clase', render: (s) => (s.clase ? <Badge variant={RISK_VARIANT[s.clase]} /> : '—'), csv: (s) => s.clase },
+            { key: 'x', label: 'Escalamiento', render: (s) => (s.escalate ? <Badge variant="escalar" /> : 'Sin escalamiento automático'), csv: (s) => (s.escalate ? 'Escalar a revisión técnica' : 'Sin escalamiento automático') },
           ]}
         />
       </Card>
@@ -123,7 +123,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
             <div className="row" style={{ marginBottom: 8 }}>
               <h3>Ficha FMECA {card.id}</h3>
               <span className="spacer" />
-              {edited ? <Chip tone="sim">Editada en el proyecto</Chip> : <Chip tone="neutral">Igual a la propuesta</Chip>}
+              {edited ? <Badge tone="sim" icon={PencilLine}>Editada en el proyecto</Badge> : <Badge tone="neutral">Igual a la propuesta</Badge>}
               <button className="btn" type="button" disabled={!edited} onClick={() => ctx.update((p) => ({ ...p, fmeca: p.fmeca.map((c) => (c.id === sel ? { ...orig } : c)) }))}>
                 Restaurar propuesta
               </button>
@@ -142,8 +142,8 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
               )}
             </div>
             <p className="muted small" style={{ marginTop: 8 }}>
-              <Kind k="fuente" /> Función y estándar provienen del CSV 01. Hallazgo observado: {modeEvents(card.modo) ?? '—'} eventos confirmados 2025 y {modeAvisos(card.modo) ?? '—'} avisos cerrados de este modo en el equipo. Lo
-              demás es <Kind k="decision" /> y puede editarse.
+              <Badge variant="fuente" /> Función y estándar provienen del CSV 01. Hallazgo observado: {modeEvents(card.modo) ?? '—'} eventos confirmados 2025 y {modeAvisos(card.modo) ?? '—'} avisos cerrados de este modo en el equipo. Lo
+              demás es <Badge variant="decision" /> y puede editarse.
             </p>
           </div>
           <div>
@@ -156,7 +156,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
               <dd>{route.hseo}</dd>
               <dt>Consecuencia</dt>
               <dd>
-                {route.consecuencia} <Kind k="supuesto" /> S00
+                {route.consecuencia} <Badge variant="supuesto" /> S00
               </dd>
               <dt>Falla múltiple</dt>
               <dd>{route.fallaMultiple}</dd>
@@ -168,7 +168,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
                   <div>
                     <strong>{s.q}</strong>
                     <div>
-                      Respuesta: <Chip tone={s.answer.startsWith('Sí') ? 'pend' : 'neutral'}>{s.answer}</Chip>
+                      Respuesta: <Badge tone={s.answer.startsWith('Sí') ? 'pend' : 'neutral'}>{s.answer}</Badge>
                     </div>
                     <div className="muted small">{s.justification}</div>
                   </div>
@@ -236,7 +236,7 @@ export function Criticidad({ ctx }: { ctx: Ctx }) {
             { key: 'v', label: 'Valor', num: true, render: (s) => s.valor },
             { key: 'u', label: 'Unidad', render: (s) => s.unidad },
             { key: 'a', label: 'Alcance y validación', render: (s) => s.alcance },
-            { key: 'e', label: 'Estado', render: (s) => <Chip tone="pend">{s.estado}</Chip>, csv: (s) => s.estado },
+            { key: 'e', label: 'Estado', render: (s) => <Badge variant="pendiente">{s.estado}</Badge>, csv: (s) => s.estado },
           ]}
         />
         <p className="muted small" style={{ marginTop: 8 }}>
@@ -277,7 +277,7 @@ function FieldSource({ label, value }: { label: string; value?: string }) {
     <>
       <label>{label}</label>
       <div style={{ paddingTop: 8 }}>
-        {value || <Chip tone="pend">Sin dato en CSV 01</Chip>} <Kind k="fuente" />
+        {value || <Badge tone="pend">Sin dato en CSV 01</Badge>} <Badge variant="fuente" />
       </div>
     </>
   );

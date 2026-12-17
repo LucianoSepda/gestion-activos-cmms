@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Note, Seg } from '../ui';
+import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { Chart } from '../Chart';
 import { jackKnifeFigure, paretoFigure } from '../figures';
 import { CRITERIA, EQUALITY_RULE, paretoTop, type Criterion, type Quadrant } from '../../core/badActors';
@@ -117,7 +117,7 @@ export function MalosActores({ ctx }: { ctx: Ctx }) {
               { key: 'n', label: 'Avisos', num: true, render: (p) => fmtInt(p.avisos), csv: (p) => p.avisos },
               { key: 'd', label: 'Detención h', num: true, render: (p) => fmtNum(p.downtime, 1), csv: (p) => p.downtime },
               { key: 'y', label: 'Detención media h/aviso', num: true, render: (p) => fmtNum(p.meanDowntime, 3), csv: (p) => p.meanDowntime },
-              { key: 'q', label: 'Cuadrante', render: (p) => (p.quadrant ? <Chip tone={QTONE[p.quadrant]}>{p.quadrant}</Chip> : '—'), csv: (p) => p.quadrant },
+              { key: 'q', label: 'Cuadrante', render: (p) => (p.quadrant ? <Badge tone={QTONE[p.quadrant]}>{p.quadrant}</Badge> : '—'), csv: (p) => p.quadrant },
               { key: 'r', label: 'En gráfico', render: (p) => (p.representable ? 'Sí' : `No: ${p.reason}`) },
               { key: 'o', label: 'Registros', render: (p) => <button className="btn link" type="button" onClick={() => openMode(ctx, jkView.stats, p.modo, jkScope)}>OT y avisos</button>, csv: () => '' },
             ]}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Ctx } from '../context';
-import { Card, Chip, DataTable, Kind, Note, Seg } from '../ui';
+import { Card, Badge, DataTable, Note, Seg } from '../ui';
 import { checkSchedule, type ScheduleCheck, type ScheduleEntry, type ScheduleStatus } from '../../core/planning';
 import { ESCALATION_NOTE, EXECUTION_STATUS, OT_TF01_DETAIL, PILOT, SCHEDULE_DEFAULT } from '../../core/caseDecisions';
 import { fmtDate, fmtInt, fmtNum, fmtTime } from '../../core/format';
@@ -88,15 +88,15 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
           scope="Programa simulado del caso docente · editable · las comprobaciones se recalculan en cada cambio"
           actions={
             <>
-              <Chip tone="sim">Programa simulado</Chip>
-              <Chip tone="pend">{EXECUTION_STATUS}</Chip>
+              <Badge variant="simulacion">Programa simulado</Badge>
+              <Badge variant="sin-ejecucion" />
               <Seg label="Vista del programa" value={mode} onChange={setMode} options={[{ id: 'calendario', label: 'Calendario' }, { id: 'tabla', label: 'Tabla' }]} />
             </>
           }
         >
           {check && (
             <div className="row" style={{ marginBottom: 12 }}>
-              <Chip tone={check.feasible ? 'ok' : 'crit'}>{check.feasible ? 'Factible' : 'No factible'}</Chip>
+              <Badge tone={check.feasible ? 'ok' : 'crit'}>{check.feasible ? 'Factible' : 'No factible'}</Badge>
               <span className="tab">
                 {check.programmed} programadas · {fmtNum(check.hhTotal, 1)} HH · {check.deferred} diferidas · {check.retained} retenidas
               </span>
@@ -138,7 +138,7 @@ export function Planificacion({ ctx }: { ctx: Ctx }) {
                   { key: 'o', label: 'OT', render: (d) => d.ots.join(', ') },
                   { key: 'h', label: 'HH programadas', num: true, render: (d) => fmtNum(d.hh, 1), csv: (d) => d.hh },
                   { key: 'c', label: 'Capacidad neta HH', num: true, render: (d) => fmtNum(d.capacidad, 1), csv: (d) => d.capacidad },
-                  { key: 's', label: 'Resultado', render: (d) => <Chip tone={d.ok ? 'ok' : 'crit'}>{d.ok ? 'Cumple' : 'Excede'}</Chip>, csv: (d) => (d.ok ? 'Cumple' : 'Excede') },
+                  { key: 's', label: 'Resultado', render: (d) => <Badge variant={d.ok ? 'cumple' : 'no-cumple'}>{d.ok ? 'Cumple' : 'Excede'}</Badge>, csv: (d) => (d.ok ? 'Cumple' : 'Excede') },
                 ]}
               />
               <p className="muted small">La dotación concurrente se comprueba aparte con los intervalos de inicio y fin; no basta con dividir las HH del día por las horas del turno.</p>
@@ -238,7 +238,7 @@ function ScheduleTable({ ctx, orders, check, setEntry }: { ctx: Ctx; orders: Wor
                 <td className="num">
                   {v(o.tecnicos)} × {v(o.duracion)} = {v(o.hh)}
                 </td>
-                <td>{o.listo ? <Chip tone="ok">Lista</Chip> : <Chip tone="pend">No lista</Chip>}</td>
+                <td>{o.listo ? <Badge tone="ok">Lista</Badge> : <Badge tone="pend">No lista</Badge>}</td>
                 <td className="small">
                   {fmtDate(v(o.fechaVentana))} {fmtTime(v(o.desde))}–{fmtTime(v(o.hasta))}
                   <div className="muted">Plazo {fmtDate(v(o.fechaLimite))}</div>
@@ -275,7 +275,7 @@ function ScheduleTable({ ctx, orders, check, setEntry }: { ctx: Ctx; orders: Wor
                   )}
                 </td>
                 <td className="small">
-                  {c?.ok ? <Chip tone="ok">Cumple</Chip> : <Chip tone="crit">No cumple</Chip>}
+                  {c?.ok ? <Badge variant="cumple" /> : <Badge variant="no-cumple" />}
                   {fails.map((f) => (
                     <div key={f.name}>
                       {f.name}: {f.detail}
@@ -360,7 +360,7 @@ function TfCard({ order }: { order?: WorkOrder }) {
         <dl className="fact">
           <dt>Cartera</dt>
           <dd>
-            <Kind k="fuente" /> {order ? `${order.alcance} · ${order.especialidad} · prioridad ${order.prioridad}` : 'Sin dato'}
+            <Badge variant="fuente" /> {order ? `${order.alcance} · ${order.especialidad} · prioridad ${order.prioridad}` : 'Sin dato'}
           </dd>
           <dt>Preparación</dt>
           <dd>{order ? `Materiales ${order.materiales} · permisos ${order.permisos} · alcance ${order.alcanceListo}` : '—'}</dd>
@@ -371,7 +371,7 @@ function TfCard({ order }: { order?: WorkOrder }) {
         </dl>
       </div>
       <div className="small muted">
-        <Kind k="decision" /> Contenido propuesto en la hoja OT_Detalle del caso docente. Alcance, secuencia y aceptación deben revisarse con operación e ingeniería antes de ejecutar.
+        <Badge variant="decision" /> Contenido propuesto en la hoja OT_Detalle del caso docente. Alcance, secuencia y aceptación deben revisarse con operación e ingeniería antes de ejecutar.
       </div>
       <div style={{ gridColumn: '1 / -1' }}>
         <DataTable
