@@ -5,7 +5,9 @@ import { exportProject, importProject, initialProject, caseDecisionsApply, type 
 import type { HistRecord } from './core/history';
 import { loadCaseFiles, readUserFiles } from './io';
 import { ROUTES, type Ctx, type Route } from './components/context';
-import { Chip, Modal, Note, download, type Tone } from './components/ui';
+import { Modal, Note, download, type Tone } from './components/ui';
+import { Sidebar } from './components/layout/Sidebar';
+import { ContextBar, Footer, Toast } from './components/layout/Chrome';
 import { DataPanel, type DataActions } from './components/DataPanel';
 import { Resumen, RecordsTable } from './components/views/Resumen';
 import { Datos } from './components/views/Datos';
@@ -44,10 +46,26 @@ export default function App() {
   const [toast, setToast] = useState<{ msg: string; tone: Tone } | null>(null);
   const [records, setRecords] = useState<{ title: string; scope: string; recs: HistRecord[] } | null>(null);
 
-  const notify = useCallback((msg: string, tone: Tone = 'ctx') => {
-    setToast({ msg, tone });
-    window.setTimeout(() => setToast((t) => (t?.msg === msg ? null : t)), 6000);
-  }, []);
+  const notify = useCallback((msg: string, tone: Tone = 'ctx') => setToast({ msg, tone }), []);
+  const closeToast = useCallback(() => setToast(null), []);
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem('ga.sidebar');
+      if (v !== null) return v === 'plegada';
+    } catch {
+      /* almacenamiento no disponible */
+    }
+    return typeof window !== 'undefined' && window.innerWidth < 1200 && window.innerWidth > 900;
+  });
+  const toggleCollapsed = () =>
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem('ga.sidebar', c ? 'expandida' : 'plegada');
+      } catch {
+        /* sin persistencia */
+      }
+      return !c;
+    });
 
   useEffect(() => {
     const on = () => setRoute(routeFromHash());
@@ -152,82 +170,60 @@ export default function App() {
   const T = route === 'resumen' && filtered ? { ...TITLES.resumen, t: 'Resumen filtrado' } : TITLES[route];
 
   return (
-    <div className="shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <strong>Gestión de Activos</strong>
-          <span>ACT010-B · caso docente</span>
-        </div>
-        <button className="btn menu-btn" type="button" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>
-          {menu ? 'Cerrar menú' : 'Menú'}
-        </button>
-        <nav aria-label="Vistas">
-          <ul id="nav" className={`nav ${menu ? 'open' : ''}`}>
-            {ROUTES.map((r, i) => (
-              <li key={r.id}>
-                <a href={`#/${r.id}`} aria-current={route === r.id ? 'page' : undefined} onClick={() => setMenu(false)}>
-                  <span className="idx">{i + 1}</span>
-                  {r.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
+    <div className={`shell ${collapsed ? 'shell-collapsed' : ''}`}>
+      <Sidebar
+        route={route}
+        present={engine ? engine.present : null}
+        collapsed={collapsed}
+        onToggleCollapsed={toggleCollapsed}
+        mobileOpen={menu}
+        onToggleMobile={() => setMenu(!menu)}
+        onNavigate={() => setMenu(false)}
+      />
 
       <main className="main" id="contenido">
-        <header className="header">
-          <div className="title">
-            <h1>{T.t}</h1>
-            <p>{T.s}</p>
-          </div>
-          <div className="meta">
-            <Chip tone="neutral">Período 01/01/2025 – 31/12/2025</Chip>
-            <Chip tone={loteApplied ? 'sim' : 'ctx'} title="Estado del historial">
-              {loteApplied ? 'Base + lote' : 'Base'}
-            </Chip>
-            {status === 'listo' && <Chip tone={kinds.has('vista_previa') ? 'pend' : 'ok'}>{dataLabel}</Chip>}
-            <button className="btn" type="button" onClick={() => setPanel(true)}>
-              Cargar datos
-            </button>
-          </div>
+        <header className="page-head">
+          <h1>{T.t}</h1>
+          <p>{T.s}</p>
         </header>
 
-        {status === 'listo' && engine?.quality && (
-          <div className="filters" role="search" aria-label="Filtros del historial">
-            <label>
-              Área
-              <select value={project.filters.area} onChange={(e) => setFilters({ area: e.target.value, familia: '', equipo: '' })}>
-                <option value="">Todas</option>
-                {opts.areas.map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Familia
-              <select value={project.filters.familia} onChange={(e) => setFilters({ ...project.filters, familia: e.target.value, equipo: '' })}>
-                <option value="">Todas</option>
-                {opts.familias.map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Equipo
-              <select value={project.filters.equipo} onChange={(e) => setFilters({ ...project.filters, equipo: e.target.value })}>
-                <option value="">Todos</option>
-                {opts.equipos.map((a) => (
-                  <option key={a}>{a}</option>
-                ))}
-              </select>
-            </label>
-            <button className="btn" type="button" onClick={() => setFilters(NO_FILTERS)} disabled={!filtered}>
-              Limpiar filtros
-            </button>
-            <span className="scope">Alcance: {scopeLabel(project.filters)}</span>
-          </div>
-        )}
+        <ContextBar loteApplied={loteApplied} dataLabel={dataLabel} preview={kinds.has('vista_previa')} ready={status === 'listo'} onLoad={() => setPanel(true)}>
+          {status === 'listo' && engine?.quality && (
+            <div className="filters" role="search" aria-label="Filtros del historial">
+              <label>
+                <span>Área</span>
+                <select value={project.filters.area} onChange={(e) => setFilters({ area: e.target.value, familia: '', equipo: '' })}>
+                  <option value="">Todas</option>
+                  {opts.areas.map((a) => (
+                    <option key={a}>{a}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>Familia</span>
+                <select value={project.filters.familia} onChange={(e) => setFilters({ ...project.filters, familia: e.target.value, equipo: '' })}>
+                  <option value="">Todas</option>
+                  {opts.familias.map((a) => (
+                    <option key={a}>{a}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span>Equipo</span>
+                <select value={project.filters.equipo} onChange={(e) => setFilters({ ...project.filters, equipo: e.target.value })}>
+                  <option value="">Todos</option>
+                  {opts.equipos.map((a) => (
+                    <option key={a}>{a}</option>
+                  ))}
+                </select>
+              </label>
+              <button className="btn" type="button" onClick={() => setFilters(NO_FILTERS)} disabled={!filtered}>
+                Limpiar filtros
+              </button>
+              <span className="scope">Alcance: {scopeLabel(project.filters)}</span>
+            </div>
+          )}
+        </ContextBar>
 
         {status === 'cargando' && <div className="empty" aria-live="polite">Cargando el caso…</div>}
         {status === 'sin_fuentes' && (
@@ -252,6 +248,7 @@ export default function App() {
             {route === 'validacion' && <Validacion ctx={ctx} />}
           </>
         )}
+        <Footer dataLabel={status === 'listo' ? dataLabel : 'sin fuentes'} />
       </main>
 
       <Modal open={panel} onClose={() => setPanel(false)} title="Cargar datos" subtitle={`Estado actual: ${loteApplied ? 'Base + lote' : 'Base'} · ${status === 'listo' ? dataLabel : 'sin fuentes'}`}>
@@ -260,11 +257,7 @@ export default function App() {
       <Modal open={!!records} onClose={() => setRecords(null)} title={records?.title ?? ''} subtitle={records?.scope}>
         {records && <RecordsTable recs={records.recs} file="registros_modo.csv" />}
       </Modal>
-      {toast && (
-        <div className="toast" role="status" aria-live="polite">
-          <Note tone={toast.tone}>{toast.msg}</Note>
-        </div>
-      )}
+      {toast && <Toast msg={toast.msg} tone={toast.tone} onClose={closeToast} />}
     </div>
   );
 }

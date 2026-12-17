@@ -95,6 +95,9 @@
   --shadow-modal: 0 8px 24px rgba(32, 51, 71, 0.12);
 
   /* Layout */
-  --sidebar-w: 216px;
+  --sidebar-w: 224px;
+  --sidebar-w-collapsed: 68px;
+  --color-dot-ok: #2e7d4f;
+  --color-dot-warn: #b7791f;
   color-scheme: light;
 }
