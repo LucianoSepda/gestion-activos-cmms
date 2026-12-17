@@ -10,24 +10,102 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "ref:extract": "python3 -I scripts/extract_reference.py"
-  },
-  "dependencies": {
-    "@fontsource-variable/inter": "^5.1.0",
-    "lucide-react": "^0.468.0",
-    "papaparse": "^5.4.1",
-    "plotly.js-basic-dist-min": "^2.35.2",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "ref:extract": "python3 -I scripts/extract_reference.py",
+    "desktop:dev": "npm run build && electron .",
+    "desktop:mac": "npm run build && electron-builder --mac dmg --universal",
+    "desktop:win": "npm run build && electron-builder --win nsis portable --x64",
+    "desktop:icons": "python3 -I herramientas/generar_iconos.py"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
     "@types/node": "^22.10.1",
     "@types/papaparse": "^5.3.15",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.468.0",
+    "papaparse": "^5.4.1",
+    "plotly.js-basic-dist-min": "^2.35.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "electron@33.2.1": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true
+  },
+  "main": "desktop/main.cjs",
+  "productName": "Gestion de Activos ACT010-B",
+  "author": "Grupo ACT010-B",
+  "build": {
+    "appId": "cl.usm.act010b.gestionactivos",
+    "productName": "Gestion de Activos ACT010-B",
+    "copyright": "Grupo ACT010-B · Universidad Técnica Federico Santa María",
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "docs/**",
+      "package.json",
+      "!docs/**/*.map"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "es",
+      "es-419",
+      "en"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "Gestion-de-Activos-ACT010-B-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Gestion de Activos ACT010-B ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Gestion-de-Activos-ACT010-B-${version}-instalador-win-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "Gestion-de-Activos-ACT010-B-${version}-portable-win-x64.${ext}"
+    },
+    "afterSign": "desktop/adhoc-sign.cjs"
   }
 }

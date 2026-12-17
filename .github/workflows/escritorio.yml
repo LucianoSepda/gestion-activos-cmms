@@ -1,0 +1,40 @@
+# Genera los instaladores de escritorio en GitHub (no publica nada ni crea Releases).
+# Ejecutar a mano: Actions → «Instaladores de escritorio» → Run workflow.
+# Los archivos quedan como «artifacts» de la ejecución durante 14 días.
+name: Instaladores de escritorio
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construir:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            script: desktop:mac
+            patron: dist-desktop/*.dmg
+          - os: windows-latest
+            script: desktop:win
+            patron: dist-desktop/*.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instaladores-${{ matrix.os }}
+          path: ${{ matrix.patron }}
+          retention-days: 14

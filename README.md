@@ -84,6 +84,36 @@ herramientas/      extracción opcional de la vista previa (Python + openpyxl, s
 
 Estas capturas muestran la vista previa; reemplácelas por capturas con los CSV originales antes de entregar.
 
+## Aplicación de escritorio (.dmg y .exe)
+
+Salida adicional al sitio de GitHub Pages: el mismo build de `docs/` dentro de Electron 33, sin servidor, sin npm y sin internet. Los CSV, fuentes, íconos, Plotly y el escudo van incluidos. «Cargar mis CSV» y «Abrir proyecto» usan el selector nativo de archivos; «Descargar CSV» y «Exportar proyecto» usan el diálogo nativo de Guardar.
+
+| Comando | Resultado (en `dist-desktop/`, excluido de git) |
+|---|---|
+| `npm run desktop:dev` | Compila y abre la app de escritorio sin empaquetar |
+| `npm run desktop:mac` | `Gestion-de-Activos-ACT010-B-<versión>-mac-universal.dmg` (Intel + Apple Silicon, ~183 MB) |
+| `npm run desktop:win` | `…-instalador-win-x64.exe` y `…-portable-win-x64.exe` (~75 MB cada uno) |
+| `npm run desktop:icons` | Regenera `build/icon.icns`, `icon.ico` e `icon.png` desde `public/brand/escudo-usm.jpg` (Python + Pillow) |
+
+- Ventana de 1440×900 (mínimo 1024×700), título con la versión, sin DevTools ni menú de depuración en la versión empaquetada. `desktop/main.cjs` sirve `docs/` con un protocolo propio `app://` porque `fetch()` de los CSV no funciona con `file://`.
+- El nombre del paquete es «Gestion de Activos ACT010-B» **sin tilde**: con «ó» en el nombre de la app, Electron 33 se cierra al iniciar (probado). La ventana y la interfaz mantienen «Gestión».
+- `.exe` desde Mac: se genera con ícono y metadatos, pero no se probó en Windows. Para generarlo en Windows real: GitHub → Actions → «Instaladores de escritorio» → *Run workflow* (`.github/workflows/escritorio.yml`, no publica nada).
+- Node 26: el script de instalación de Electron puede terminar sin completar la descarga (`Electron failed to install correctly`). Use Node 22 LTS o ejecute `node node_modules/electron/install.js`; si persiste, descomprima el zip de `~/Library/Caches/electron` en `node_modules/electron/dist` y cree `node_modules/electron/path.txt` con `Electron.app/Contents/MacOS/Electron`.
+
+### Abrir la app sin firma de Apple (macOS)
+
+La app tiene firma ad-hoc, pero no está firmada con un certificado de Apple Developer ni notarizada. Al abrir una copia descargada, macOS mostrará que no puede verificar al desarrollador. No desactive Gatekeeper; ábrala así:
+
+1. Abra el `.dmg` y arrastre **Gestion de Activos ACT010-B** a Aplicaciones.
+2. En Aplicaciones, **clic derecho (o Control + clic) → Abrir → Abrir**.
+3. Si no aparece la opción: **Ajustes del Sistema → Privacidad y seguridad**, baje hasta el mensaje sobre la app y pulse **Abrir igualmente**; confirme con su contraseña.
+
+Solo hace falta la primera vez. En Windows, SmartScreen puede advertir «Windows protegió su PC»: **Más información → Ejecutar de todas formas**.
+
+### Compartir los instaladores
+
+No se versionan en git (`dist-desktop/` está en `.gitignore`). Súbalos a Google Drive o, cuando exista el repositorio, adjúntelos a un Release de GitHub. GitHub Pages sigue siendo la entrega oficial de la guía.
+
 ## Publicar en GitHub Pages (lo hace el responsable)
 
 1. Crear un repositorio del equipo y subir el proyecto, incluido `docs/` (no subir `node_modules/`, `.env`, `.venv/`).
