@@ -11,7 +11,6 @@ import type { HistRecord } from '../../core/history';
 import type { Ref } from '../../core/attachments';
 import { RecordsTable } from '../RecordsTable';
 import { fmtExact } from '../../core/format';
-import { integrantesVisibles } from '../../config/equipo';
 import { BOOKS, CONTROLES_CLAVE, computeConcordance, type ConcRow } from '../concordance';
 
 const VARIANT: Record<Estado, BadgeVariant> = { Coincide: 'coincide', Difiere: 'difiere', Pendiente: 'pendiente' };
@@ -168,7 +167,6 @@ export function Validacion({ ctx }: { ctx: Ctx }) {
         </p>
       </Card>
 
-      <Aportes />
       <RegistroIA ctx={ctx} />
 
       <Card title="Pruebas automáticas" scope="Vitest · se ejecutan con npm test, fuera del navegador">
@@ -265,25 +263,6 @@ function ControlesClave({ rows }: { rows: Row[] }) {
           { key: 'r', label: 'Base', nowrap: true, render: (x) => <Badge variant={VARIANT[x.b!.estado]} />, csv: (x) => x.b!.estado },
           { key: 'l', label: 'Base + lote', nowrap: true, render: (x) => (x.l ? <span title={`Excel ${show(x.l.valor)} · plataforma ${show(x.l.calculado)}`}><Badge variant={VARIANT[x.l.estado]} /></span> : <span className="muted small">Sin control en el libro</span>), csv: (x) => (x.l ? `${x.l.estado} (${show(x.l.calculado)})` : 'Sin control') },
           { key: 'h', label: 'Hoja y celda', nowrap: true, render: (x) => <code>{`${x.b!.hoja}!${x.b!.celda}`}</code>, csv: (x) => `${x.b!.hoja}!${x.b!.celda}` },
-        ]}
-      />
-    </Card>
-  );
-}
-
-/** Integrantes con su rol o módulo (src/config/equipo.ts) para la tabla de aportes (P11) y el responsable del registro de IA. */
-function Aportes() {
-  const team = integrantesVisibles();
-  return (
-    <Card title="Integrantes y aportes" scope="src/config/equipo.ts · rol o módulo de cada integrante para la tabla de aportes (P11) y Validacion_IA">
-      <DataTable
-        rows={team}
-        rowKey={(p) => p.nombre}
-        file="integrantes_aportes.csv"
-        caption="Tabla de integrantes y aportes"
-        cols={[
-          { key: 'n', label: 'Integrante', nowrap: true, render: (p) => p.nombre },
-          { key: 'r', label: 'Rol o módulo', minWidth: 240, render: (p) => (p.rol?.trim() ? p.rol : <span className="muted">Por asignar</span>), csv: (p) => p.rol?.trim() || 'Por asignar' },
         ]}
       />
     </Card>
